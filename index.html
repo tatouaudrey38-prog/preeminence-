@@ -59,31 +59,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-vi
 <div id="off">Vous êtes hors connexion : seuls les contenus déjà chargés sont disponibles.</div>
 <main id="app"></main>
 <nav id="nav"></nav>
+<script src="contenu.js"></script>
 <script>
-/* ===== INFORMATIONS DU CENTRE : laissez "" tant que ce n’est pas confirmé ===== */
-var CONFIG={tel:"",whatsapp:"",adresse:"",quartier:"",email:"",responsable:"",horaires:"",tarifs:"",inscription:"",audio:"",pochette:"",majCalendrier:""};
-
-/* ===== CONTENUS : ajoutez ici vos chapitres, quiz, annonces ===== */
-var NIVEAUX=["3e","Seconde","Première","Terminale"];
-var MATIERES=["Mathématiques","Physique-Chimie","SVT","Français","Géographie"];
-var COURS={"Terminale|Mathématiques":[{
- titre:"Dérivation (exemple)",
- objectifs:["Calculer la dérivée des fonctions usuelles","Appliquer les règles de dérivation"],
- resume:"La dérivée d’une fonction mesure sa variation instantanée. Elle permet d’étudier le sens de variation et de trouver des extremums.",
- defs:["Nombre dérivé : limite du taux de variation (f(a+h) − f(a)) / h quand h tend vers 0."],
- formules:["(xⁿ)′ = n·xⁿ⁻¹","(u + v)′ = u′ + v′","(u·v)′ = u′v + uv′","(sin x)′ = cos x"],
- exemple:["Soit f(x) = 3x² + 5x.","On dérive chaque terme : (3x²)′ = 6x et (5x)′ = 5.","Donc f′(x) = 6x + 5."],
- exos:[{q:"Dériver g(x) = x³ − 4x + 7.",c:"g′(x) = 3x² − 4 (la constante 7 a pour dérivée 0)."}]
-}]};
-var QUIZ={"Terminale|Mathématiques|Dérivation (exemple)":[
- {d:"Facile",q:"Quelle est la dérivée de x² ?",o:["x","2x","x²","2"],r:1,e:"(xⁿ)′ = n·xⁿ⁻¹, donc (x²)′ = 2x."},
- {d:"Facile",q:"Quelle est la dérivée d’une constante ?",o:["1","La constante","0","x"],r:2,e:"Une constante ne varie pas : sa dérivée est nulle."},
- {d:"Moyen",q:"Dérivée de 3x² + 5x ?",o:["6x + 5","3x + 5","6x²+5","6x"],r:0,e:"(3x²)′ = 6x et (5x)′ = 5."},
- {d:"Moyen",q:"Dérivée de sin x ?",o:["−cos x","cos x","−sin x","tan x"],r:1,e:"(sin x)′ = cos x."}]};
-var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
-var AGENDA=[]; /* ex : {jour:"Lundi",debut:"16:00",fin:"18:00",matiere:"Mathématiques",type:"Cours"} */
-var ENCADREURS=[];
-
 /* ===== OUTILS ===== */
 var $=function(s){return document.querySelector(s)};
 var S={tab:"accueil",sub:null,niv:null,mat:null,chap:null,quiz:null,diff:"Toutes"};
@@ -105,7 +82,7 @@ function pAccueil(){
 function pCours(){
  if(S.chap!==null){var c=COURS[S.niv+"|"+S.mat][S.chap];
   var li=function(t){return '<ul>'+t.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'};
-  return back("S.chap=null;render()")+'<h2>'+c.titre+'</h2><span class="tag">'+S.niv+'</span><span class="tag">'+S.mat+'</span><div class="warn">Contenu modèle à vérifier par un enseignant avant diffusion.</div>'+
+  return back("S.chap=null;render()")+'<h2>'+c.titre+'</h2><span class="tag">'+S.niv+'</span><span class="tag">'+S.mat+'</span>'+(c.auteur?'<p class="mut">Cours rédigé par '+c.auteur+'.</p>':'<div class="warn">Contenu modèle à vérifier par un enseignant avant diffusion.</div>')+
   '<div class="card"><h3>Objectifs</h3>'+li(c.objectifs)+'</div><div class="card"><h3>Résumé</h3><p>'+c.resume+'</p></div><div class="card"><h3>Définitions</h3>'+li(c.defs)+'</div>'+
   '<div class="card"><h3>Formules</h3>'+c.formules.map(function(f){return '<div class="f">'+f+'</div><br>'}).join("")+'</div><div class="card"><h3>Exemple pas à pas</h3>'+li(c.exemple)+'</div>'+
   '<h3>Exercices</h3>'+c.exos.map(function(e){return '<details><summary>'+e.q+'</summary><p>'+e.c+'</p></details>'}).join("")+
@@ -143,7 +120,7 @@ function pPlus(){
   if(s==="bac")body='<h2>Préparer le Bac</h2><p class="mut">Espace Terminale : le contenu s’enrichira au fil des ajouts du centre.</p><div class="card tap" onclick="S.niv=\'Terminale\';go(\'cours\');S.niv=\'Terminale\';render()" role="button" tabindex="0"><span class="ic">📝</span><div>Fiches et cours Terminale</div></div><div class="card tap" onclick="go(\'quiz\')" role="button" tabindex="0"><span class="ic">✏️</span><div>Quiz de révision</div></div><div class="card"><h3>Formulaires, sujets, programme de révision</h3><div class="empty">Bientôt disponibles.</div></div><div class="card"><h3>Compte à rebours</h3><p class="mut">Affiché dès que la date officielle du Bac sera connue.</p></div>';
   if(s==="chanson")body='<h2>Notre chanson</h2><div class="card" style="text-align:center">'+(CONFIG.pochette?'<img src="'+CONFIG.pochette+'" alt="Pochette" style="max-width:100%;border-radius:12px">':'<div class="empty">Pochette à fournir</div>')+'<h3 style="margin-top:12px">Titre à confirmer</h3>'+(CONFIG.audio?'<audio controls preload="none" src="'+CONFIG.audio+'" style="width:100%"></audio>':'<p class="mut">Le fichier audio officiel sera ajouté ici.</p>')+'</div><div class="card"><h3>Paroles</h3><p class="mut">À fournir.</p></div>';
   if(s==="equipe")body='<h2>Équipe et vie du centre</h2>'+(ENCADREURS.length?"":'<div class="empty">Les encadreurs seront présentés ici après validation et autorisation.</div>')+'<div class="card"><h3>Activités pédagogiques</h3><p class="mut">À compléter.</p></div>';
-  if(s==="apropos")body='<h2>À propos et crédits</h2><div class="card" style="text-align:center">'+LOGO+'<h3>La Prééminence</h3><p>Application officielle du Centre d’encadrement La Prééminence.</p></div><div class="card"><h3>Création</h3><p>Application conçue et créée par <strong>FJ (Fraisnel &amp; Jordrey)</strong>.</p></div><p class="mut">Version 1.0</p>';
+  if(s==="apropos")body='<h2>À propos et crédits</h2><div class="card" style="text-align:center">'+LOGO+'<h3>La Prééminence</h3><p>Application officielle du Centre d’encadrement La Prééminence.</p></div><div class="card"><h3>Création</h3><p>Application conçue et créée par <strong>FJ (Fraisnel &amp; Jordrey)</strong>.</p></div>'+(CONFIG.auteurCours?'<div class="card"><h3>Cours</h3><p>Cours de mathématiques : <strong>'+CONFIG.auteurCours+'</strong>, publié avec son accord.</p></div>':'')+'<p class="mut">Version 1.0</p>';
   if(s==="contact"){var w=CONFIG.whatsapp?'<a class="btn" href="https://wa.me/'+CONFIG.whatsapp.replace(/\D/g,"")+'">Écrire sur WhatsApp</a>':'';
    body='<h2>Contact et inscription</h2><div class="card"><p>Téléphone : '+val(CONFIG.tel)+'</p><p>Adresse : '+val(CONFIG.adresse)+'</p><p>Quartier / ville : '+val(CONFIG.quartier)+'</p><p>E-mail : '+val(CONFIG.email)+'</p></div>'+w+'<div class="card"><h3>Demande d’information</h3>'+(CONFIG.email||CONFIG.whatsapp?'<label for="m">Votre message</label><textarea id="m" rows="4"></textarea><button class="btn" onclick="sendMsg()">Préparer l’envoi</button>':'<div class="warn">Aucun système d’envoi n’est encore configuré : le formulaire sera activé dès que le numéro WhatsApp ou l’e-mail officiel sera renseigné.</div>')+'</div>'}
   return back("S.sub=null;render()")+body}

@@ -1,6 +1,6 @@
 /* Changez le numéro de version à chaque mise à jour de l'application */
-var VERSION = "preeminence-v3";
-var FICHIERS = ["./", "./index.html", "./manifest.webmanifest", "./logo.webp", "./icon-192.png", "./icon-512.png"];
+var VERSION = "preeminence-v5";
+var FICHIERS = ["./", "./index.html", "./contenu.js", "./manifest.webmanifest", "./logo.webp", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FICHIERS); }));

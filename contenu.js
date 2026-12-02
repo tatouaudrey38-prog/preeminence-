@@ -1,0 +1,99 @@
+/* ===== INFORMATIONS DU CENTRE : laissez "" tant que ce n’est pas confirmé ===== */
+var CONFIG={tel:"",whatsapp:"",adresse:"",quartier:"",email:"",responsable:"",horaires:"",tarifs:"",inscription:"",audio:"",pochette:"",majCalendrier:"",auteurCours:"Achille Yanga"};
+
+var NIVEAUX=["3e","Seconde","Première","Terminale"];
+var MATIERES=["Mathématiques","Physique-Chimie","SVT","Français","Géographie"];
+
+/* ===== COURS : clé = "Niveau|Matière". Contenus modèles, à vérifier par un enseignant ===== */
+var COURS={"Terminale|Mathématiques":[
+{titre:"1. Fonctions numériques : définition et limites",auteur:"Achille Yanga",
+ objectifs:["Déterminer l’ensemble de définition d’une fonction","Calculer des limites et lever les formes indéterminées","Utiliser le théorème des gendarmes"],
+ resume:"Une fonction numérique associe un réel à un réel. Pour calculer une limite, on remplace d’abord ; si on obtient une forme indéterminée, on factorise ou on utilise l’expression conjuguée.",
+ defs:["Fonction numérique : fonction de ℝ (ou d’une partie de ℝ) dans ℝ.","Ensemble de définition Df : ensemble des réels x pour lesquels f(x) existe.","Formes indéterminées : +∞ − ∞ ; 0 × ∞ ; ∞/∞ ; 0/0."],
+ formules:["p(x)/q(x) existe si q(x) ≠ 0","√p(x) existe si p(x) ≥ 0","√(p(x)/q(x)) existe si p(x)/q(x) ≥ 0 et q(x) ≠ 0","Un polynôme est défini sur ℝ","Limite d’un polynôme en ±∞ : celle de son monôme de plus haut degré","Limite d’une fraction rationnelle en ±∞ : quotient des monômes de plus haut degré","lim(x→0) sin x / x = 1 ; lim(x→0) sin(ax) / x = a","lim(x→0) (1 − cos x) / x² = 1/2","Gendarmes : si g ≤ f ≤ h et lim g = lim h = l, alors lim f = l","Composée : si lim(x→a) g(x) = b et lim(x→b) f(x) = c, alors lim(x→a) f(g(x)) = c"],
+ exemple:["Domaine de f(x) = √(x + 3) / (x − 1).","Racine : x + 3 ≥ 0, donc x ≥ −3. Quotient : x − 1 ≠ 0, donc x ≠ 1.","Df = [−3 ; 1[ ∪ ]1 ; +∞[."],
+ exos:[{q:"Calculer lim(x→+∞) (−5x³ + 7x + 4).",c:"On garde le monôme de plus haut degré : −5x³ tend vers −∞. La limite est −∞."},
+  {q:"Calculer lim(x→2) (x³ − 7x + 6) / (x² + 3x − 10).",c:"Forme 0/0. On factorise : x³ − 7x + 6 = (x − 2)(x² + 2x − 3) et x² + 3x − 10 = (x − 2)(x + 5). Après simplification, la limite est (4 + 4 − 3)/(2 + 5) = 5/7."},
+  {q:"f(x) = (x + sin x)/x sur ]0 ; +∞[. Calculer lim(x→+∞) f(x).",c:"Comme −1 ≤ sin x ≤ 1, on a (x − 1)/x ≤ f(x) ≤ (x + 1)/x. Les deux bornes tendent vers 1. Par le théorème des gendarmes, la limite est 1."}]},
+{titre:"2. Branches infinies et continuité",auteur:"Achille Yanga",
+ objectifs:["Déterminer les asymptotes et branches paraboliques","Étudier la continuité en un point","Appliquer le théorème des valeurs intermédiaires"],
+ resume:"Les asymptotes décrivent le comportement d’une courbe à l’infini ou près d’une valeur interdite. Une fonction est continue en x₀ si sa limite en x₀ est égale à f(x₀). Le théorème des valeurs intermédiaires prouve l’existence de solutions d’une équation.",
+ defs:["Asymptote verticale : si lim(x→x₀) f(x) = ±∞, la droite x = x₀ est asymptote verticale.","Asymptote horizontale : si lim(x→±∞) f(x) = a, la droite y = a est asymptote horizontale.","Asymptote oblique : si lim(x→±∞) [f(x) − (ax + b)] = 0, la droite y = ax + b est asymptote oblique.","f est continue en x₀ si f(x₀) existe et lim(x→x₀) f(x) = f(x₀).","Prolongement par continuité en x₀ : si f n’est pas définie en x₀ et lim(x→x₀) f(x) = l, on pose g(x₀) = l."],
+ formules:["Branche parabolique de direction (Ox) : lim f(x) = ∞ et lim f(x)/x = 0","Branche parabolique de direction (Oy) : lim f(x) = ∞ et lim f(x)/x = ∞","Continue en x₀ ⇔ limite à gauche = limite à droite = f(x₀)","Polynômes, fractions rationnelles et racines sont continus sur leur ensemble de définition","TVI : f continue sur [a ; b] et f(a)·f(b) < 0 ⇒ f(x) = 0 a au moins une solution dans ]a ; b[","Si de plus f est strictement monotone, la solution est unique"],
+ exemple:["Soit g(x) = x²·sin(1/x) sur ℝ*.","Comme −1 ≤ sin(1/x) ≤ 1, on a −x² ≤ g(x) ≤ x².","Par les gendarmes, lim(x→0) g(x) = 0.","On prolonge g par continuité en posant g(0) = 0."],
+ exos:[{q:"f(x) = (x³ + 1)/(x² + 3x + 2). Déterminer Df, puis montrer que f est prolongeable par continuité en −1.",c:"x² + 3x + 2 = (x + 1)(x + 2), donc Df = ℝ privé de {−2 ; −1}. Or x³ + 1 = (x + 1)(x² − x + 1). Pour x ≠ −1, f(x) = (x² − x + 1)/(x + 2), qui tend vers 3/1 = 3 quand x tend vers −1. On pose f(−1) = 3."},
+  {q:"Montrer que x³ + 2x − 1 = 0 a une unique solution α dans [0,4 ; 0,5].",c:"Soit f(x) = x³ + 2x − 1, continue (polynôme). f(0,4) = −0,136 et f(0,5) = 0,125, donc f(0,4)·f(0,5) < 0. De plus f′(x) = 3x² + 2 > 0, donc f est strictement croissante. D’après le TVI, il existe une unique solution α dans [0,4 ; 0,5]."}]},
+{titre:"3. Dérivabilité et dérivées",auteur:"Achille Yanga",
+ objectifs:["Calculer un nombre dérivé et l’équation d’une tangente","Connaître les dérivées usuelles","Dériver sommes, produits, quotients et composées"],
+ resume:"f est dérivable en x₀ si le taux de variation a une limite finie. Ce nombre dérivé est le coefficient directeur de la tangente à la courbe en x₀.",
+ defs:["Nombre dérivé : f′(x₀) = lim(x→x₀) (f(x) − f(x₀)) / (x − x₀), s’il existe et est fini.","Si cette limite vaut 0 : tangente horizontale d’équation y = f(x₀).","Si cette limite est infinie : f n’est pas dérivable en x₀, la tangente est verticale d’équation x = x₀.","Dérivabilité à gauche ou à droite : même limite, prise à gauche ou à droite de x₀."],
+ formules:["Tangente en x₀ : y = f′(x₀)(x − x₀) + f(x₀)","f dérivable en x₀ ⇔ dérivées à gauche et à droite égales","(xⁿ)′ = n·xⁿ⁻¹ ; (√x)′ = 1/(2√x) ; (1/x)′ = −1/x²","(sin x)′ = cos x ; (cos x)′ = −sin x","(u + v)′ = u′ + v′ ; (u·v)′ = u′v + uv′","(u/v)′ = (u′v − uv′) / v²","(g∘f)′(x) = f′(x) · g′(f(x))","Dérivée seconde : f″ = (f′)′"],
+ exemple:["Tangente à f(x) = x² au point d’abscisse 1.","f′(x) = 2x, donc f′(1) = 2 et f(1) = 1.","T : y = 2(x − 1) + 1, soit y = 2x − 1."],
+ exos:[{q:"Dériver g(x) = x³ − 4x + 7.",c:"g′(x) = 3x² − 4."},{q:"Dériver h(x) = (2x + 1)/(x − 3).",c:"h′(x) = (2(x − 3) − (2x + 1)) / (x − 3)² = −7 / (x − 3)², pour x ≠ 3."}]},
+{titre:"Suites numériques",
+ objectifs:["Reconnaître une suite arithmétique ou géométrique","Calculer un terme et une somme","Étudier la convergence d’une suite géométrique"],
+ resume:"Une suite associe un nombre uₙ à chaque entier n. Les suites arithmétiques augmentent d’une valeur constante, les suites géométriques se multiplient par une valeur constante.",
+ defs:["Suite arithmétique de raison r : uₙ₊₁ = uₙ + r.","Suite géométrique de raison q : uₙ₊₁ = q·uₙ.","Une suite converge si ses termes se rapprochent d’une limite finie."],
+ formules:["Arithmétique : uₙ = u₀ + n·r","Somme de n+1 termes : S = (n+1)(u₀ + uₙ) / 2","Géométrique : uₙ = u₀·qⁿ","Somme : S = u₀(1 − qⁿ⁺¹) / (1 − q), q ≠ 1","Si |q| < 1, alors qⁿ tend vers 0"],
+ exemple:["Soit (uₙ) arithmétique avec u₀ = 2 et r = 3.","Alors uₙ = 2 + 3n.","Donc u₁₀ = 2 + 30 = 32."],
+ exos:[{q:"(uₙ) est géométrique, u₀ = 5 et q = 2. Calculer u₄ et la somme u₀ + … + u₄.",c:"u₄ = 5 × 2⁴ = 80. S = 5(1 − 2⁵)/(1 − 2) = 5 × (−31)/(−1) = 155."}]},
+{titre:"Logarithme népérien",
+ objectifs:["Connaître le domaine de ln","Utiliser les propriétés algébriques","Résoudre équations et inéquations avec ln"],
+ resume:"La fonction ln est définie sur ]0 ; +∞[. Elle est la réciproque de la fonction exponentielle et transforme les produits en sommes.",
+ defs:["ln(eˣ) = x pour tout réel x.","e^(ln x) = x pour tout x > 0."],
+ formules:["ln(a·b) = ln a + ln b","ln(a/b) = ln a − ln b","ln(aⁿ) = n·ln a","ln 1 = 0 et ln e = 1","(ln x)′ = 1/x"],
+ exemple:["Résoudre ln(x − 1) = 0.","Condition : x − 1 > 0, donc x > 1.","ln(x − 1) = 0 équivaut à x − 1 = 1, donc x = 2 (valide car 2 > 1)."],
+ exos:[{q:"Résoudre ln(2x) = ln(x + 3).",c:"Conditions : x > 0. On égalise : 2x = x + 3, donc x = 3 (valide)."}]},
+{titre:"Fonction exponentielle",
+ objectifs:["Connaître les propriétés de eˣ","Dériver des fonctions de la forme e^u","Connaître les limites usuelles"],
+ resume:"La fonction exponentielle est l’unique fonction dérivable sur ℝ égale à sa dérivée et valant 1 en 0. Elle est strictement positive et strictement croissante.",
+ defs:["exp(x) = eˣ, avec e⁰ = 1."],
+ formules:["eᵃ⁺ᵇ = eᵃ·eᵇ","eᵃ⁻ᵇ = eᵃ / eᵇ","(eᵃ)ⁿ = eⁿᵃ","(eˣ)′ = eˣ","(e^u)′ = u′·e^u","Limite en +∞ : eˣ tend vers +∞","Limite en −∞ : eˣ tend vers 0"],
+ exemple:["Soit f(x) = e^(2x).","Ici u(x) = 2x, donc u′(x) = 2.","f′(x) = 2·e^(2x)."],
+ exos:[{q:"Résoudre e^(2x) = e^(x + 1).",c:"Les exponentielles sont égales si les exposants le sont : 2x = x + 1, donc x = 1."}]}
+]};
+
+/* ===== QUIZ : clé = "Niveau|Matière|Titre du chapitre" (le titre doit être identique au cours) ===== */
+var QUIZ={
+"Terminale|Mathématiques|1. Fonctions numériques : définition et limites":[
+ {d:"Facile",q:"Quel est l’ensemble de définition de 1/(x − 2) ?",o:["ℝ","ℝ privé de 2","]2 ; +∞[","[2 ; +∞["],r:1,e:"Le dénominateur ne doit pas s’annuler : x ≠ 2."},
+ {d:"Facile",q:"lim(x→+∞) (3x² + 5x) vaut :",o:["0","3","+∞","5"],r:2,e:"On garde 3x², qui tend vers +∞."},
+ {d:"Moyen",q:"lim(x→0) sin(3x) / x vaut :",o:["1","3","0","+∞"],r:1,e:"lim sin(ax)/x = a, ici a = 3."},
+ {d:"Moyen",q:"Ensemble de définition de √(x − 4) :",o:["]4 ; +∞[","[4 ; +∞[","ℝ","]−∞ ; 4]"],r:1,e:"Il faut x − 4 ≥ 0, donc x ≥ 4."},
+ {d:"Moyen",q:"Laquelle de ces formes est indéterminée ?",o:["0 × 5","+∞ − ∞","3 + ∞","2 / ∞"],r:1,e:"+∞ − ∞ est une forme indéterminée ; les autres donnent 0, +∞ et 0."}],
+"Terminale|Mathématiques|2. Branches infinies et continuité":[
+ {d:"Facile",q:"Si lim(x→+∞) f(x) = 2, la courbe admet :",o:["la droite x = 2","la droite y = 2","la droite y = x + 2","aucune asymptote"],r:1,e:"Une limite finie a en +∞ donne l’asymptote horizontale y = a."},
+ {d:"Facile",q:"Si lim(x→1) f(x) = +∞, la courbe admet :",o:["la droite y = 1","la droite x = 1","la droite x = +∞","aucune asymptote"],r:1,e:"C’est une asymptote verticale d’équation x = 1."},
+ {d:"Moyen",q:"f est continue en x₀ si :",o:["f n’est pas définie en x₀","lim(x→x₀) f(x) = f(x₀)","f′(x₀) = 0","f(x₀) = 0"],r:1,e:"C’est la définition de la continuité en un point."},
+ {d:"Moyen",q:"f est continue sur [a ; b], f(a) = −2 et f(b) = 3. Alors :",o:["f(x) = 0 a au moins une solution","f(x) = 0 n’a pas de solution","f est croissante","f(x) = 0 a exactement deux solutions"],r:0,e:"f(a)·f(b) < 0 : le TVI donne au moins une solution dans ]a ; b[."}],
+"Terminale|Mathématiques|3. Dérivabilité et dérivées":[
+ {d:"Facile",q:"Quelle est la dérivée de x² ?",o:["x","2x","x²","2"],r:1,e:"(xⁿ)′ = n·xⁿ⁻¹, donc (x²)′ = 2x."},
+ {d:"Facile",q:"Quelle est la dérivée d’une constante ?",o:["1","La constante","0","x"],r:2,e:"Une constante ne varie pas : sa dérivée est nulle."},
+ {d:"Moyen",q:"Dérivée de 3x² + 5x ?",o:["6x + 5","3x + 5","6x² + 5","6x"],r:0,e:"(3x²)′ = 6x et (5x)′ = 5."},
+ {d:"Moyen",q:"Équation de la tangente en x₀ :",o:["y = f′(x₀)(x − x₀) + f(x₀)","y = f(x₀)(x − x₀)","y = f′(x₀)·x","y = f(x₀) + x₀"],r:0,e:"C’est la formule de la tangente à la courbe en x₀."},
+ {d:"Moyen",q:"Dérivée de 1/x ?",o:["1","−1/x²","1/x²","ln x"],r:1,e:"(1/x)′ = −1/x² pour x ≠ 0."}],
+"Terminale|Mathématiques|Suites numériques":[
+ {d:"Facile",q:"u₀ = 1 et u₁ = 4 pour une suite arithmétique. Quelle est la raison ?",o:["2","3","4","5"],r:1,e:"r = u₁ − u₀ = 4 − 1 = 3."},
+ {d:"Facile",q:"uₙ = 5 + 2n. Que vaut u₁₀ ?",o:["20","25","30","15"],r:1,e:"u₁₀ = 5 + 2 × 10 = 25."},
+ {d:"Moyen",q:"Suite géométrique avec u₀ = 3 et q = 2. Que vaut u₃ ?",o:["12","18","24","48"],r:2,e:"u₃ = 3 × 2³ = 3 × 8 = 24."},
+ {d:"Moyen",q:"Vers quoi converge la suite (1/2)ⁿ ?",o:["+∞","1","0","1/2"],r:2,e:"Si |q| < 1, alors qⁿ tend vers 0."}],
+"Terminale|Mathématiques|Logarithme népérien":[
+ {d:"Facile",q:"Que vaut ln 1 ?",o:["1","0","e","Non défini"],r:1,e:"ln 1 = 0 car e⁰ = 1."},
+ {d:"Facile",q:"Que vaut ln(e²) ?",o:["e","1","2","2e"],r:2,e:"ln(eˣ) = x, donc ln(e²) = 2."},
+ {d:"Moyen",q:"ln 6 est égal à :",o:["ln 2 × ln 3","ln 2 + ln 3","ln 2 − ln 3","ln 3 / ln 2"],r:1,e:"ln(a·b) = ln a + ln b, donc ln 6 = ln 2 + ln 3."},
+ {d:"Moyen",q:"Pour quelles valeurs de x ln(x − 2) existe-t-il ?",o:["x > 0","x > 2","x ≥ 2","x < 2"],r:1,e:"Il faut x − 2 > 0, donc x > 2."}],
+"Terminale|Mathématiques|Fonction exponentielle":[
+ {d:"Facile",q:"Que vaut e⁰ ?",o:["0","1","e","Non défini"],r:1,e:"Par définition, e⁰ = 1."},
+ {d:"Facile",q:"Quelle affirmation est vraie ?",o:["eˣ peut être négatif","eˣ est toujours strictement positif","eˣ s’annule en 0","eˣ est décroissante"],r:1,e:"Pour tout réel x, eˣ > 0."},
+ {d:"Moyen",q:"e³ × e² est égal à :",o:["e⁶","e⁵","e¹","2e⁵"],r:1,e:"eᵃ·eᵇ = eᵃ⁺ᵇ, donc e³·e² = e⁵."},
+ {d:"Moyen",q:"Résolution de e^(2x) = e^(x + 1) :",o:["x = 0","x = 1","x = 2","x = −1"],r:1,e:"2x = x + 1, donc x = 1."}]
+};
+
+/* ===== ANNONCES ===== */
+var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
+
+/* ===== CALENDRIER : ex. {jour:"Lundi",debut:"16:00",fin:"18:00",matiere:"Mathématiques",type:"Cours"} ===== */
+var AGENDA=[];
+
+/* ===== ÉQUIPE ===== */
+var ENCADREURS=[];
