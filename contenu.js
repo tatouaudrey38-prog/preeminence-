@@ -1,5 +1,5 @@
 /* ===== INFORMATIONS DU CENTRE : laissez "" tant que ce n’est pas confirmé ===== */
-var CONFIG={tel:"",whatsapp:"",adresse:"",quartier:"",email:"",responsable:"",horaires:"",tarifs:"",inscription:"",audio:"",pochette:"",majCalendrier:"",auteurCours:"Achille Yanga"};
+var CONFIG={tel:"",whatsapp:"",adresse:"",quartier:"",email:"",responsable:"",horaires:"",tarifs:"",inscription:"",audio:"",pochette:"",majCalendrier:"",credits:[["Mathématiques","Achille Yanga"],["SVT","Josué Moudiongui (collection « La main sainte »)"]]};
 
 var NIVEAUX=["3e","Seconde","Première","Terminale"];
 var MATIERES=["Mathématiques","Physique-Chimie","SVT","Français","Géographie"];
@@ -88,6 +88,35 @@ var QUIZ={
  {d:"Moyen",q:"e³ × e² est égal à :",o:["e⁶","e⁵","e¹","2e⁵"],r:1,e:"eᵃ·eᵇ = eᵃ⁺ᵇ, donc e³·e² = e⁵."},
  {d:"Moyen",q:"Résolution de e^(2x) = e^(x + 1) :",o:["x = 0","x = 1","x = 2","x = −1"],r:1,e:"2x = x + 1, donc x = 1."}]
 };
+
+/* ===== SVT Terminale (cours de Josué Moudiongui, collection « La main sainte ») ===== */
+COURS["Terminale|SVT"]=[
+{titre:"Cartographie 1 : repères, coordonnées et reliefs",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Situer un point avec la latitude et la longitude","Connaître les repères géographiques","Reconnaître les principales formes de relief"],
+ resume:"La cartographie est l’art de dresser les cartes. La télédétection permet d’obtenir à distance des informations sur la surface de la Terre, à partir de la photographie aérienne.",
+ defs:["Équateur : ligne imaginaire perpendiculaire à l’axe de rotation de la Terre. Elle divise le globe en hémisphère nord et hémisphère sud.","Parallèles : lignes imaginaires parallèles à l’équateur.","Méridiens : cercles imaginaires perpendiculaires à l’équateur, qui passent par les pôles.","Longitude : coordonnée, en degrés, à l’Est ou à l’Ouest du méridien de Greenwich.","Latitude : coordonnée, en degrés, par rapport à l’équateur.","Relief : ensemble des inégalités de la surface terrestre."],
+ formules:["Méridien d’origine : Greenwich (longitude 0°)","La Terre compte 24 fuseaux horaires de 15° chacun","1 h = 15° de longitude","Montagne : altitude très élevée, pentes fortes, sommet","Colline : petite élévation de terrain","Plateau : région plate d’altitude élevée, versants abrupts","Plaine : grande étendue plate","Vallée : espace allongé entre deux zones plus élevées","Cuvette : dépression large fermée de tous côtés","Falaise : escarpement dû à l’érosion marine ou à une faille"],
+ exemple:["Deux lieux sont séparés de 45° de longitude.","1 h correspond à 15°.","Le décalage horaire est 45 ÷ 15 = 3 heures."],
+ exos:[{q:"Deux villes sont séparées de 30° de longitude. Quel est le décalage horaire ?",c:"1 h = 15°, donc 30 ÷ 15 = 2 heures."},{q:"Quelle différence y a-t-il entre altitude et profondeur ?",c:"L’altitude est la hauteur d’un lieu au-dessus du niveau de la mer. La profondeur se mesure vers le bas, sous le niveau de la mer."}]},
+{titre:"Cartographie 2 : la carte topographique",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Connaître les éléments d’une carte topographique","Calculer équidistance, échelle et pente","Reconnaître les formes de relief sur une carte"],
+ resume:"La carte topographique est une carte détaillée d’une portion de territoire, avec des indications précises sur les altitudes. Les courbes de niveau relient les points situés à la même altitude.",
+ defs:["Courbe normale : trait fin, séparée des autres par l’équidistance.","Courbe maîtresse : trait épais, elle porte son altitude.","Courbe intercalaire : trait discontinu, séparée par une demi-équidistance.","Thalweg : ligne discontinue reliant les points les plus bas d’une vallée ou du lit d’un cours d’eau.","Équidistance : distance verticale entre deux courbes normales consécutives (valeur constante).","Écartement : distance horizontale entre deux courbes normales consécutives (valeur variable).","Point coté : point isolé (sommet ou cuvette) portant son altitude.","Échelle : rapport entre une distance sur la carte et la distance réelle."],
+ formules:["Équidistance = ΔH / n (ΔH : différence d’altitude, n : nombre d’intervalles)","Si le résultat a une virgule : arrondir au multiple de 5 inférieur le plus proche","Échelle : E = d / D (distances en cm)","Grande échelle : dénominateur petit, petite superficie représentée","Petite échelle : dénominateur grand, grande superficie représentée","Pente (%) = (ΔH / D) × 100, D : distance horizontale","Falaise ou pente forte : courbes de niveau très serrées","Vallée : courbes en V ou en U","Sommet : courbes concentriques, altitude centrale plus haute","Cuvette : courbes concentriques, altitude centrale plus basse","Rose des vents : étoile à 32 divisions"],
+ exemple:["Une carte montre 10 cm pour une distance réelle de 500 m.","500 m = 50 000 cm.","E = 10 / 50 000 = 1/5 000."],
+ exos:[{q:"Deux courbes maîtresses de 200 m et 300 m sont séparées par 4 intervalles. Calculer l’équidistance.",c:"ΔH = 300 − 200 = 100 m. Équidistance = 100 / 4 = 25 m."},{q:"Entre deux points, le dénivelé est de 50 m pour 500 m de distance horizontale. Calculer la pente.",c:"P = (50 / 500) × 100 = 10 %."},{q:"Sur une carte au 1/50 000, 4 cm représentent quelle distance réelle ?",c:"4 × 50 000 = 200 000 cm, soit 2 km."}]}
+];
+QUIZ["Terminale|SVT|Cartographie 1 : repères, coordonnées et reliefs"]=[
+ {d:"Facile",q:"Quel méridien est le méridien d’origine ?",o:["L’équateur","Greenwich","Celui du pôle Nord","Aucun"],r:1,e:"Le méridien de Greenwich est la longitude 0°."},
+ {d:"Facile",q:"La latitude se mesure par rapport à :",o:["Greenwich","L’équateur","L’altitude","L’échelle"],r:1,e:"La latitude est la mesure, en degrés, par rapport à l’équateur."},
+ {d:"Moyen",q:"Un fuseau horaire couvre :",o:["10° de longitude","15° de longitude","24° de longitude","30° de longitude"],r:1,e:"1 h correspond à 15°, et il y a 24 fuseaux."},
+ {d:"Moyen",q:"Une dépression large fermée de tous côtés est :",o:["Un plateau","Une cuvette","Une vallée","Une falaise"],r:1,e:"C’est la définition d’une cuvette."}];
+QUIZ["Terminale|SVT|Cartographie 2 : la carte topographique"]=[
+ {d:"Facile",q:"Les courbes de niveau relient des points :",o:["De même altitude","De même pente","De même distance","De même profondeur"],r:0,e:"Une courbe de niveau relie les points situés à la même altitude."},
+ {d:"Facile",q:"Une vallée apparaît sur la carte par des courbes en :",o:["Cercles concentriques","V ou U","Lignes droites","Carrés"],r:1,e:"Les courbes d’une vallée ont la forme d’un V ou d’un U."},
+ {d:"Moyen",q:"Courbes maîtresses de 200 m et 300 m, séparées par 4 intervalles. L’équidistance vaut :",o:["20 m","25 m","50 m","100 m"],r:1,e:"100 / 4 = 25 m."},
+ {d:"Moyen",q:"Sur une carte au 1/50 000, 4 cm représentent :",o:["200 m","2 km","20 km","500 m"],r:1,e:"4 × 50 000 = 200 000 cm = 2 km."},
+ {d:"Moyen",q:"Des courbes de niveau très serrées indiquent :",o:["Une pente faible","Une pente forte","Une plaine","Une cuvette"],r:1,e:"Un écartement faible traduit une pente forte, comme une falaise."}];
 
 /* ===== ANNONCES ===== */
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
