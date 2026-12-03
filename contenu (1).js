@@ -1,0 +1,390 @@
+/* ===== INFORMATIONS DU CENTRE : laissez "" tant que ce n’est pas confirmé ===== */
+var CONFIG={tel:"",whatsapp:"",adresse:"",quartier:"",email:"",responsable:"",horaires:"",tarifs:"",inscription:"",audio:"",pochette:"",majCalendrier:"",credits:[["Mathématiques","Achille Yanga"],["SVT","Josué Moudiongui (collection « La main sainte »)"]]};
+
+var NIVEAUX=["3e","Seconde","Première","Terminale"];
+var MATIERES=["Mathématiques","Physique-Chimie","SVT","Français","Géographie"];
+
+/* ===== COURS : clé = "Niveau|Matière". Contenus modèles, à vérifier par un enseignant ===== */
+var COURS={"Terminale|Mathématiques":[
+{titre:"1. Fonctions numériques : définition et limites",auteur:"Achille Yanga",
+ objectifs:["Déterminer l’ensemble de définition d’une fonction","Calculer des limites et lever les formes indéterminées","Utiliser le théorème des gendarmes"],
+ resume:"Une fonction numérique associe un réel à un réel. Pour calculer une limite, on remplace d’abord ; si on obtient une forme indéterminée, on factorise ou on utilise l’expression conjuguée.",
+ defs:["Fonction numérique : fonction de ℝ (ou d’une partie de ℝ) dans ℝ.","Ensemble de définition Df : ensemble des réels x pour lesquels f(x) existe.","Formes indéterminées : +∞ − ∞ ; 0 × ∞ ; ∞/∞ ; 0/0."],
+ formules:["p(x)/q(x) existe si q(x) ≠ 0","√p(x) existe si p(x) ≥ 0","√(p(x)/q(x)) existe si p(x)/q(x) ≥ 0 et q(x) ≠ 0","Un polynôme est défini sur ℝ","Limite d’un polynôme en ±∞ : celle de son monôme de plus haut degré","Limite d’une fraction rationnelle en ±∞ : quotient des monômes de plus haut degré","lim(x→0) sin x / x = 1 ; lim(x→0) sin(ax) / x = a","lim(x→0) (1 − cos x) / x² = 1/2","Gendarmes : si g ≤ f ≤ h et lim g = lim h = l, alors lim f = l","Composée : si lim(x→a) g(x) = b et lim(x→b) f(x) = c, alors lim(x→a) f(g(x)) = c"],
+ exemple:["Domaine de f(x) = √(x + 3) / (x − 1).","Racine : x + 3 ≥ 0, donc x ≥ −3. Quotient : x − 1 ≠ 0, donc x ≠ 1.","Df = [−3 ; 1[ ∪ ]1 ; +∞[."],
+ exos:[{q:"Calculer lim(x→+∞) (−5x³ + 7x + 4).",c:"On garde le monôme de plus haut degré : −5x³ tend vers −∞. La limite est −∞."},
+  {q:"Calculer lim(x→2) (x³ − 7x + 6) / (x² + 3x − 10).",c:"Forme 0/0. On factorise : x³ − 7x + 6 = (x − 2)(x² + 2x − 3) et x² + 3x − 10 = (x − 2)(x + 5). Après simplification, la limite est (4 + 4 − 3)/(2 + 5) = 5/7."},
+  {q:"f(x) = (x + sin x)/x sur ]0 ; +∞[. Calculer lim(x→+∞) f(x).",c:"Comme −1 ≤ sin x ≤ 1, on a (x − 1)/x ≤ f(x) ≤ (x + 1)/x. Les deux bornes tendent vers 1. Par le théorème des gendarmes, la limite est 1."}]},
+{titre:"2. Branches infinies et continuité",auteur:"Achille Yanga",
+ objectifs:["Déterminer les asymptotes et branches paraboliques","Étudier la continuité en un point","Appliquer le théorème des valeurs intermédiaires"],
+ resume:"Les asymptotes décrivent le comportement d’une courbe à l’infini ou près d’une valeur interdite. Une fonction est continue en x₀ si sa limite en x₀ est égale à f(x₀). Le théorème des valeurs intermédiaires prouve l’existence de solutions d’une équation.",
+ defs:["Asymptote verticale : si lim(x→x₀) f(x) = ±∞, la droite x = x₀ est asymptote verticale.","Asymptote horizontale : si lim(x→±∞) f(x) = a, la droite y = a est asymptote horizontale.","Asymptote oblique : si lim(x→±∞) [f(x) − (ax + b)] = 0, la droite y = ax + b est asymptote oblique.","f est continue en x₀ si f(x₀) existe et lim(x→x₀) f(x) = f(x₀).","Prolongement par continuité en x₀ : si f n’est pas définie en x₀ et lim(x→x₀) f(x) = l, on pose g(x₀) = l."],
+ formules:["Branche parabolique de direction (Ox) : lim f(x) = ∞ et lim f(x)/x = 0","Branche parabolique de direction (Oy) : lim f(x) = ∞ et lim f(x)/x = ∞","Continue en x₀ ⇔ limite à gauche = limite à droite = f(x₀)","Polynômes, fractions rationnelles et racines sont continus sur leur ensemble de définition","TVI : f continue sur [a ; b] et f(a)·f(b) < 0 ⇒ f(x) = 0 a au moins une solution dans ]a ; b[","Si de plus f est strictement monotone, la solution est unique"],
+ exemple:["Soit g(x) = x²·sin(1/x) sur ℝ*.","Comme −1 ≤ sin(1/x) ≤ 1, on a −x² ≤ g(x) ≤ x².","Par les gendarmes, lim(x→0) g(x) = 0.","On prolonge g par continuité en posant g(0) = 0."],
+ exos:[{q:"f(x) = (x³ + 1)/(x² + 3x + 2). Déterminer Df, puis montrer que f est prolongeable par continuité en −1.",c:"x² + 3x + 2 = (x + 1)(x + 2), donc Df = ℝ privé de {−2 ; −1}. Or x³ + 1 = (x + 1)(x² − x + 1). Pour x ≠ −1, f(x) = (x² − x + 1)/(x + 2), qui tend vers 3/1 = 3 quand x tend vers −1. On pose f(−1) = 3."},
+  {q:"Montrer que x³ + 2x − 1 = 0 a une unique solution α dans [0,4 ; 0,5].",c:"Soit f(x) = x³ + 2x − 1, continue (polynôme). f(0,4) = −0,136 et f(0,5) = 0,125, donc f(0,4)·f(0,5) < 0. De plus f′(x) = 3x² + 2 > 0, donc f est strictement croissante. D’après le TVI, il existe une unique solution α dans [0,4 ; 0,5]."}]},
+{titre:"3. Dérivabilité et dérivées",auteur:"Achille Yanga",
+ objectifs:["Calculer un nombre dérivé et l’équation d’une tangente","Connaître les dérivées usuelles","Dériver sommes, produits, quotients et composées"],
+ resume:"f est dérivable en x₀ si le taux de variation a une limite finie. Ce nombre dérivé est le coefficient directeur de la tangente à la courbe en x₀.",
+ defs:["Nombre dérivé : f′(x₀) = lim(x→x₀) (f(x) − f(x₀)) / (x − x₀), s’il existe et est fini.","Si cette limite vaut 0 : tangente horizontale d’équation y = f(x₀).","Si cette limite est infinie : f n’est pas dérivable en x₀, la tangente est verticale d’équation x = x₀.","Dérivabilité à gauche ou à droite : même limite, prise à gauche ou à droite de x₀."],
+ formules:["Tangente en x₀ : y = f′(x₀)(x − x₀) + f(x₀)","f dérivable en x₀ ⇔ dérivées à gauche et à droite égales","(xⁿ)′ = n·xⁿ⁻¹ ; (√x)′ = 1/(2√x) ; (1/x)′ = −1/x²","(sin x)′ = cos x ; (cos x)′ = −sin x","(u + v)′ = u′ + v′ ; (u·v)′ = u′v + uv′","(u/v)′ = (u′v − uv′) / v²","(g∘f)′(x) = f′(x) · g′(f(x))","Dérivée seconde : f″ = (f′)′"],
+ exemple:["Tangente à f(x) = x² au point d’abscisse 1.","f′(x) = 2x, donc f′(1) = 2 et f(1) = 1.","T : y = 2(x − 1) + 1, soit y = 2x − 1."],
+ exos:[{q:"Dériver g(x) = x³ − 4x + 7.",c:"g′(x) = 3x² − 4."},{q:"Dériver h(x) = (2x + 1)/(x − 3).",c:"h′(x) = (2(x − 3) − (2x + 1)) / (x − 3)² = −7 / (x − 3)², pour x ≠ 3."}]},
+{titre:"Suites numériques",
+ objectifs:["Reconnaître une suite arithmétique ou géométrique","Calculer un terme et une somme","Étudier la convergence d’une suite géométrique"],
+ resume:"Une suite associe un nombre uₙ à chaque entier n. Les suites arithmétiques augmentent d’une valeur constante, les suites géométriques se multiplient par une valeur constante.",
+ defs:["Suite arithmétique de raison r : uₙ₊₁ = uₙ + r.","Suite géométrique de raison q : uₙ₊₁ = q·uₙ.","Une suite converge si ses termes se rapprochent d’une limite finie."],
+ formules:["Arithmétique : uₙ = u₀ + n·r","Somme de n+1 termes : S = (n+1)(u₀ + uₙ) / 2","Géométrique : uₙ = u₀·qⁿ","Somme : S = u₀(1 − qⁿ⁺¹) / (1 − q), q ≠ 1","Si |q| < 1, alors qⁿ tend vers 0"],
+ exemple:["Soit (uₙ) arithmétique avec u₀ = 2 et r = 3.","Alors uₙ = 2 + 3n.","Donc u₁₀ = 2 + 30 = 32."],
+ exos:[{q:"(uₙ) est géométrique, u₀ = 5 et q = 2. Calculer u₄ et la somme u₀ + … + u₄.",c:"u₄ = 5 × 2⁴ = 80. S = 5(1 − 2⁵)/(1 − 2) = 5 × (−31)/(−1) = 155."}]},
+{titre:"Logarithme népérien",
+ objectifs:["Connaître le domaine de ln","Utiliser les propriétés algébriques","Résoudre équations et inéquations avec ln"],
+ resume:"La fonction ln est définie sur ]0 ; +∞[. Elle est la réciproque de la fonction exponentielle et transforme les produits en sommes.",
+ defs:["ln(eˣ) = x pour tout réel x.","e^(ln x) = x pour tout x > 0."],
+ formules:["ln(a·b) = ln a + ln b","ln(a/b) = ln a − ln b","ln(aⁿ) = n·ln a","ln 1 = 0 et ln e = 1","(ln x)′ = 1/x"],
+ exemple:["Résoudre ln(x − 1) = 0.","Condition : x − 1 > 0, donc x > 1.","ln(x − 1) = 0 équivaut à x − 1 = 1, donc x = 2 (valide car 2 > 1)."],
+ exos:[{q:"Résoudre ln(2x) = ln(x + 3).",c:"Conditions : x > 0. On égalise : 2x = x + 3, donc x = 3 (valide)."}]},
+{titre:"Fonction exponentielle",
+ objectifs:["Connaître les propriétés de eˣ","Dériver des fonctions de la forme e^u","Connaître les limites usuelles"],
+ resume:"La fonction exponentielle est l’unique fonction dérivable sur ℝ égale à sa dérivée et valant 1 en 0. Elle est strictement positive et strictement croissante.",
+ defs:["exp(x) = eˣ, avec e⁰ = 1."],
+ formules:["eᵃ⁺ᵇ = eᵃ·eᵇ","eᵃ⁻ᵇ = eᵃ / eᵇ","(eᵃ)ⁿ = eⁿᵃ","(eˣ)′ = eˣ","(e^u)′ = u′·e^u","Limite en +∞ : eˣ tend vers +∞","Limite en −∞ : eˣ tend vers 0"],
+ exemple:["Soit f(x) = e^(2x).","Ici u(x) = 2x, donc u′(x) = 2.","f′(x) = 2·e^(2x)."],
+ exos:[{q:"Résoudre e^(2x) = e^(x + 1).",c:"Les exponentielles sont égales si les exposants le sont : 2x = x + 1, donc x = 1."}]}
+]};
+
+/* ===== QUIZ : clé = "Niveau|Matière|Titre du chapitre" (le titre doit être identique au cours) ===== */
+var QUIZ={
+"Terminale|Mathématiques|1. Fonctions numériques : définition et limites":[
+ {d:"Facile",q:"Quel est l’ensemble de définition de 1/(x − 2) ?",o:["ℝ","ℝ privé de 2","]2 ; +∞[","[2 ; +∞["],r:1,e:"Le dénominateur ne doit pas s’annuler : x ≠ 2."},
+ {d:"Facile",q:"lim(x→+∞) (3x² + 5x) vaut :",o:["0","3","+∞","5"],r:2,e:"On garde 3x², qui tend vers +∞."},
+ {d:"Moyen",q:"lim(x→0) sin(3x) / x vaut :",o:["1","3","0","+∞"],r:1,e:"lim sin(ax)/x = a, ici a = 3."},
+ {d:"Moyen",q:"Ensemble de définition de √(x − 4) :",o:["]4 ; +∞[","[4 ; +∞[","ℝ","]−∞ ; 4]"],r:1,e:"Il faut x − 4 ≥ 0, donc x ≥ 4."},
+ {d:"Moyen",q:"Laquelle de ces formes est indéterminée ?",o:["0 × 5","+∞ − ∞","3 + ∞","2 / ∞"],r:1,e:"+∞ − ∞ est une forme indéterminée ; les autres donnent 0, +∞ et 0."}],
+"Terminale|Mathématiques|2. Branches infinies et continuité":[
+ {d:"Facile",q:"Si lim(x→+∞) f(x) = 2, la courbe admet :",o:["la droite x = 2","la droite y = 2","la droite y = x + 2","aucune asymptote"],r:1,e:"Une limite finie a en +∞ donne l’asymptote horizontale y = a."},
+ {d:"Facile",q:"Si lim(x→1) f(x) = +∞, la courbe admet :",o:["la droite y = 1","la droite x = 1","la droite x = +∞","aucune asymptote"],r:1,e:"C’est une asymptote verticale d’équation x = 1."},
+ {d:"Moyen",q:"f est continue en x₀ si :",o:["f n’est pas définie en x₀","lim(x→x₀) f(x) = f(x₀)","f′(x₀) = 0","f(x₀) = 0"],r:1,e:"C’est la définition de la continuité en un point."},
+ {d:"Moyen",q:"f est continue sur [a ; b], f(a) = −2 et f(b) = 3. Alors :",o:["f(x) = 0 a au moins une solution","f(x) = 0 n’a pas de solution","f est croissante","f(x) = 0 a exactement deux solutions"],r:0,e:"f(a)·f(b) < 0 : le TVI donne au moins une solution dans ]a ; b[."}],
+"Terminale|Mathématiques|3. Dérivabilité et dérivées":[
+ {d:"Facile",q:"Quelle est la dérivée de x² ?",o:["x","2x","x²","2"],r:1,e:"(xⁿ)′ = n·xⁿ⁻¹, donc (x²)′ = 2x."},
+ {d:"Facile",q:"Quelle est la dérivée d’une constante ?",o:["1","La constante","0","x"],r:2,e:"Une constante ne varie pas : sa dérivée est nulle."},
+ {d:"Moyen",q:"Dérivée de 3x² + 5x ?",o:["6x + 5","3x + 5","6x² + 5","6x"],r:0,e:"(3x²)′ = 6x et (5x)′ = 5."},
+ {d:"Moyen",q:"Équation de la tangente en x₀ :",o:["y = f′(x₀)(x − x₀) + f(x₀)","y = f(x₀)(x − x₀)","y = f′(x₀)·x","y = f(x₀) + x₀"],r:0,e:"C’est la formule de la tangente à la courbe en x₀."},
+ {d:"Moyen",q:"Dérivée de 1/x ?",o:["1","−1/x²","1/x²","ln x"],r:1,e:"(1/x)′ = −1/x² pour x ≠ 0."}],
+"Terminale|Mathématiques|Suites numériques":[
+ {d:"Facile",q:"u₀ = 1 et u₁ = 4 pour une suite arithmétique. Quelle est la raison ?",o:["2","3","4","5"],r:1,e:"r = u₁ − u₀ = 4 − 1 = 3."},
+ {d:"Facile",q:"uₙ = 5 + 2n. Que vaut u₁₀ ?",o:["20","25","30","15"],r:1,e:"u₁₀ = 5 + 2 × 10 = 25."},
+ {d:"Moyen",q:"Suite géométrique avec u₀ = 3 et q = 2. Que vaut u₃ ?",o:["12","18","24","48"],r:2,e:"u₃ = 3 × 2³ = 3 × 8 = 24."},
+ {d:"Moyen",q:"Vers quoi converge la suite (1/2)ⁿ ?",o:["+∞","1","0","1/2"],r:2,e:"Si |q| < 1, alors qⁿ tend vers 0."}],
+"Terminale|Mathématiques|Logarithme népérien":[
+ {d:"Facile",q:"Que vaut ln 1 ?",o:["1","0","e","Non défini"],r:1,e:"ln 1 = 0 car e⁰ = 1."},
+ {d:"Facile",q:"Que vaut ln(e²) ?",o:["e","1","2","2e"],r:2,e:"ln(eˣ) = x, donc ln(e²) = 2."},
+ {d:"Moyen",q:"ln 6 est égal à :",o:["ln 2 × ln 3","ln 2 + ln 3","ln 2 − ln 3","ln 3 / ln 2"],r:1,e:"ln(a·b) = ln a + ln b, donc ln 6 = ln 2 + ln 3."},
+ {d:"Moyen",q:"Pour quelles valeurs de x ln(x − 2) existe-t-il ?",o:["x > 0","x > 2","x ≥ 2","x < 2"],r:1,e:"Il faut x − 2 > 0, donc x > 2."}],
+"Terminale|Mathématiques|Fonction exponentielle":[
+ {d:"Facile",q:"Que vaut e⁰ ?",o:["0","1","e","Non défini"],r:1,e:"Par définition, e⁰ = 1."},
+ {d:"Facile",q:"Quelle affirmation est vraie ?",o:["eˣ peut être négatif","eˣ est toujours strictement positif","eˣ s’annule en 0","eˣ est décroissante"],r:1,e:"Pour tout réel x, eˣ > 0."},
+ {d:"Moyen",q:"e³ × e² est égal à :",o:["e⁶","e⁵","e¹","2e⁵"],r:1,e:"eᵃ·eᵇ = eᵃ⁺ᵇ, donc e³·e² = e⁵."},
+ {d:"Moyen",q:"Résolution de e^(2x) = e^(x + 1) :",o:["x = 0","x = 1","x = 2","x = −1"],r:1,e:"2x = x + 1, donc x = 1."}]
+};
+
+/* ===== SVT Terminale (cours de Josué Moudiongui, collection « La main sainte ») ===== */
+COURS["Terminale|SVT"]=[
+{titre:"Cartographie 1 : repères, coordonnées et reliefs",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Situer un point avec la latitude et la longitude","Connaître les repères géographiques","Reconnaître les principales formes de relief"],
+ resume:"La cartographie est l’art de dresser les cartes. La télédétection permet d’obtenir à distance des informations sur la surface de la Terre, à partir de la photographie aérienne.",
+ defs:["Équateur : ligne imaginaire perpendiculaire à l’axe de rotation de la Terre. Elle divise le globe en hémisphère nord et hémisphère sud.","Parallèles : lignes imaginaires parallèles à l’équateur.","Méridiens : cercles imaginaires perpendiculaires à l’équateur, qui passent par les pôles.","Longitude : coordonnée, en degrés, à l’Est ou à l’Ouest du méridien de Greenwich.","Latitude : coordonnée, en degrés, par rapport à l’équateur.","Relief : ensemble des inégalités de la surface terrestre."],
+ formules:["Méridien d’origine : Greenwich (longitude 0°)","La Terre compte 24 fuseaux horaires de 15° chacun","1 h = 15° de longitude","Montagne : altitude très élevée, pentes fortes, sommet","Colline : petite élévation de terrain","Plateau : région plate d’altitude élevée, versants abrupts","Plaine : grande étendue plate","Vallée : espace allongé entre deux zones plus élevées","Cuvette : dépression large fermée de tous côtés","Falaise : escarpement dû à l’érosion marine ou à une faille"],
+ exemple:["Deux lieux sont séparés de 45° de longitude.","1 h correspond à 15°.","Le décalage horaire est 45 ÷ 15 = 3 heures."],
+ exos:[{q:"Deux villes sont séparées de 30° de longitude. Quel est le décalage horaire ?",c:"1 h = 15°, donc 30 ÷ 15 = 2 heures."},{q:"Quelle différence y a-t-il entre altitude et profondeur ?",c:"L’altitude est la hauteur d’un lieu au-dessus du niveau de la mer. La profondeur se mesure vers le bas, sous le niveau de la mer."}]},
+{titre:"Cartographie 2 : la carte topographique",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Connaître les éléments d’une carte topographique","Calculer équidistance, échelle et pente","Reconnaître les formes de relief sur une carte"],
+ resume:"La carte topographique est une carte détaillée d’une portion de territoire, avec des indications précises sur les altitudes. Les courbes de niveau relient les points situés à la même altitude.",
+ defs:["Courbe normale : trait fin, séparée des autres par l’équidistance.","Courbe maîtresse : trait épais, elle porte son altitude.","Courbe intercalaire : trait discontinu, séparée par une demi-équidistance.","Thalweg : ligne discontinue reliant les points les plus bas d’une vallée ou du lit d’un cours d’eau.","Équidistance : distance verticale entre deux courbes normales consécutives (valeur constante).","Écartement : distance horizontale entre deux courbes normales consécutives (valeur variable).","Point coté : point isolé (sommet ou cuvette) portant son altitude.","Échelle : rapport entre une distance sur la carte et la distance réelle."],
+ formules:["Équidistance = ΔH / n (ΔH : différence d’altitude, n : nombre d’intervalles)","Si le résultat a une virgule : arrondir au multiple de 5 inférieur le plus proche","Échelle : E = d / D (distances en cm)","Grande échelle : dénominateur petit, petite superficie représentée","Petite échelle : dénominateur grand, grande superficie représentée","Pente (%) = (ΔH / D) × 100, D : distance horizontale","Falaise ou pente forte : courbes de niveau très serrées","Vallée : courbes en V ou en U","Sommet : courbes concentriques, altitude centrale plus haute","Cuvette : courbes concentriques, altitude centrale plus basse","Rose des vents : étoile à 32 divisions"],
+ exemple:["Une carte montre 10 cm pour une distance réelle de 500 m.","500 m = 50 000 cm.","E = 10 / 50 000 = 1/5 000."],
+ exos:[{q:"Deux courbes maîtresses de 200 m et 300 m sont séparées par 4 intervalles. Calculer l’équidistance.",c:"ΔH = 300 − 200 = 100 m. Équidistance = 100 / 4 = 25 m."},{q:"Entre deux points, le dénivelé est de 50 m pour 500 m de distance horizontale. Calculer la pente.",c:"P = (50 / 500) × 100 = 10 %."},{q:"Sur une carte au 1/50 000, 4 cm représentent quelle distance réelle ?",c:"4 × 50 000 = 200 000 cm, soit 2 km."}]}
+];
+QUIZ["Terminale|SVT|Cartographie 1 : repères, coordonnées et reliefs"]=[
+ {d:"Facile",q:"Quel méridien est le méridien d’origine ?",o:["L’équateur","Greenwich","Celui du pôle Nord","Aucun"],r:1,e:"Le méridien de Greenwich est la longitude 0°."},
+ {d:"Facile",q:"La latitude se mesure par rapport à :",o:["Greenwich","L’équateur","L’altitude","L’échelle"],r:1,e:"La latitude est la mesure, en degrés, par rapport à l’équateur."},
+ {d:"Moyen",q:"Un fuseau horaire couvre :",o:["10° de longitude","15° de longitude","24° de longitude","30° de longitude"],r:1,e:"1 h correspond à 15°, et il y a 24 fuseaux."},
+ {d:"Moyen",q:"Une dépression large fermée de tous côtés est :",o:["Un plateau","Une cuvette","Une vallée","Une falaise"],r:1,e:"C’est la définition d’une cuvette."}];
+QUIZ["Terminale|SVT|Cartographie 2 : la carte topographique"]=[
+ {d:"Facile",q:"Les courbes de niveau relient des points :",o:["De même altitude","De même pente","De même distance","De même profondeur"],r:0,e:"Une courbe de niveau relie les points situés à la même altitude."},
+ {d:"Facile",q:"Une vallée apparaît sur la carte par des courbes en :",o:["Cercles concentriques","V ou U","Lignes droites","Carrés"],r:1,e:"Les courbes d’une vallée ont la forme d’un V ou d’un U."},
+ {d:"Moyen",q:"Courbes maîtresses de 200 m et 300 m, séparées par 4 intervalles. L’équidistance vaut :",o:["20 m","25 m","50 m","100 m"],r:1,e:"100 / 4 = 25 m."},
+ {d:"Moyen",q:"Sur une carte au 1/50 000, 4 cm représentent :",o:["200 m","2 km","20 km","500 m"],r:1,e:"4 × 50 000 = 200 000 cm = 2 km."},
+ {d:"Moyen",q:"Des courbes de niveau très serrées indiquent :",o:["Une pente faible","Une pente forte","Une plaine","Une cuvette"],r:1,e:"Un écartement faible traduit une pente forte, comme une falaise."}];
+
+/* ===== SVT : Tectonique globale ===== */
+COURS["Terminale|SVT"].push(
+{titre:"Tectonique 1 : structure interne du globe",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Distinguer méthodes directe et indirecte","Connaître les ondes sismiques P, S et L","Décrire les enveloppes et les discontinuités du globe"],
+ resume:"La tectonique globale est la théorie selon laquelle la lithosphère, couche superficielle rigide, flotte sur l’asthénosphère, moins rigide. La structure interne de la Terre est connue surtout grâce à la propagation des ondes sismiques.",
+ defs:["Méthode directe : analyse de carottes de forage et observation des fonds océaniques, limitée à environ 13 km de profondeur.","Méthode indirecte (sismologie) : étude de la propagation des ondes sismiques enregistrées sur un sismogramme.","Discontinuité : limite où la vitesse des ondes change brusquement.","Lithosphère : croûte + manteau superficiel, rigide, elle se casse sous les contraintes.","Asthénosphère : couche plus souple (ductile), elle se déforme sans se casser."],
+ formules:["Ondes P : les plus rapides, enregistrées en premier, ondes de compression, traversent solides et liquides","Ondes S : enregistrées en second, ondes de cisaillement, traversent uniquement les solides","Ondes L : ondes de surface, les plus lentes, arrivent en dernier","Moho : limite croûte / manteau","Discontinuité de Gutenberg (≈ 2 900 km) : limite manteau / noyau externe","Discontinuité de Lehmann (≈ 5 100 km) : limite noyau externe / graine","Croûte : environ 1 % du volume du globe","Noyau externe : fluide, densité ≈ 11","Graine (noyau interne) : solide, densité ≈ 14"],
+ exemple:["Vers 2 900 km de profondeur, les ondes S disparaissent.","Or les ondes S ne se propagent que dans les solides.","Donc le noyau externe est liquide."],
+ exos:[{q:"Pourquoi la méthode directe ne suffit-elle pas pour étudier l’intérieur du globe ?",c:"Les forages ne dépassent pas environ 13 km de profondeur, alors que le rayon de la Terre est de 6 371 km."},{q:"Citez les quatre enveloppes de la Terre, de la périphérie vers le centre.",c:"La croûte (écorce), le manteau, le noyau externe et la graine (noyau interne)."}]},
+{titre:"Tectonique 2 : dérive des continents et expansion océanique",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Énoncer la théorie de Wegener et ses arguments","Décrire la morphologie des fonds océaniques","Expliquer l’expansion océanique et calculer sa vitesse"],
+ resume:"Wegener (1912) propose que les continents formaient un seul bloc, la Pangée, aujourd’hui fragmenté. Sa théorie est complétée par la découverte de l’expansion des fonds océaniques et des courants de convection.",
+ defs:["Pangée : supercontinent initial, entouré de l’océan Panthalassa.","Gondwana (hémisphère sud) et Laurasie (hémisphère nord) : les deux blocs issus de la Pangée.","Dorsale médio-océanique : chaîne de montagnes sous-marine d’où sort le magma par le rift.","Accrétion : formation de croûte océanique nouvelle à la dorsale.","Courant de convection : montée de matière chaude sous la dorsale, refroidissement, puis descente dans les fosses."],
+ formules:["Argument morphologique : les côtes d’Afrique et d’Amérique du Sud s’emboîtent","Argument paléontologique : fossiles identiques (Mésosaurus) des deux côtés de l’Atlantique","Argument paléoclimatique : traces de glaciers (tillites) sur les continents du sud","Argument stratigraphique : mêmes séries de roches (Permien, Trias)","Argument paléomagnétique : les déplacements du pôle magnétique s’écartent progressivement","L’âge des sédiments augmente quand on s’éloigne de la dorsale","Vitesse = distance / temps","Vitesse d’expansion = 2 × vitesse d’écartement d’un côté de la dorsale","Marge active : volcanisme et séismes, fosse océanique ; marge passive : pas d’activité"],
+ exemple:["Un point est à 100 km de l’axe de la dorsale, sur des sédiments de 5 millions d’années.","100 km = 10 000 000 cm. Vitesse d’un côté : 10 000 000 / 5 000 000 = 2 cm/an.","Vitesse d’expansion : 2 × 2 = 4 cm/an."],
+ exos:[{q:"Un point est à 150 km de l’axe de la dorsale, sur un basalte de 10 millions d’années. Calculer la vitesse d’expansion.",c:"150 km = 15 000 000 cm. Vitesse d’un côté : 15 000 000 / 10 000 000 = 1,5 cm/an. Expansion : 2 × 1,5 = 3 cm/an."},{q:"Pourquoi la théorie de Wegener a-t-elle d’abord été rejetée ?",c:"Elle ne proposait pas de mécanisme scientifique pour expliquer le déplacement des continents. Les courants de convection et l’expansion océanique l’ont ensuite soutenue."}]},
+{titre:"Tectonique 3 : tectonique des plaques et conséquences",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Définir une plaque lithosphérique","Distinguer les trois types de frontières","Citer les conséquences du déplacement des plaques"],
+ resume:"La lithosphère est découpée en 12 plaques qui se déplacent horizontalement, à des vitesses de 2 à 11 cm/an. Elles s’éloignent (divergence), se rapprochent (convergence) ou coulissent.",
+ defs:["Plaque lithosphérique : portion rigide de la lithosphère (croûte + manteau superficiel).","Subduction : enfoncement d’une plaque océanique dense sous une plaque plus légère.","Obduction : chevauchement d’une croûte océanique sur une croûte continentale.","Collision : affrontement de deux plaques continentales, après fermeture d’un océan.","Faille : cassure des couches de terrain avec déplacement d’un compartiment par rapport à l’autre."],
+ formules:["12 plaques : 3 océaniques (Nazca, Cocos, Pacifique) et 9 mixtes","Frontière divergente : écartement, dorsale, rift, volcanisme basaltique","Frontière convergente : subduction, obduction, collision, volcanisme explosif","Frontière transformante : coulissage le long d’une faille (ex. San Andreas)","Divergence : océanisation, volcanisme, failles normales","Subduction : séismes, fosses océaniques, magmatisme, orogenèse, failles inverses","Collision : orogenèse, plis, failles inverses, métamorphisme","Coulissage : séismes","Himalaya : collision Inde – Eurasie ; Alpes : rapprochement Afrique – Eurasie"],
+ exemple:["Deux plaques s’éloignent l’une de l’autre sous l’océan.","Du magma basaltique monte par le rift de la dorsale.","Il s’agit d’une frontière divergente : de la croûte océanique se forme (accrétion)."],
+ exos:[{q:"Quelle est la différence entre subduction et obduction ?",c:"Dans la subduction, une plaque océanique dense s’enfonce sous une autre. Dans l’obduction, une portion de croûte océanique chevauche une croûte continentale."},{q:"Citez trois conséquences de la convergence par subduction.",c:"Par exemple : les séismes, les fosses océaniques, l’orogenèse (chaînes de montagnes), le magmatisme, les failles inverses."}]}
+);
+QUIZ["Terminale|SVT|Tectonique 1 : structure interne du globe"]=[
+ {d:"Facile",q:"Quelles ondes sont enregistrées en premier sur un sismogramme ?",o:["Les ondes S","Les ondes P","Les ondes L","Aucune"],r:1,e:"Les ondes P sont les plus rapides."},
+ {d:"Facile",q:"Les ondes S se propagent :",o:["Dans les solides et les liquides","Uniquement dans les solides","Dans l’air","Uniquement dans les liquides"],r:1,e:"Les ondes S sont des ondes de cisaillement : elles ne traversent que les solides."},
+ {d:"Moyen",q:"La disparition des ondes S vers 2 900 km indique :",o:["Un noyau externe liquide","Un manteau solide","Une croûte épaisse","Une graine solide"],r:0,e:"Les ondes S ne traversent pas les liquides."},
+ {d:"Moyen",q:"Quelle discontinuité sépare la croûte du manteau ?",o:["Gutenberg","Moho","Lehmann","Wadati"],r:1,e:"C’est la discontinuité de Mohorovičić (Moho)."},
+ {d:"Moyen",q:"La graine (noyau interne) est :",o:["Liquide, densité 11","Solide, densité 14","Gazeuse","Solide, densité 3,3"],r:1,e:"La graine est solide, de densité environ 14."}];
+QUIZ["Terminale|SVT|Tectonique 2 : dérive des continents et expansion océanique"]=[
+ {d:"Facile",q:"Qui a proposé la dérive des continents en 1912 ?",o:["Wegener","Mohorovičić","Gutenberg","Lehmann"],r:0,e:"Alfred Wegener, météorologiste allemand."},
+ {d:"Facile",q:"Le Mésosaurus trouvé en Afrique et au Brésil est un argument :",o:["Morphologique","Paléontologique","Stratigraphique","Paléomagnétique"],r:1,e:"Ce sont des fossiles : c’est un argument paléontologique."},
+ {d:"Moyen",q:"Où se forme la croûte océanique ?",o:["Dans les fosses","À la dorsale","Sur le plateau continental","Dans la plaine abyssale"],r:1,e:"La dorsale est la zone d’accrétion."},
+ {d:"Moyen",q:"Quand on s’éloigne de la dorsale, l’âge des sédiments :",o:["Diminue","Augmente","Reste constant","S’annule"],r:1,e:"Les nouveaux matériaux repoussent les anciens de part et d’autre du rift."},
+ {d:"Moyen",q:"Un point est à 100 km de l’axe, sur des sédiments de 5 millions d’années. Vitesse d’expansion totale :",o:["2 cm/an","4 cm/an","20 cm/an","1 cm/an"],r:1,e:"100 km / 5 Ma = 2 cm/an d’un côté, soit 4 cm/an au total."}];
+QUIZ["Terminale|SVT|Tectonique 3 : tectonique des plaques et conséquences"]=[
+ {d:"Facile",q:"Combien la lithosphère compte-t-elle de plaques ?",o:["7","9","12","24"],r:2,e:"La lithosphère est découpée en 12 plaques."},
+ {d:"Facile",q:"La subduction est :",o:["L’enfoncement d’une plaque océanique sous une plaque plus légère","L’écartement de deux plaques","Un glissement latéral","Le rapprochement de deux plaques continentales"],r:0,e:"La plaque océanique, plus dense, s’enfonce."},
+ {d:"Moyen",q:"Une frontière transformante se caractérise par :",o:["Un coulissage le long d’une faille","Une collision","Une accrétion","Une subduction"],r:0,e:"Les deux plaques glissent latéralement l’une contre l’autre."},
+ {d:"Moyen",q:"Quelle conséquence est liée à la divergence ?",o:["L’océanisation","L’obduction","La collision","Les plis"],r:0,e:"L’écartement des plaques forme de nouveaux océans."},
+ {d:"Moyen",q:"L’Himalaya résulte :",o:["De la collision Inde – Eurasie","De l’ouverture de l’Atlantique","D’une faille transformante","D’une dorsale"],r:0,e:"Deux plaques continentales se sont affrontées."}];
+
+/* ===== SVT : Géologie appliquée, Écologie, Cytologie ===== */
+COURS["Terminale|SVT"].push(
+{titre:"Géologie appliquée : ressources naturelles",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Distinguer ressources minérales et énergétiques","Associer un minerai à son métal","Expliquer l’origine du pétrole"],
+ resume:"La géologie appliquée regroupe les applications pratiques de la géologie : exploitation des ressources naturelles, génie civil et urbanisation.",
+ defs:["Ressources minérales : matières inorganiques exploitables du sous-sol (métaux et non-métaux).","Ressources énergétiques : matières qui produisent de l’énergie ; renouvelables (inépuisables) ou non renouvelables (épuisables).","Minerai : roche ou substance dont on peut extraire un métal de façon rentable.","Gisement : lieu d’accumulation naturelle d’un minerai.","Ressource exploitée : déjà en exploitation ; exploitable : disponible, mais pas encore exploitée."],
+ formules:["Bauxite → aluminium","Galène → plomb","Cassitérite → étain","Blende → zinc","Pyrite → fer","Calcaire : fabrication du ciment","Argile : tuiles, poterie, construction","Granite et grès : construction et ballast de chemin de fer","Or et diamant : bijouterie","Pétrole : énergie fossile non renouvelable"],
+ exemple:["Origine du pétrole :","1) Accumulation de sédiments organiques au fond de l’eau.","2) Transformation sous l’effet de la température et de la pression.","3) Piégeage dans une roche mère surmontée d’une couche imperméable."],
+ exos:[{q:"Citez deux intérêts de l’étude des ressources naturelles.",c:"Intérêt scientifique : connaître l’origine et le mode de formation des gisements. Intérêt économique : apporter des devises et améliorer les conditions de vie."},{q:"Le vent est-il une ressource renouvelable ?",c:"Oui, c’est une ressource énergétique renouvelable (inépuisable)."}]},
+{titre:"Écologie : l’Homme et l’environnement",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Définir les notions d’écologie","Citer les actions néfastes de l’Homme","Proposer des solutions de protection"],
+ resume:"L’écologie étudie les êtres vivants et leur milieu de vie. L’Homme agit sur l’environnement et peut le dégrader : il doit donc le protéger.",
+ defs:["Biocénose : ensemble des êtres vivants d’un milieu.","Biotope : milieu physico-chimique où vivent ces êtres.","Écosystème : biocénose + biotope.","Pollution : introduction de substances nocives dans un milieu.","Déforestation : destruction de la forêt ; savanisation : remplacement de la forêt par la savane.","Braconnage : chasse ou pêche abusive menant à l’extermination d’espèces.","Lutte biologique : destruction d’un être gênant par son ennemi naturel."],
+ formules:["Actions néfastes : chasse et pêche abusives, feux de brousse, pollutions, surpâturage, pesticides","Déboisement → désertification : solution = reboisement","Chasse abusive : réglementer, créer parcs et réserves","Pesticides : remplacer par la lutte biologique","Pollution de l’eau : épurer les eaux usées","Monoculture : varier les espèces, engrais organiques","Chaîne alimentaire : chaque être mange le précédent et devient la proie du suivant"],
+ exemple:["Problème : des feux de brousse répétés.","Conséquences : disparition de la flore et de la faune, dégradation du sol, maladies respiratoires.","Solutions : lois contre les incendies et création d’observatoires des feux."],
+ exos:[{q:"Différence entre biotope et biocénose ?",c:"Le biotope est le milieu physico-chimique ; la biocénose est l’ensemble des êtres vivants qui l’occupent. Les deux forment l’écosystème."},{q:"Pourquoi remplacer les pesticides par la lutte biologique ?",c:"Les pesticides polluent le milieu et détruisent des espèces utiles ; la lutte biologique utilise un ennemi naturel du nuisible, sans polluer."}]},
+{titre:"Divisions cellulaires 1 : la mitose",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les 4 phases de la mitose","Interpréter l’évolution de la quantité d’ADN","Comparer cellule animale et végétale"],
+ resume:"La mitose donne, à partir d’une cellule mère, deux cellules filles identiques entre elles et à la cellule mère : c’est une reproduction conforme. Elle assure la croissance et le renouvellement des cellules.",
+ defs:["Interphase : période de repos entre deux divisions (phase S : duplication de l’ADN).","Cycle cellulaire = interphase + mitose.","Caryotype : nombre et forme des chromosomes d’une cellule.","Caryocinèse : division du noyau ; cytodiérèse : division du cytoplasme."],
+ formules:["Prophase : chromosomes visibles, en désordre, nucléole et enveloppe nucléaire disparaissent","Métaphase : chromosomes sur le plan équatorial (plaque équatoriale), meilleur moment pour le caryotype","Anaphase : clivage des centromères, migration polaire des chromosomes fils","Télophase : reconstitution des noyaux et cytodiérèse","Quantité d’ADN : Q → 2Q (phase S) → 2Q → Q (anaphase)","Cellule végétale : pas d’asters, nouvelle paroi (phragmoplaste)","Cellule animale : cytodiérèse par étranglement"],
+ exemple:["Une cellule 2n = 4 entre en mitose.","Elle donne 2 cellules filles.","Chacune a 2n = 4 chromosomes : la mitose conserve le caryotype."],
+ exos:[{q:"Quelle est la caractéristique essentielle de l’anaphase ?",c:"La migration polaire des chromosomes fils après clivage des centromères."},{q:"Pourquoi la quantité d’ADN double-t-elle avant la mitose ?",c:"Pendant la phase S de l’interphase, l’ADN est dupliqué : chaque cellule fille recevra une copie complète."}]},
+{titre:"Divisions cellulaires 2 : la méiose",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les deux divisions de la méiose","Expliquer les deux brassages","Connaître les erreurs de la méiose"],
+ resume:"La méiose transforme une cellule diploïde (2n) en quatre cellules haploïdes (n) : les gamètes. Elle réduit le nombre de chromosomes et assure la diversité génétique.",
+ defs:["Division réductionnelle (méiose I) : passage de 2n à n chromosomes fissurés.","Division équationnelle (méiose II) : se déroule comme une mitose, donne des chromosomes fils.","Chiasma : zone de contact entre chromatides non sœurs, suivi du crossing-over (échange de segments).","Brassage intrachromosomique : en prophase I ; interchromosomique : en anaphase I."],
+ formules:["1 cellule 2n → 4 cellules haploïdes (n)","Prophase I : appariement des homologues (bivalents), chiasmas","Métaphase I : bivalents de part et d’autre du plan équatorial","Anaphase I : séparation des chromosomes homologues","Pour n paires de chromosomes : 2ⁿ combinaisons possibles","Non-disjonction → trisomie ou monosomie","La méiose produit spermatozoïdes et ovules"],
+ exemple:["Cellule 2n = 4, soit 2 paires de chromosomes.","Nombre de combinaisons en anaphase I : 2² = 4.","La méiose produit 4 types de gamètes possibles (sans crossing-over)."],
+ exos:[{q:"Combien de combinaisons chromosomiques pour 2n = 6 ?",c:"2n = 6 donne 3 paires : 2³ = 8 combinaisons."},{q:"Quelle différence essentielle entre mitose et méiose ?",c:"La mitose donne 2 cellules identiques à la cellule mère ; la méiose donne 4 cellules haploïdes génétiquement différentes."}]},
+{titre:"Synthèse des protéines",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Comparer ADN et ARN","Décrire transcription et traduction","Utiliser le code génétique"],
+ resume:"L’information génétique portée par l’ADN est transcrite en ARN messager dans le noyau, puis traduite en protéine au niveau des ribosomes.",
+ defs:["Nucléotide : sucre + base azotée + acide phosphorique.","Gène : séquence de nucléotides qui code une protéine.","Codon : triplet de nucléotides de l’ARNm ; anticodon : triplet de l’ARNt.","Mutation : modification de la séquence de nucléotides d’un gène."],
+ formules:["ADN : bicaténaire, désoxyribose, bases A T C G","ARN : monocaténaire, ribose, bases A U C G","Transcription (noyau) : ADN transcrit → ARNm grâce à l’ARN polymérase","Complémentarité : T→A, A→U, G→C, C→G","Code génétique : 64 codons, dont 61 codent 20 acides aminés","AUG : codon initiateur (méthionine)","UGA, UAG, UAA : codons stop","ARNm : plan ; ribosome : atelier ; ARNt : adaptateur","Traduction : initiation, élongation, terminaison"],
+ exemple:["Brin d’ADN transcrit : T A C G G A.","ARNm complémentaire : A U G C C U.","Codons : AUG (Met) puis CCU."],
+ exos:[{q:"Donner l’ARNm correspondant au brin d’ADN transcrit : T A C C G T.",c:"T→A, A→U, C→G, C→G, G→C, T→A : ARNm = A U G G C A."},{q:"Quel rôle joue l’ARN de transfert ?",c:"Il apporte l’acide aminé au ribosome et reconnaît le codon grâce à son anticodon."}]}
+);
+QUIZ["Terminale|SVT|Géologie appliquée : ressources naturelles"]=[
+ {d:"Facile",q:"La bauxite est le minerai de :",o:["Fer","Aluminium","Plomb","Zinc"],r:1,e:"La bauxite donne l’aluminium."},
+ {d:"Facile",q:"Le pétrole est une ressource :",o:["Renouvelable","Non renouvelable","Inorganique","Solaire"],r:1,e:"C’est une énergie fossile épuisable."},
+ {d:"Moyen",q:"Le calcaire sert surtout à fabriquer :",o:["Des bijoux","Du ciment","Des tuiles","Du verre"],r:1,e:"Le calcaire est la matière première du ciment."}];
+QUIZ["Terminale|SVT|Écologie : l’Homme et l’environnement"]=[
+ {d:"Facile",q:"Un écosystème est formé de :",o:["La faune seule","Biocénose + biotope","La flore seule","L’air et l’eau"],r:1,e:"Biocénose et biotope forment l’écosystème."},
+ {d:"Moyen",q:"Quelle solution contre le déboisement ?",o:["Le surpâturage","Le reboisement","Les pesticides","La monoculture"],r:1,e:"On reconstitue la forêt par le reboisement."},
+ {d:"Moyen",q:"La lutte biologique consiste à :",o:["Utiliser un ennemi naturel du nuisible","Épandre des pesticides","Brûler la brousse","Chasser les animaux"],r:0,e:"Elle remplace la lutte chimique."}];
+QUIZ["Terminale|SVT|Divisions cellulaires 1 : la mitose"]=[
+ {d:"Facile",q:"La plaque équatoriale se forme en :",o:["Prophase","Métaphase","Anaphase","Télophase"],r:1,e:"Les chromosomes se placent sur le plan équatorial en métaphase."},
+ {d:"Moyen",q:"À l’anaphase, la quantité d’ADN passe de :",o:["Q à 2Q","2Q à Q","2Q à 4Q","Q à Q/2"],r:1,e:"Les chromatides se séparent : la quantité d’ADN par cellule diminue de moitié."},
+ {d:"Moyen",q:"La mitose d’une cellule 2n = 4 donne :",o:["2 cellules à n = 2","4 cellules à n = 2","2 cellules à 2n = 4","4 cellules à 2n = 4"],r:2,e:"Reproduction conforme : 2 cellules identiques."}];
+QUIZ["Terminale|SVT|Divisions cellulaires 2 : la méiose"]=[
+ {d:"Facile",q:"La méiose donne :",o:["2 cellules diploïdes","4 cellules haploïdes","2 cellules haploïdes","4 cellules diploïdes"],r:1,e:"Une cellule 2n donne 4 gamètes à n chromosomes."},
+ {d:"Moyen",q:"Le crossing-over a lieu en :",o:["Prophase I","Anaphase I","Métaphase II","Télophase II"],r:0,e:"C’est le brassage intrachromosomique, en prophase I."},
+ {d:"Moyen",q:"Combien de combinaisons pour 2n = 6 ?",o:["3","6","8","16"],r:2,e:"3 paires : 2³ = 8."}];
+QUIZ["Terminale|SVT|Synthèse des protéines"]=[
+ {d:"Facile",q:"Quel codon est le codon initiateur ?",o:["UAA","AUG","UGA","GCC"],r:1,e:"AUG code la méthionine et lance la traduction."},
+ {d:"Facile",q:"Quelle base est propre à l’ARN ?",o:["Thymine","Uracile","Adénine","Guanine"],r:1,e:"L’uracile remplace la thymine dans l’ARN."},
+ {d:"Moyen",q:"ADN transcrit T A C : l’ARNm est :",o:["A U G","U A C","A T G","T A C"],r:0,e:"T→A, A→U, C→G."},
+ {d:"Moyen",q:"La traduction a lieu :",o:["Dans le noyau","Au niveau des ribosomes","Dans la mitochondrie seulement","Dans le nucléole"],r:1,e:"Les ribosomes sont l’atelier de fabrication des protéines."}];
+
+/* ===== SVT : Reproduction ===== */
+COURS["Terminale|SVT"].push(
+{titre:"Reproduction 1 : appareils et gonades",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les appareils reproducteurs mâle et femelle","Distinguer les rôles des organes","Expliquer pourquoi le testicule est une glande mixte"],
+ resume:"Chez l’Homme, la reproduction est sexuée : un spermatozoïde et un ovocyte II s’unissent pour former un zygote. Les gonades produisent les gamètes et les hormones sexuelles.",
+ defs:["Gonades : structures qui produisent les gamètes et maintiennent les caractères sexuels (testicules, ovaires).","Organes copulateurs : assurent le coït (pénis chez l’homme).","Voies génitales : transport des gamètes.","Glandes annexes : enrichissent le sperme (vésicules séminales, prostate, glandes de Cowper).","Glande mixte : à la fois exocrine et endocrine."],
+ formules:["Testicule : tubes séminifères → spermatozoïdes (fonction exocrine)","Cellules de Leydig → testostérone (fonction endocrine)","Cellule de Sertoli : cellule nourricière","Maturation des spermatozoïdes : épididyme","Sperme = spermatozoïdes + liquides séminal et prostatique ; le fructose fournit l’énergie","Ovaire : cortex (follicules) et médulla (zone stérile)","Cryptorchidie : testicules non descendus, sperme sans spermatozoïdes"],
+ exemple:["Le testicule libère des spermatozoïdes à l’extérieur : fonction exocrine.","Il libère aussi la testostérone dans le sang : fonction endocrine.","Il est donc une glande mixte."],
+ exos:[{q:"Quel est le rôle des cellules de Leydig ?",c:"Elles produisent la testostérone, responsable de l’apparition et du maintien des caractères sexuels secondaires."},{q:"Où les spermatozoïdes achèvent-ils leur maturation ?",c:"Dans l’épididyme, où ils acquièrent leur mobilité et leur aptitude à féconder."}]},
+{titre:"Reproduction 2 : gamétogenèse et puberté",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire la spermatogenèse et l’ovogenèse","Comparer les deux processus","Connaître les signes de la puberté"],
+ resume:"La gamétogenèse regroupe les divisions et transformations cellulaires qui produisent les gamètes : spermatogenèse dans les testicules, ovogenèse dans les ovaires.",
+ defs:["Spermatogenèse : formation des spermatozoïdes dans les tubes séminifères, en 4 phases.","Ovogenèse : formation de l’ovule, en 3 phases.","Spermiogenèse : transformation de la spermatide en spermatozoïde.","Atrésie : dégénérescence d’ovocytes, cause de la ménopause (vers 48 à 50 ans)."],
+ formules:["Spermatogenèse : multiplication → accroissement → maturation (méiose) → différenciation","1 spermatocyte I (2n) → 4 spermatides (n) → 4 spermatozoïdes","Ovogenèse : multiplication → accroissement → maturation (pas de différenciation)","1 ovocyte I → 1 ovocyte II + 1er globule polaire ; la 2e division n’a lieu qu’en cas de fécondation","Spermatogenèse : continue, de la puberté à la mort ; ovogenèse : discontinue, blocages successifs","Divisions cytoplasmiques égales (mâle), inégales (femelle)","Puberté : fille 8 à 13 ans (règles, seins) ; garçon 10 à 14 ans (voix, poils, éjaculations)"],
+ exemple:["Un spermatocyte I (2n) subit la méiose.","Première division : 2 spermatocytes II (n).","Deuxième division : 4 spermatides (n), puis 4 spermatozoïdes."],
+ exos:[{q:"Pourquoi n’y a-t-il pas de phase de différenciation dans l’ovogenèse ?",c:"Parce que l’ovotide ne diffère de l’ovule ni par la forme ni par les chromosomes ; c’est l’ovocyte II qui est fécondé."},{q:"Combien de gamètes fonctionnels donne un ovocyte I ? Et un spermatocyte I ?",c:"Un ovocyte I donne un seul ovule. Un spermatocyte I donne 4 spermatozoïdes."}]},
+{titre:"Reproduction 3 : cycle ovarien",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les stades du follicule","Situer les phases du cycle ovarien","Définir l’ovulation"],
+ resume:"Chez la femme, les cycles sexuels (menstruels) se répètent en moyenne tous les 28 jours. Le cycle ovarien comporte la phase folliculaire, l’ovulation et la phase lutéale.",
+ defs:["Follicule : ovocyte I entouré de cellules folliculaires ; il évolue du stade primordial au follicule mûr (De Graaf).","Ovulation : rupture du follicule mûr et libération de l’ovocyte II, bloqué en métaphase II.","Corps jaune : follicule rompu transformé par lutéinisation.","Folliculogenèse : passage d’un follicule primordial à un follicule mûr."],
+ formules:["Stades : primordial → primaire → secondaire → tertiaire (cavité ou antrum) → mûr → rompu","Phase folliculaire : jours 1 à 13","Ovulation : jour 14 (cycle de 28 jours)","Phase lutéale : 14 jours, formation du corps jaune","Cycle ovarien : 1 ou 2 follicules évoluent par cycle","Seuls 400 à 450 ovocytes évoluent jusqu’à l’ovulation dans la vie d’une femme"],
+ exemple:["Cycle de 28 jours.","Phase folliculaire : du jour 1 au jour 13.","Ovulation au jour 14, puis phase lutéale de 14 jours."],
+ exos:[{q:"Que devient le follicule après l’ovulation ?",c:"Il se transforme en corps jaune par lutéinisation et évolue pendant toute la phase lutéale."},{q:"Pourquoi la réserve d’ovocytes diminue-t-elle avant la ménopause ?",c:"Beaucoup d’ovocytes dégénèrent (atrésie) dès avant la naissance, ce qui épuise progressivement le stock."}]},
+{titre:"Reproduction des spermaphytes : fleur, pollen et ovule",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire une fleur bisexuée","Expliquer la formation du pollen et du sac embryonnaire","Distinguer les types de pollinisation"],
+ resume:"Les spermaphytes sont les plantes à fleurs et à graines. On distingue les gymnospermes (graines nues, pin) et les angiospermes (graines dans un fruit), eux-mêmes monocotylédones ou dicotylédones.",
+ defs:["Périanthe : calice (sépales) + corolle (pétales), organes protecteurs.","Androcée : ensemble des étamines (filet + anthère) ; gynécée : pistil (ovaire, style, stigmate).","Grain de pollen : gamétophyte mâle ; sac embryonnaire : gamétophyte femelle.","Pollinisation : transport du pollen de l’étamine au stigmate."],
+ formules:["Anthère : 4 sacs polliniques","Cellule mère du pollen (2n) → méiose → 4 microspores (n) → grain de pollen à 2 cellules","Ovule : une macrospore sur 4 survit, 3 mitoses → 8 noyaux → sac embryonnaire","Autopollinisation (autogamie) : même fleur","Pollinisation croisée (hétérogamie) : autre fleur de la même espèce","Vent : anémophilie ; eau : hydrophilie ; insectes : entomophilie ; oiseaux : ornithophilie","Fécondation : germination du pollen, tube pollinique, double fécondation"],
+ exemple:["Une cellule mère de pollen subit la méiose.","Elle donne 4 microspores haploïdes.","Chacune devient un grain de pollen avec une cellule végétative et une cellule reproductrice."],
+ exos:[{q:"Pollinisation par des insectes : de quel type s’agit-il ?",c:"C’est une pollinisation croisée par un agent vivant : l’entomophilie."},{q:"Quelle différence entre gymnospermes et angiospermes ?",c:"Les gymnospermes (pin) ont des graines nues ; les angiospermes (hibiscus) ont leurs graines cachées dans un fruit."}]}
+);
+QUIZ["Terminale|SVT|Reproduction 1 : appareils et gonades"]=[
+ {d:"Facile",q:"Quelle hormone produisent les cellules de Leydig ?",o:["Progestérone","Testostérone","Œstrogènes","Insuline"],r:1,e:"Les cellules de Leydig produisent la testostérone."},
+ {d:"Moyen",q:"Le testicule est une glande :",o:["Exocrine","Endocrine","Mixte","Aucune"],r:2,e:"Il libère des gamètes et des hormones."},
+ {d:"Moyen",q:"La maturation des spermatozoïdes s’achève dans :",o:["L’épididyme","La prostate","L’urètre","La vessie"],r:0,e:"Ils y acquièrent mobilité et pouvoir fécondant."}];
+QUIZ["Terminale|SVT|Reproduction 2 : gamétogenèse et puberté"]=[
+ {d:"Facile",q:"Un spermatocyte I donne :",o:["1 spermatozoïde","2 spermatozoïdes","4 spermatozoïdes","8 spermatozoïdes"],r:2,e:"La méiose donne 4 spermatides, puis 4 spermatozoïdes."},
+ {d:"Moyen",q:"La phase de différenciation existe :",o:["Dans les deux","Seulement dans la spermatogenèse","Seulement dans l’ovogenèse","Dans aucune"],r:1,e:"Elle manque dans l’ovogenèse."},
+ {d:"Moyen",q:"La 2e division de méiose de l’ovocyte II n’a lieu qu’en cas de :",o:["Ovulation","Fécondation","Ménopause","Puberté"],r:1,e:"Elle s’achève après la pénétration du spermatozoïde."}];
+QUIZ["Terminale|SVT|Reproduction 3 : cycle ovarien"]=[
+ {d:"Facile",q:"Quand a lieu l’ovulation dans un cycle de 28 jours ?",o:["Jour 1","Jour 7","Jour 14","Jour 28"],r:2,e:"L’ovulation survient au 14e jour."},
+ {d:"Moyen",q:"La phase lutéale dure :",o:["7 jours","14 jours","21 jours","28 jours"],r:1,e:"Elle est relativement constante : 14 jours."},
+ {d:"Moyen",q:"Le corps jaune provient :",o:["De l’utérus","Du follicule rompu","Du spermatozoïde","De l’ovocyte II"],r:1,e:"Le follicule rompu se lutéinise."}];
+QUIZ["Terminale|SVT|Reproduction des spermaphytes : fleur, pollen et ovule"]=[
+ {d:"Facile",q:"Le pistil est :",o:["L’organe mâle","L’organe femelle","Le calice","La corolle"],r:1,e:"Le pistil (gynécée) est l’organe reproducteur femelle."},
+ {d:"Moyen",q:"Une cellule mère de pollen donne par méiose :",o:["2 microspores","4 microspores","8 microspores","1 microspore"],r:1,e:"La méiose donne 4 cellules haploïdes."},
+ {d:"Moyen",q:"La pollinisation par le vent s’appelle :",o:["Entomophilie","Anémophilie","Hydrophilie","Ornithophilie"],r:1,e:"Anémophilie : pollinisation par le vent."}];
+
+/* ===== SVT : suite reproduction ===== */
+COURS["Terminale|SVT"].push(
+{titre:"Reproduction 4 : cycle utérin et hormones",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les transformations de l’utérus","Expliquer le rôle de la glaire cervicale","Relier hormones et cycle sexuel"],
+ resume:"Les cycles ovarien, utérin et hormonal sont synchronisés. L’utérus se prépare chaque mois à accueillir un embryon ; sans fécondation, la muqueuse est éliminée : ce sont les règles.",
+ defs:["Endomètre : muqueuse interne de l’utérus ; myomètre : muscle utérin externe.","Menstruation (règles) : élimination d’une partie de l’endomètre, en moyenne 4 jours ; le 1er jour des règles est le 1er jour du cycle.","Glaire cervicale : sécrétion du col de l’utérus, filtre pour les spermatozoïdes.","GnRH : hormone de l’hypothalamus qui stimule l’hypophyse."],
+ formules:["Phase folliculaire : l’endomètre se reconstitue et s’épaissit","Phase lutéale : endomètre maximal (dentelle utérine), prêt pour la nidation","Sans fécondation : chute des hormones, puis règles","Glaire : dense en phase folliculaire, perméable à l’ovulation, imperméable en phase lutéale (progestérone)","Œstrogènes : sécrétés par les follicules, pic vers les jours 11 à 13","Progestérone : sécrétée par le corps jaune, maximum vers les jours 20 à 22","FSH : croissance des follicules ; LH : pic avant l’ovulation (décharge ovulante), formation du corps jaune","Cycle court < 28 jours ; moyen = 28 jours ; long > 28 jours"],
+ exemple:["Cycle de 28 jours sans fécondation.","Jours 20 à 22 : progestérone maximale, endomètre prêt.","Vers le jour 28 : le corps jaune dégénère, les hormones chutent, les règles commencent."],
+ exos:[{q:"Quel événement hormonal déclenche l’ovulation ?",c:"Le pic de LH, appelé décharge ovulante, juste avant l’ovulation."},{q:"Pourquoi la glaire est-elle imperméable en phase lutéale ?",c:"Sous l’action de la progestérone, elle devient dense et épaisse, ce qui bloque les spermatozoïdes."}]},
+{titre:"Reproduction 5 : la fécondation",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les 6 étapes de la fécondation","Expliquer la détermination du sexe","Citer les obstacles à la fécondation et la PMA"],
+ resume:"La fécondation est l’union d’un spermatozoïde et d’un ovocyte II. Elle a lieu dans le tiers supérieur d’une trompe de Fallope et donne un zygote diploïde (2n).",
+ defs:["Capacitation : le spermatozoïde acquiert son pouvoir fécondant pendant son transit.","Réaction corticale : libération des granules corticaux, la zone pellucide devient imperméable aux autres spermatozoïdes (évite la polyspermie).","Pronucléi : noyaux mâle et femelle (n chromosomes chacun).","Caryogamie : fusion des pronucléi, formant l’œuf à 2n chromosomes.","PMA : procréation médicalement assistée (insémination artificielle, FIVETE)."],
+ formules:["Étapes : rapprochement → pénétration → réaction corticale → pronucléi → caryogamie → 1re segmentation","L’acrosome libère des enzymes qui traversent la zone pellucide","Le spermatozoïde active l’ovocyte II : 2e globule polaire expulsé","Spermatozoïde X + ovule X → XX (fille) ; spermatozoïde Y + ovule X → XY (garçon)","Obstacles féminins (≈ 2/3) : troubles hormonaux, trompes obstruées, endométriose, glaire anormale","Obstacles masculins (≈ 1/3) : oligospermie, azoospermie, asthénospermie, tératospermie","Insémination artificielle : dépôt de spermatozoïdes dans l’utérus","FIVETE : fécondation en laboratoire puis transfert de l’embryon"],
+ exemple:["Un spermatozoïde Y fusionne avec un ovule X.","L’œuf obtenu est XY.","Il donnera un enfant de sexe masculin."],
+ exos:[{q:"Pourquoi un seul spermatozoïde féconde-t-il l’ovocyte ?",c:"La réaction corticale rend la zone pellucide imperméable aux autres spermatozoïdes : cela évite la polyspermie."},{q:"Définir l’azoospermie.",c:"C’est l’absence totale de spermatozoïdes dans le sperme."}]},
+{titre:"Spermaphytes 2 : fécondation, graine et germination",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire la double fécondation","Expliquer la formation de la graine et du fruit","Citer les conditions de la germination"],
+ resume:"Chez les angiospermes, le grain de pollen germe sur le stigmate. Le tube pollinique entre dans l’ovule par le micropyle et libère deux gamètes mâles : c’est la double fécondation.",
+ defs:["Tube pollinique : émis par le grain de pollen, il atteint le sac embryonnaire.","Double fécondation : formation d’un œuf principal (2n) et d’un œuf accessoire (3n).","Plantule : embryon formé de radicule, tigelle, gemmule et cotylédon(s).","Germination : passage de la vie ralentie à la vie active."],
+ formules:["1er anthérozoïde + oosphère → œuf principal (2n) → embryon","2e anthérozoïde + 2 noyaux centraux → œuf accessoire (3n) → albumen","Ovule fécondé → graine ; ovaire → fruit","Graine à albumen : blé, ricin ; sans albumen : haricot","Conditions externes : eau, température, oxygène (lumière selon l’espèce)","Conditions internes : graine saine, mûre, pas trop vieille","Germination : hydratation, enzymes (amylase), respiration intense, mitoses"],
+ exemple:["Le tube pollinique libère deux anthérozoïdes.","L’un féconde l’oosphère : œuf principal 2n.","L’autre fusionne avec les 2 noyaux centraux : œuf accessoire 3n."],
+ exos:[{q:"Que devient l’ovaire après la fécondation ?",c:"L’ovaire grossit et devient le fruit ; l’ovule fécondé devient la graine."},{q:"Citez les conditions externes de la germination.",c:"La présence d’eau, une température favorable, l’oxygène et, selon les espèces, la lumière ou l’obscurité."}]}
+);
+QUIZ["Terminale|SVT|Reproduction 4 : cycle utérin et hormones"]=[
+ {d:"Facile",q:"Les règles correspondent à :",o:["La ponte ovulaire","L’élimination d’une partie de l’endomètre","La fécondation","La nidation"],r:1,e:"Sans fécondation, l’endomètre se détruit en partie."},
+ {d:"Moyen",q:"Quelle hormone déclenche l’ovulation ?",o:["Le pic de LH","La FSH seule","La progestérone","La testostérone"],r:0,e:"Le pic de LH est la décharge ovulante."},
+ {d:"Moyen",q:"La glaire cervicale est imperméable aux spermatozoïdes sous l’action de :",o:["La LH","L’œstradiol","La progestérone","La GnRH"],r:2,e:"La progestérone rend la glaire dense et épaisse."}];
+QUIZ["Terminale|SVT|Reproduction 5 : la fécondation"]=[
+ {d:"Facile",q:"Où a lieu la fécondation ?",o:["Dans le vagin","Dans une trompe de Fallope","Dans l’ovaire","Dans l’utérus"],r:1,e:"Dans le tiers supérieur de la trompe."},
+ {d:"Moyen",q:"Spermatozoïde Y + ovule X donne :",o:["XX","XY","YY","X0"],r:1,e:"L’œuf XY donne un garçon."},
+ {d:"Moyen",q:"L’azoospermie est :",o:["Un excès de spermatozoïdes","L’absence de spermatozoïdes","Un défaut de mobilité","Un taux élevé de spermatozoïdes anormaux"],r:1,e:"Azoospermie = absence totale de spermatozoïdes."}];
+QUIZ["Terminale|SVT|Spermaphytes 2 : fécondation, graine et germination"]=[
+ {d:"Facile",q:"Après la fécondation, l’ovule devient :",o:["Le fruit","La graine","La fleur","Le pollen"],r:1,e:"L’ovule fécondé forme la graine ; l’ovaire forme le fruit."},
+ {d:"Moyen",q:"L’œuf accessoire est :",o:["Diploïde","Triploïde","Haploïde","Tétraploïde"],r:1,e:"Un anthérozoïde (n) + 2 noyaux centraux (n + n) = 3n."},
+ {d:"Moyen",q:"Quelle condition n’est pas externe pour la germination ?",o:["L’eau","L’oxygène","La graine saine","La température"],r:2,e:"Une graine saine est une condition interne."}];
+
+/* ===== SVT : Génétique ===== */
+COURS["Terminale|SVT"].push(
+{titre:"Génétique 1 : vocabulaire et lois de Mendel",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Maîtriser le vocabulaire de la génétique","Énoncer les lois de Mendel","Connaître les proportions des croisements"],
+ resume:"La génétique est la science de l’hérédité et de la variation. Pour étudier la transmission des caractères, on croise des individus de race pure et on analyse leur descendance sur plusieurs générations.",
+ defs:["Gène : portion d’ADN responsable d’un caractère héréditaire ; locus : sa position sur le chromosome.","Allèle : forme d’expression d’un gène.","Génotype : ensemble des allèles ; phénotype : aspect extérieur.","Homozygote : deux allèles identiques ; hétérozygote : deux allèles différents.","Allèle dominant : s’exprime chez l’hybride F1 ; récessif : ne s’exprime pas en F1.","F1 : première génération (parents de race pure) ; F2 : croisement des hybrides de F1.","Test-cross : croisement d’un hybride avec un parent récessif."],
+ formules:["1re loi : uniformité des hybrides de la F1 (parents homozygotes)","2e loi : ségrégation indépendante des allèles lors de la gamétogenèse","Monohybridisme, F2 : 3/4 et 1/4","Monohybridisme, test-cross : 1/2 et 1/2","Dihybridisme, F2 : 9/16 ; 3/16 ; 3/16 ; 1/16","Dihybridisme, test-cross : 1/4 ; 1/4 ; 1/4 ; 1/4","Tout test-cross est un back-cross, mais l’inverse est faux"],
+ exemple:["Croisement de deux hétérozygotes Aa × Aa (dominance absolue).","Gamètes : A ou a de chaque côté.","F2 : 3/4 de phénotype dominant et 1/4 de phénotype récessif."],
+ exos:[{q:"Quelle proportion donne un test-cross en monohybridisme ?",c:"On croise un hétérozygote Aa avec un récessif aa : 1/2 Aa et 1/2 aa, soit 1/2 de chaque phénotype."},{q:"Que signifie « race pure » ?",c:"Un individu de race pure est homozygote : il transmet son caractère sans modification de génération en génération."}]},
+{titre:"Génétique 2 : exceptions aux lois de Mendel",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Reconnaître codominance, gène létal, épistasie, complémentarité","Distinguer liaison au sexe et linkage","Utiliser les proportions caractéristiques"],
+ resume:"Certains résultats s’écartent des proportions de Mendel. Chaque cas se reconnaît à des proportions particulières en F2.",
+ defs:["Codominance : chez l’hétérozygote, les deux allèles s’expriment pleinement.","Gène létal : provoque la mort à l’état homozygote.","Épistasie : un gène conditionne l’expression d’un autre gène non allélique.","Complémentarité : deux gènes non alléliques sont nécessaires pour exprimer un caractère.","Linkage : deux gènes liés sur le même chromosome, séparés seulement par crossing-over.","Gonosomes : chromosomes sexuels (XX femelle, XY mâle)."],
+ formules:["Codominance : F2 = 1/4 ; 1/2 ; 1/4","Gène létal : F2 = 2/3 et 1/3","Épistasie dominante : 12/16 ; 3/16 ; 1/16","Épistasie récessive : 9/16 ; 4/16 ; 3/16","Complémentarité dominante : 9/16 et 7/16","Gène lié à X : chassé-croisé, ségrégation selon le sexe, croisements réciproques différents","Gène lié à Y : seuls les mâles portent le caractère","Linkage : gamètes parentaux (1 − P)/2 chacun ; recombinés P/2 chacun","%R = (gamètes recombinés / total) × 100"],
+ exemple:["Fleurs blanches × fleurs rouges : F1 toutes roses.","F2 : 32 blanches, 36 rouges, 68 roses, soit environ 1/4, 1/4 et 1/2.","Conclusion : codominance ; la F1 est hétérozygote (rose)."],
+ exos:[{q:"Quelles proportions attend-on en F2 avec un gène létal ?",c:"Les proportions 3/4 et 1/4 deviennent 2/3 et 1/3, car les homozygotes pour le gène létal meurent."},{q:"En F2, on obtient 9/16, 4/16 et 3/16 : de quel cas s’agit-il ?",c:"D’une épistasie récessive : trois phénotypes au lieu de quatre."}]},
+{titre:"Génétique 3 : hérédité humaine et groupes sanguins",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Lire un arbre généalogique","Déterminer dominance et localisation d’un gène","Connaître le système ABO"],
+ resume:"Chez l’Homme, on ne peut pas diriger les croisements : on étudie la transmission des caractères à l’aide de l’arbre généalogique (pedigree).",
+ defs:["Arbre généalogique : représentation conventionnelle des liens de parenté dans une famille.","Anomalie récessive : l’individu atteint a des parents sains.","Anomalie dominante : toutes les générations sont touchées, tout malade a un parent malade.","Système ABO : trois allèles A, B, O ; A et B sont codominants et dominent O."],
+ formules:["Gène sur Y : le père malade transmet l’anomalie à tous ses fils","Gène récessif sur X : touche surtout les garçons, ségrégation selon le sexe","Gène dominant sur X : chassé-croisé quand le père est atteint","Gène autosomal : pas de ségrégation selon le sexe","Groupe A : antigène A, anticorps anti-B","Groupe B : antigène B, anticorps anti-A","Groupe AB : antigènes A et B, aucun anticorps","Groupe O : aucun antigène, anticorps anti-A et anti-B"],
+ exemple:["Deux parents sains ont un garçon malade.","L’anomalie apparaît chez un enfant dont les parents sont sains.","Donc l’allèle responsable est récessif."],
+ exos:[{q:"Quels sont les génotypes possibles du groupe sanguin A ?",c:"A//A ou A//O, car A domine O."},{q:"Pourquoi le groupe AB n’a-t-il aucun anticorps ?",c:"Il possède les antigènes A et B sur ses hématies : il ne peut donc pas fabriquer d’anticorps anti-A ni anti-B."}]}
+);
+QUIZ["Terminale|SVT|Génétique 1 : vocabulaire et lois de Mendel"]=[
+ {d:"Facile",q:"Un individu hétérozygote possède :",o:["Deux allèles identiques","Deux allèles différents","Un seul allèle","Trois allèles"],r:1,e:"Hétérozygote : allèles différents au même locus."},
+ {d:"Moyen",q:"La F2 d’un monohybridisme (dominance absolue) donne :",o:["1/2 et 1/2","3/4 et 1/4","9/16 et 7/16","100 %"],r:1,e:"3/4 de phénotype dominant, 1/4 de récessif."},
+ {d:"Moyen",q:"Un test-cross en dihybridisme donne :",o:["9/16 ; 3/16 ; 3/16 ; 1/16","1/4 ; 1/4 ; 1/4 ; 1/4","3/4 ; 1/4","12/16 ; 3/16 ; 1/16"],r:1,e:"Quatre phénotypes en proportions égales."}];
+QUIZ["Terminale|SVT|Génétique 2 : exceptions aux lois de Mendel"]=[
+ {d:"Facile",q:"La codominance donne en F2 :",o:["3/4 et 1/4","1/4 ; 1/2 ; 1/4","2/3 et 1/3","9/16 et 7/16"],r:1,e:"Trois phénotypes : 1/4, 1/2 et 1/4."},
+ {d:"Moyen",q:"Avec un gène létal, la F2 donne :",o:["3/4 et 1/4","1/2 et 1/2","2/3 et 1/3","9/16 et 7/16"],r:2,e:"Les homozygotes létaux meurent."},
+ {d:"Moyen",q:"Les proportions 9/16 et 7/16 caractérisent :",o:["L’épistasie dominante","La complémentarité dominante","La codominance","Le gène létal"],r:1,e:"C’est la complémentarité dominante."}];
+QUIZ["Terminale|SVT|Génétique 3 : hérédité humaine et groupes sanguins"]=[
+ {d:"Facile",q:"Deux parents sains ont un enfant malade : l’allèle est :",o:["Dominant","Récessif","Lié à Y","Létal"],r:1,e:"Un caractère qui apparaît chez l’enfant sans être chez les parents est récessif."},
+ {d:"Moyen",q:"Un gène lié à Y est transmis :",o:["À toutes les filles","À tous les fils du père malade","Aux deux sexes","Seulement par la mère"],r:1,e:"Le père malade transmet l’anomalie à tous ses fils."},
+ {d:"Moyen",q:"Le groupe O possède :",o:["Antigène A","Antigène B","Aucun antigène","Les antigènes A et B"],r:2,e:"Le groupe O n’a ni antigène A ni antigène B."}];
+
+/* ===== SVT : Immunologie ===== */
+COURS["Terminale|SVT"].push(
+{titre:"Immunologie 1 : cellules et organes de l’immunité",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Distinguer les cellules immunitaires","Définir le soi et le non-soi","Situer les organes lymphoïdes"],
+ resume:"L’immunité est la capacité de l’organisme à lutter contre les agents infectieux (antigènes). Elle repose sur des cellules, des organes lymphoïdes et des molécules.",
+ defs:["Antigène : élément étranger qui déclenche une réaction immunitaire.","Soi : constituants de l’organisme tolérés ; non-soi : éléments étrangers.","CMH ou HLA : glycoprotéines de la membrane des cellules à noyau, marqueurs du soi.","Immunocompétence : capacité à distinguer le non-soi du soi pour l’éliminer.","Organe lymphoïde : lieu de naissance, maturation ou stockage des cellules immunitaires."],
+ formules:["Mononucléaires : monocytes, macrophages, lymphocytes","Polynucléaires (granulocytes) : noyau polylobé, phagocytose des bactéries","LB → plasmocytes, sécréteurs d’anticorps","LT4 : auxiliaires ; LT8 → lymphocytes T cytotoxiques","Cellules souches de la moelle osseuse : lignées lymphoïde et myéloïde","Organes centraux : moelle osseuse (maturation des LB), thymus (maturation des LT)","Organes périphériques : ganglions, rate, amygdales, plaques de Peyer","Hématies : marqueurs mineurs appelés agglutinogènes"],
+ exemple:["Un lymphocyte naît dans la moelle osseuse.","Il migre dans le thymus : il s’agit d’un lymphocyte T.","Il y acquiert l’immunocompétence."],
+ exos:[{q:"Quelle différence entre organes lymphoïdes centraux et périphériques ?",c:"Les centraux (moelle osseuse, thymus) produisent et font mûrir les lymphocytes ; dans les périphériques (ganglions, rate…), les lymphocytes rencontrent les antigènes et se multiplient."},{q:"Quel est le rôle des macrophages ?",c:"Ils phagocytent les antigènes, puis en présentent des fragments aux lymphocytes : ce sont des cellules présentatrices de l’antigène."}]},
+{titre:"Immunologie 2 : réponse immunitaire non spécifique",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Citer les barrières naturelles","Décrire la réaction inflammatoire et la phagocytose","Expliquer interférons et complément"],
+ resume:"La réponse non spécifique (innée) est immédiate et identique quel que soit l’antigène. Elle comprend les barrières naturelles et les barrières internes.",
+ defs:["Barrières anatomiques : peau et muqueuses ; barrières chimiques : sueur, larmes, mucus.","Inflammation : premier signe visible d’une infection.","Phagocytose : ingestion et digestion des antigènes par les phagocytes.","Interférons : protéines sécrétées par une cellule infectée par un virus.","Complément : système d’environ vingt protéines plasmatiques activées lors d’une infection."],
+ formules:["Inflammation : rougeur et chaleur (vasodilatation), gonflement (diapédèse), douleur","Phagocytose : adhésion → capture → ingestion → digestion → rejet des déchets","Phagocytes : polynucléaires et macrophages (enzymes des lysosomes)","Pus : débris de polynucléaires et de microbes","Interférons : cellules voisines produisent des protéines antivirales","Complément : lyse de l’antigène, amplification de l’inflammation, aide aux phagocytes"],
+ exemple:["Une blessure laisse passer des microbes.","Les capillaires se dilatent : rougeur et chaleur.","Les globules blancs traversent la paroi (diapédèse) et phagocytent les microbes."],
+ exos:[{q:"Citez les 4 signes de l’inflammation et leur cause.",c:"Rougeur et chaleur (vasodilatation), gonflement (fuite de plasma et de globules blancs), douleur (toxines qui stimulent les terminaisons nerveuses)."},{q:"Comment les interférons protègent-ils contre les virus ?",c:"Ils se fixent sur les cellules voisines, qui produisent alors des protéines antivirales empêchant la multiplication du virus."}]},
+{titre:"Immunologie 3 : réponse immunitaire spécifique",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les trois phases de la réponse spécifique","Expliquer la sélection clonale","Interpréter les expériences sur la vaccination"],
+ resume:"La réponse spécifique (adaptative) vise un antigène précis. Elle suit la réponse non spécifique et se déroule en trois phases : induction, amplification, phase effectrice (humorale ou cellulaire).",
+ defs:["Sélection clonale : seuls les lymphocytes dont le récepteur correspond à l’antigène sont retenus.","Multiplication clonale : division des lymphocytes sélectionnés.","Interleukines : protéines sécrétées par les LT4 qui contrôlent la multiplication des lymphocytes.","Anatoxine : toxine modifiée, inoffensive mais immunisante."],
+ formules:["Phase d’induction : dans les organes lymphoïdes périphériques, reconnaissance de l’antigène","Phase d’amplification : multiplication et différenciation des lymphocytes","LB → plasmocytes (anticorps circulants)","LT8 → lymphocytes T cytolytiques","LT4 → lymphocytes T auxiliaires (interleukines)","Phase effectrice : médiation humorale (anticorps) ou cellulaire (LTc)","Une immunité acquise est spécifique : l’anatoxine tétanique ne protège pas contre la toxine diphtérique"],
+ exemple:["Souris B : anatoxine tétanique, puis toxine tétanique 15 jours plus tard : elle survit.","Souris C : anatoxine tétanique, puis toxine diphtérique : elle meurt.","L’immunité acquise est donc spécifique (principe de la vaccination)."],
+ exos:[{q:"Pourquoi la souris qui a reçu l’anatoxine tétanique survit-elle à la toxine tétanique ?",c:"L’anatoxine lui a fait acquérir une immunité spécifique : ses défenses neutralisent la toxine tétanique."},{q:"Que se passe-t-il pendant la phase d’amplification ?",c:"Les lymphocytes sélectionnés se multiplient (clones) et se différencient en cellules effectrices : plasmocytes, LT cytolytiques et LT auxiliaires."}]}
+);
+QUIZ["Terminale|SVT|Immunologie 1 : cellules et organes de l’immunité"]=[
+ {d:"Facile",q:"Où les lymphocytes T mûrissent-ils ?",o:["Dans le thymus","Dans la rate","Dans le foie adulte","Dans l’intestin"],r:0,e:"Les LT acquièrent leur maturité dans le thymus."},
+ {d:"Moyen",q:"Les LB se transforment en :",o:["Macrophages","Plasmocytes","LT4","Granulocytes"],r:1,e:"Les plasmocytes sécrètent les anticorps."},
+ {d:"Moyen",q:"Les marqueurs du soi portés par les cellules à noyau sont :",o:["Les agglutinogènes","Le CMH ou HLA","Les interférons","Les anticorps"],r:1,e:"Le CMH (HLA) définit l’identité immunologique."}];
+QUIZ["Terminale|SVT|Immunologie 2 : réponse immunitaire non spécifique"]=[
+ {d:"Facile",q:"Quel est le premier signe visible d’une infection ?",o:["La fièvre seule","L’inflammation","Les anticorps","Le pus"],r:1,e:"L’inflammation est le premier signe visible."},
+ {d:"Moyen",q:"Les interférons agissent contre :",o:["Les bactéries","Les virus","Les parasites","Les cancers uniquement"],r:1,e:"Ils protègent les cellules voisines contre les virus."},
+ {d:"Moyen",q:"Quelle étape de la phagocytose vient juste après la capture ?",o:["Le rejet","L’ingestion","La digestion","L’adhésion"],r:1,e:"Ordre : adhésion, capture, ingestion, digestion, rejet."}];
+QUIZ["Terminale|SVT|Immunologie 3 : réponse immunitaire spécifique"]=[
+ {d:"Facile",q:"La phase d’induction a lieu dans :",o:["Les organes lymphoïdes périphériques","Le cœur","Le foie","La peau"],r:0,e:"C’est là que les lymphocytes rencontrent l’antigène."},
+ {d:"Moyen",q:"Les LT4 sécrètent :",o:["Des anticorps","Des interleukines","Du complément","Du pus"],r:1,e:"Les interleukines contrôlent la multiplication des lymphocytes."},
+ {d:"Moyen",q:"L’anatoxine tétanique protège contre :",o:["La toxine tétanique seulement","Toutes les toxines","La toxine diphtérique","Les virus"],r:0,e:"L’immunité acquise est spécifique."}];
+
+/* ===== ANNONCES ===== */
+var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
+
+/* ===== CALENDRIER : ex. {jour:"Lundi",debut:"16:00",fin:"18:00",matiere:"Mathématiques",type:"Cours"} ===== */
+var AGENDA=[];
+
+/* ===== ÉQUIPE ===== */
+var ENCADREURS=[];
