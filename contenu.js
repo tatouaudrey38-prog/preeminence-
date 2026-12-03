@@ -457,6 +457,50 @@ QUIZ["Terminale|Physique-Chimie|Mécanique 6 : mouvement sinusoïdal"]=[
  {d:"Moyen",q:"L’équation différentielle d’un MRS est :",o:["ẍ − ω²x = 0","ẍ + ω²x = 0","ẋ + ωx = 0","ẍ = 0"],r:1,e:"ẍ + ω²·x = 0."},
  {d:"Moyen",q:"La vitesse maximale vaut :",o:["Xm / ω","Xm·ω","Xm·ω²","Xm"],r:1,e:"v(t) = −Xm·ω·sin(ωt + φ), de valeur maximale Xm·ω."}];
 
+/* ===== PHYSIQUE-CHIMIE : dynamique de translation ===== */
+COURS["Terminale|Physique-Chimie"].push(
+{titre:"Dynamique de translation 1 : système, centre d’inertie, chocs",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
+ objectifs:["Définir système, forces intérieures et extérieures","Calculer la position du centre d’inertie","Appliquer la conservation de la quantité de mouvement"],
+ resume:"La dynamique étudie les relations entre les mouvements des corps et leurs causes. Il faut d’abord choisir le système étudié, puis faire le bilan des forces extérieures.",
+ defs:["Point matériel : portion de matière assimilable à un point.","Système matériel : ensemble de points matériels.","Force extérieure : interaction du système avec le milieu extérieur ; force intérieure : interaction entre parties du système.","Système isolé : aucune action extérieure ; pseudo-isolé : somme des forces extérieures nulle (palet sur table soufflante).","Centre d’inertie G : barycentre des masses du système.","Quantité de mouvement : p = m·v, en kg·m/s."],
+ formules:["Masse du système : M = Σ mᵢ","Position de G : OG = Σ(mᵢ·OAᵢ) / Σ mᵢ","Quantité de mouvement d’un système : p = Σ pᵢ","Conservation de p dans un système isolé ou pseudo-isolé : Σ p avant le choc = Σ p après le choc","Choc mou : les solides restent accrochés, v = (m₁v₁ + m₂v₂) / (m₁ + m₂)","Choc élastique : p et énergie cinétique se conservent"],
+ exemple:["Deux masses : m₁ = 1 kg en x = 0 et m₂ = 3 kg en x = 0,8 m.","xG = (1×0 + 3×0,8) / (1 + 3) = 2,4 / 4.","xG = 0,6 m : G est plus proche de la masse la plus grande."],
+ exos:[{q:"Un solide de 100 g roule à 20 m/s et heurte un solide de 50 g au repos. Ils restent accrochés. Calculer leur vitesse.",c:"Conservation de p : 0,1 × 20 = (0,1 + 0,05)·v, donc v = 2 / 0,15 ≈ 13,3 m/s."},{q:"Une bille B₁ (30 g, 8 m/s) rattrape une bille B₂ (80 g, 6 m/s). Après un choc élastique, B₂ roule à 8 m/s. Trouver la vitesse de B₁.",c:"0,03 × 8 + 0,08 × 6 = 0,03·v₁′ + 0,08 × 8, soit 0,72 = 0,03·v₁′ + 0,64. Donc v₁′ ≈ 2,67 m/s, dans le même sens que B₂."},{q:"Deux billes de même masse : la 1re arrive à 10 cm/s sur la 2e immobile. Après le choc, elles partent à 60° et 30° de la direction initiale (de part et d’autre). Calculer leurs vitesses.",c:"Projection sur x : 10 = v₁·cos 60° + v₂·cos 30°. Projection sur y : 0 = v₁·sin 60° − v₂·sin 30°, donc v₂ = √3·v₁. On obtient 10 = 2v₁ : v₁ = 5 cm/s et v₂ = 5√3 ≈ 8,7 cm/s."}]},
+{titre:"Dynamique de translation 2 : les lois de Newton",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
+ objectifs:["Énoncer les trois lois de Newton","Appliquer le théorème du centre d’inertie","Suivre la méthode de résolution d’un problème"],
+ resume:"Les lois de Newton relient les forces au mouvement. Elles s’appliquent dans un référentiel galiléen, comme le référentiel terrestre pour des mouvements de courte durée.",
+ defs:["1re loi (inertie) : dans un référentiel galiléen, le centre d’inertie d’un solide isolé ou pseudo-isolé reste au repos ou a un mouvement rectiligne uniforme.","2e loi (PFD) : la somme des forces appliquées à un point matériel est égale à la dérivée de sa quantité de mouvement.","Théorème du centre d’inertie (TCI) : conséquence de la 2e loi, valable pour un solide.","3e loi (actions mutuelles) : si A exerce une force sur B, B exerce sur A une force opposée, de même droite d’action."],
+ formules:["1re loi : ΣF = 0 ⇔ vG = constante (repos ou MRU)","2e loi : ΣF = dp/dt","TCI : ΣF = m·aG","3e loi : F(A/B) = − F(B/A)","Équilibre d’un solide sur un plan horizontal : P = R","Poids : P = m·g (g ≈ 9,8 N/kg)"],
+ exemple:["Solide de 2 kg sur plan horizontal sans frottement, force horizontale de 10 N.","TCI projeté sur l’axe du mouvement : F = m·a, donc a = 10 / 2 = 5 m/s².","Après 4 s partant du repos : v = a·t = 20 m/s."],
+ exos:[{q:"Méthode : citer les étapes de résolution d’un problème de dynamique de translation.",c:"1) Faire un schéma. 2) Choisir le référentiel. 3) Définir le système. 4) Faire le bilan des forces extérieures. 5) Écrire le TCI. 6) Projeter sur un axe. 7) Utiliser les autres relations (cinématique)."},{q:"Une voiture de 1 000 kg passe de 0 à 72 km/h en 10 s. Calculer la force résultante moyenne.",c:"72 km/h = 20 m/s. a = 20 / 10 = 2 m/s². F = m·a = 1 000 × 2 = 2 000 N."},{q:"Un solide de 2 kg est posé sur une table horizontale. Calculer la réaction de la table.",c:"À l’équilibre, R = P = m·g = 2 × 9,8 = 19,6 N."}]}
+);
+QUIZ["Terminale|Physique-Chimie|Dynamique de translation 1 : système, centre d’inertie, chocs"]=[
+ {d:"Facile",q:"Dans un système isolé, la quantité de mouvement :",o:["Augmente","Se conserve","Diminue","Est nulle"],r:1,e:"Elle se conserve au cours des chocs."},
+ {d:"Moyen",q:"Masses 1 kg en x = 0 et 3 kg en x = 0,8 m : le centre d’inertie est à :",o:["0,2 m","0,4 m","0,6 m","0,8 m"],r:2,e:"xG = (3 × 0,8)/4 = 0,6 m."},
+ {d:"Moyen",q:"Choc mou : 100 g à 20 m/s contre 50 g au repos. La vitesse finale vaut :",o:["10 m/s","13,3 m/s","20 m/s","40 m/s"],r:1,e:"v = 2 / 0,15 ≈ 13,3 m/s."},
+ {d:"Moyen",q:"La quantité de mouvement s’exprime en :",o:["N","J","kg·m/s","m/s²"],r:2,e:"p = m·v : kg·m/s."}];
+QUIZ["Terminale|Physique-Chimie|Dynamique de translation 2 : les lois de Newton"]=[
+ {d:"Facile",q:"Un solide isolé a un centre d’inertie :",o:["Accéléré","Au repos ou en MRU","En rotation uniquement","Toujours au repos"],r:1,e:"C’est la 1re loi de Newton."},
+ {d:"Moyen",q:"Le théorème du centre d’inertie s’écrit :",o:["ΣF = m·v","ΣF = m·aG","ΣF = 0","ΣF = P·R"],r:1,e:"ΣF = m·aG."},
+ {d:"Moyen",q:"Force de 10 N sur 2 kg sans frottement : l’accélération vaut :",o:["0,2 m/s²","5 m/s²","20 m/s²","12 m/s²"],r:1,e:"a = F/m = 10/2 = 5 m/s²."},
+ {d:"Moyen",q:"Selon la 3e loi, les forces d’action et de réaction sont :",o:["De même sens","Opposées et de même droite d’action","Perpendiculaires","Toujours nulles"],r:1,e:"F(A/B) = − F(B/A)."}];
+
+/* ===== PHYSIQUE-CHIMIE : dynamique de rotation ===== */
+COURS["Terminale|Physique-Chimie"].push(
+{titre:"Dynamique de rotation : moments et théorème de l’accélération angulaire",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
+ objectifs:["Calculer un moment de force et un moment d’inertie","Appliquer le théorème de l’accélération angulaire","Utiliser le théorème d’Huygens"],
+ resume:"Le moment d’une force caractérise son effet de rotation. Le moment d’inertie J mesure la résistance d’un solide à la mise en rotation autour d’un axe.",
+ defs:["Moment d’une force par rapport à un axe : produit de la composante orthogonale de la force par la distance à l’axe, en N·m.","Bras de levier : distance orthogonale entre la droite d’action de la force et l’axe.","Moment cinétique : moment de la quantité de mouvement par rapport à l’axe.","Moment d’inertie J : grandeur qui dépend de la masse et de sa répartition autour de l’axe, en kg·m²."],
+ formules:["M(F) = ± F·d (d : bras de levier)","Moment nul si F est parallèle à l’axe ou le rencontre","Point matériel : J = m·R²","Système : J = Σ mᵢ·rᵢ²","Moment cinétique : L = J·ω","Théorème de l’accélération angulaire : Σ M(F_ext) = J·θ̈","Cerceau : J = m·R² ; disque plein : J = ½·m·R²","Sphère pleine : J = (2/5)·m·R² ; tige (axe au centre) : J = (1/12)·m·ℓ²","Huygens : J(Δ) = J(Δ_G) + m·d²"],
+ exemple:["Un disque plein de masse 0,16 kg et de rayon 0,5 m tourne autour de son axe.","J = ½ × 0,16 × 0,5² = 0,02 kg·m².","Un couple moteur de 0,1 N·m donne θ̈ = M / J = 5 rad/s²."],
+ exos:[{q:"Un couple moteur de 0,1 N·m fait tourner un disque plein (r = 50 cm) autour de son axe, depuis le repos, jusqu’à 10 rad/s en 2 s. Calculer θ̈ puis J.",c:"MCUV : θ̈ = ω / t = 10 / 2 = 5 rad/s². TAA : M = J·θ̈, donc J = 0,1 / 5 = 0,02 kg·m²."},{q:"Même disque : nombre de tours pendant ces 2 s ? Puis, le couple moteur supprimé, il s’arrête après 10 tours : moment du couple résistant ?",c:"θ = ½·θ̈·t² = ½ × 5 × 4 = 10 rad, soit environ 1,6 tour. Ensuite : ω² = 2·θ̈′·θ avec θ = 10 × 2π = 62,8 rad, donc θ̈′ = −100 / 125,7 ≈ −0,80 rad/s². Mr = J·θ̈′ ≈ −0,016 N·m (moment résistant d’environ 0,016 N·m)."}]}
+);
+QUIZ["Terminale|Physique-Chimie|Dynamique de rotation : moments et théorème de l’accélération angulaire"]=[
+ {d:"Facile",q:"L’unité du moment d’une force est :",o:["N","N·m","kg·m²","J/s"],r:1,e:"Le moment s’exprime en newton-mètre."},
+ {d:"Moyen",q:"Le moment d’inertie d’un disque plein homogène est :",o:["m·R²","½·m·R²","(2/5)·m·R²","(1/12)·m·ℓ²"],r:1,e:"J = ½·m·R² pour un disque plein."},
+ {d:"Moyen",q:"Le théorème de l’accélération angulaire s’écrit :",o:["ΣM = J·ω","ΣM = J·θ̈","ΣM = m·a","ΣM = J/θ̈"],r:1,e:"La somme des moments extérieurs est égale à J·θ̈."}];
+
+
 /* ===== ANNONCES ===== */
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
 
