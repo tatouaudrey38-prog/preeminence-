@@ -343,6 +343,43 @@ QUIZ["Terminale|SVT|Génétique 3 : hérédité humaine et groupes sanguins"]=[
  {d:"Moyen",q:"Un gène lié à Y est transmis :",o:["À toutes les filles","À tous les fils du père malade","Aux deux sexes","Seulement par la mère"],r:1,e:"Le père malade transmet l’anomalie à tous ses fils."},
  {d:"Moyen",q:"Le groupe O possède :",o:["Antigène A","Antigène B","Aucun antigène","Les antigènes A et B"],r:2,e:"Le groupe O n’a ni antigène A ni antigène B."}];
 
+/* ===== SVT : Immunologie ===== */
+COURS["Terminale|SVT"].push(
+{titre:"Immunologie 1 : cellules et organes de l’immunité",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Distinguer les cellules immunitaires","Définir le soi et le non-soi","Situer les organes lymphoïdes"],
+ resume:"L’immunité est la capacité de l’organisme à lutter contre les agents infectieux (antigènes). Elle repose sur des cellules, des organes lymphoïdes et des molécules.",
+ defs:["Antigène : élément étranger qui déclenche une réaction immunitaire.","Soi : constituants de l’organisme tolérés ; non-soi : éléments étrangers.","CMH ou HLA : glycoprotéines de la membrane des cellules à noyau, marqueurs du soi.","Immunocompétence : capacité à distinguer le non-soi du soi pour l’éliminer.","Organe lymphoïde : lieu de naissance, maturation ou stockage des cellules immunitaires."],
+ formules:["Mononucléaires : monocytes, macrophages, lymphocytes","Polynucléaires (granulocytes) : noyau polylobé, phagocytose des bactéries","LB → plasmocytes, sécréteurs d’anticorps","LT4 : auxiliaires ; LT8 → lymphocytes T cytotoxiques","Cellules souches de la moelle osseuse : lignées lymphoïde et myéloïde","Organes centraux : moelle osseuse (maturation des LB), thymus (maturation des LT)","Organes périphériques : ganglions, rate, amygdales, plaques de Peyer","Hématies : marqueurs mineurs appelés agglutinogènes"],
+ exemple:["Un lymphocyte naît dans la moelle osseuse.","Il migre dans le thymus : il s’agit d’un lymphocyte T.","Il y acquiert l’immunocompétence."],
+ exos:[{q:"Quelle différence entre organes lymphoïdes centraux et périphériques ?",c:"Les centraux (moelle osseuse, thymus) produisent et font mûrir les lymphocytes ; dans les périphériques (ganglions, rate…), les lymphocytes rencontrent les antigènes et se multiplient."},{q:"Quel est le rôle des macrophages ?",c:"Ils phagocytent les antigènes, puis en présentent des fragments aux lymphocytes : ce sont des cellules présentatrices de l’antigène."}]},
+{titre:"Immunologie 2 : réponse immunitaire non spécifique",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Citer les barrières naturelles","Décrire la réaction inflammatoire et la phagocytose","Expliquer interférons et complément"],
+ resume:"La réponse non spécifique (innée) est immédiate et identique quel que soit l’antigène. Elle comprend les barrières naturelles et les barrières internes.",
+ defs:["Barrières anatomiques : peau et muqueuses ; barrières chimiques : sueur, larmes, mucus.","Inflammation : premier signe visible d’une infection.","Phagocytose : ingestion et digestion des antigènes par les phagocytes.","Interférons : protéines sécrétées par une cellule infectée par un virus.","Complément : système d’environ vingt protéines plasmatiques activées lors d’une infection."],
+ formules:["Inflammation : rougeur et chaleur (vasodilatation), gonflement (diapédèse), douleur","Phagocytose : adhésion → capture → ingestion → digestion → rejet des déchets","Phagocytes : polynucléaires et macrophages (enzymes des lysosomes)","Pus : débris de polynucléaires et de microbes","Interférons : cellules voisines produisent des protéines antivirales","Complément : lyse de l’antigène, amplification de l’inflammation, aide aux phagocytes"],
+ exemple:["Une blessure laisse passer des microbes.","Les capillaires se dilatent : rougeur et chaleur.","Les globules blancs traversent la paroi (diapédèse) et phagocytent les microbes."],
+ exos:[{q:"Citez les 4 signes de l’inflammation et leur cause.",c:"Rougeur et chaleur (vasodilatation), gonflement (fuite de plasma et de globules blancs), douleur (toxines qui stimulent les terminaisons nerveuses)."},{q:"Comment les interférons protègent-ils contre les virus ?",c:"Ils se fixent sur les cellules voisines, qui produisent alors des protéines antivirales empêchant la multiplication du virus."}]},
+{titre:"Immunologie 3 : réponse immunitaire spécifique",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les trois phases de la réponse spécifique","Expliquer la sélection clonale","Interpréter les expériences sur la vaccination"],
+ resume:"La réponse spécifique (adaptative) vise un antigène précis. Elle suit la réponse non spécifique et se déroule en trois phases : induction, amplification, phase effectrice (humorale ou cellulaire).",
+ defs:["Sélection clonale : seuls les lymphocytes dont le récepteur correspond à l’antigène sont retenus.","Multiplication clonale : division des lymphocytes sélectionnés.","Interleukines : protéines sécrétées par les LT4 qui contrôlent la multiplication des lymphocytes.","Anatoxine : toxine modifiée, inoffensive mais immunisante."],
+ formules:["Phase d’induction : dans les organes lymphoïdes périphériques, reconnaissance de l’antigène","Phase d’amplification : multiplication et différenciation des lymphocytes","LB → plasmocytes (anticorps circulants)","LT8 → lymphocytes T cytolytiques","LT4 → lymphocytes T auxiliaires (interleukines)","Phase effectrice : médiation humorale (anticorps) ou cellulaire (LTc)","Une immunité acquise est spécifique : l’anatoxine tétanique ne protège pas contre la toxine diphtérique"],
+ exemple:["Souris B : anatoxine tétanique, puis toxine tétanique 15 jours plus tard : elle survit.","Souris C : anatoxine tétanique, puis toxine diphtérique : elle meurt.","L’immunité acquise est donc spécifique (principe de la vaccination)."],
+ exos:[{q:"Pourquoi la souris qui a reçu l’anatoxine tétanique survit-elle à la toxine tétanique ?",c:"L’anatoxine lui a fait acquérir une immunité spécifique : ses défenses neutralisent la toxine tétanique."},{q:"Que se passe-t-il pendant la phase d’amplification ?",c:"Les lymphocytes sélectionnés se multiplient (clones) et se différencient en cellules effectrices : plasmocytes, LT cytolytiques et LT auxiliaires."}]}
+);
+QUIZ["Terminale|SVT|Immunologie 1 : cellules et organes de l’immunité"]=[
+ {d:"Facile",q:"Où les lymphocytes T mûrissent-ils ?",o:["Dans le thymus","Dans la rate","Dans le foie adulte","Dans l’intestin"],r:0,e:"Les LT acquièrent leur maturité dans le thymus."},
+ {d:"Moyen",q:"Les LB se transforment en :",o:["Macrophages","Plasmocytes","LT4","Granulocytes"],r:1,e:"Les plasmocytes sécrètent les anticorps."},
+ {d:"Moyen",q:"Les marqueurs du soi portés par les cellules à noyau sont :",o:["Les agglutinogènes","Le CMH ou HLA","Les interférons","Les anticorps"],r:1,e:"Le CMH (HLA) définit l’identité immunologique."}];
+QUIZ["Terminale|SVT|Immunologie 2 : réponse immunitaire non spécifique"]=[
+ {d:"Facile",q:"Quel est le premier signe visible d’une infection ?",o:["La fièvre seule","L’inflammation","Les anticorps","Le pus"],r:1,e:"L’inflammation est le premier signe visible."},
+ {d:"Moyen",q:"Les interférons agissent contre :",o:["Les bactéries","Les virus","Les parasites","Les cancers uniquement"],r:1,e:"Ils protègent les cellules voisines contre les virus."},
+ {d:"Moyen",q:"Quelle étape de la phagocytose vient juste après la capture ?",o:["Le rejet","L’ingestion","La digestion","L’adhésion"],r:1,e:"Ordre : adhésion, capture, ingestion, digestion, rejet."}];
+QUIZ["Terminale|SVT|Immunologie 3 : réponse immunitaire spécifique"]=[
+ {d:"Facile",q:"La phase d’induction a lieu dans :",o:["Les organes lymphoïdes périphériques","Le cœur","Le foie","La peau"],r:0,e:"C’est là que les lymphocytes rencontrent l’antigène."},
+ {d:"Moyen",q:"Les LT4 sécrètent :",o:["Des anticorps","Des interleukines","Du complément","Du pus"],r:1,e:"Les interleukines contrôlent la multiplication des lymphocytes."},
+ {d:"Moyen",q:"L’anatoxine tétanique protège contre :",o:["La toxine tétanique seulement","Toutes les toxines","La toxine diphtérique","Les virus"],r:0,e:"L’immunité acquise est spécifique."}];
+
 /* ===== ANNONCES ===== */
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
 
