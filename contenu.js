@@ -1,11 +1,11 @@
 /* ===== INFORMATIONS DU CENTRE : laissez "" tant que ce n’est pas confirmé ===== */
 var CONFIG={tel:"",whatsapp:"",adresse:"",quartier:"",email:"",responsable:"",horaires:"",tarifs:"",inscription:"",audio:"",pochette:"",majCalendrier:"",credits:[["Mathématiques","Achille Yanga"],["SVT","Josué Moudiongui (collection « La main sainte »)"],["Physique-Chimie","Yann Norfé Bemba et Le-Sage Kif (BAC Plus 2017)"]]};
 
-var NIVEAUX=["3e","Seconde","Première","Terminale"];
-var MATIERES=["Mathématiques","Physique-Chimie","SVT","Français","Géographie"];
+var NIVEAUX=["Terminale D"];
+var MATIERES=["Mathématiques","Physique-Chimie","SVT","Français","Histoire","Philosophie","Géographie"];
 
 /* ===== COURS : clé = "Niveau|Matière". Contenus modèles, à vérifier par un enseignant ===== */
-var COURS={"Terminale|Mathématiques":[
+var COURS={"Terminale D|Mathématiques":[
 {titre:"1. Fonctions numériques : définition et limites",auteur:"Achille Yanga",
  objectifs:["Déterminer l’ensemble de définition d’une fonction","Calculer des limites et lever les formes indéterminées","Utiliser le théorème des gendarmes"],
  resume:"Une fonction numérique associe un réel à un réel. Pour calculer une limite, on remplace d’abord ; si on obtient une forme indéterminée, on factorise ou on utilise l’expression conjuguée.",
@@ -55,34 +55,34 @@ var COURS={"Terminale|Mathématiques":[
 
 /* ===== QUIZ : clé = "Niveau|Matière|Titre du chapitre" (le titre doit être identique au cours) ===== */
 var QUIZ={
-"Terminale|Mathématiques|1. Fonctions numériques : définition et limites":[
+"Terminale D|Mathématiques|1. Fonctions numériques : définition et limites":[
  {d:"Facile",q:"Quel est l’ensemble de définition de 1/(x − 2) ?",o:["ℝ","ℝ privé de 2","]2 ; +∞[","[2 ; +∞["],r:1,e:"Le dénominateur ne doit pas s’annuler : x ≠ 2."},
  {d:"Facile",q:"lim(x→+∞) (3x² + 5x) vaut :",o:["0","3","+∞","5"],r:2,e:"On garde 3x², qui tend vers +∞."},
  {d:"Moyen",q:"lim(x→0) sin(3x) / x vaut :",o:["1","3","0","+∞"],r:1,e:"lim sin(ax)/x = a, ici a = 3."},
  {d:"Moyen",q:"Ensemble de définition de √(x − 4) :",o:["]4 ; +∞[","[4 ; +∞[","ℝ","]−∞ ; 4]"],r:1,e:"Il faut x − 4 ≥ 0, donc x ≥ 4."},
  {d:"Moyen",q:"Laquelle de ces formes est indéterminée ?",o:["0 × 5","+∞ − ∞","3 + ∞","2 / ∞"],r:1,e:"+∞ − ∞ est une forme indéterminée ; les autres donnent 0, +∞ et 0."}],
-"Terminale|Mathématiques|2. Branches infinies et continuité":[
+"Terminale D|Mathématiques|2. Branches infinies et continuité":[
  {d:"Facile",q:"Si lim(x→+∞) f(x) = 2, la courbe admet :",o:["la droite x = 2","la droite y = 2","la droite y = x + 2","aucune asymptote"],r:1,e:"Une limite finie a en +∞ donne l’asymptote horizontale y = a."},
  {d:"Facile",q:"Si lim(x→1) f(x) = +∞, la courbe admet :",o:["la droite y = 1","la droite x = 1","la droite x = +∞","aucune asymptote"],r:1,e:"C’est une asymptote verticale d’équation x = 1."},
  {d:"Moyen",q:"f est continue en x₀ si :",o:["f n’est pas définie en x₀","lim(x→x₀) f(x) = f(x₀)","f′(x₀) = 0","f(x₀) = 0"],r:1,e:"C’est la définition de la continuité en un point."},
  {d:"Moyen",q:"f est continue sur [a ; b], f(a) = −2 et f(b) = 3. Alors :",o:["f(x) = 0 a au moins une solution","f(x) = 0 n’a pas de solution","f est croissante","f(x) = 0 a exactement deux solutions"],r:0,e:"f(a)·f(b) < 0 : le TVI donne au moins une solution dans ]a ; b[."}],
-"Terminale|Mathématiques|3. Dérivabilité et dérivées":[
+"Terminale D|Mathématiques|3. Dérivabilité et dérivées":[
  {d:"Facile",q:"Quelle est la dérivée de x² ?",o:["x","2x","x²","2"],r:1,e:"(xⁿ)′ = n·xⁿ⁻¹, donc (x²)′ = 2x."},
  {d:"Facile",q:"Quelle est la dérivée d’une constante ?",o:["1","La constante","0","x"],r:2,e:"Une constante ne varie pas : sa dérivée est nulle."},
  {d:"Moyen",q:"Dérivée de 3x² + 5x ?",o:["6x + 5","3x + 5","6x² + 5","6x"],r:0,e:"(3x²)′ = 6x et (5x)′ = 5."},
  {d:"Moyen",q:"Équation de la tangente en x₀ :",o:["y = f′(x₀)(x − x₀) + f(x₀)","y = f(x₀)(x − x₀)","y = f′(x₀)·x","y = f(x₀) + x₀"],r:0,e:"C’est la formule de la tangente à la courbe en x₀."},
  {d:"Moyen",q:"Dérivée de 1/x ?",o:["1","−1/x²","1/x²","ln x"],r:1,e:"(1/x)′ = −1/x² pour x ≠ 0."}],
-"Terminale|Mathématiques|Suites numériques":[
+"Terminale D|Mathématiques|Suites numériques":[
  {d:"Facile",q:"u₀ = 1 et u₁ = 4 pour une suite arithmétique. Quelle est la raison ?",o:["2","3","4","5"],r:1,e:"r = u₁ − u₀ = 4 − 1 = 3."},
  {d:"Facile",q:"uₙ = 5 + 2n. Que vaut u₁₀ ?",o:["20","25","30","15"],r:1,e:"u₁₀ = 5 + 2 × 10 = 25."},
  {d:"Moyen",q:"Suite géométrique avec u₀ = 3 et q = 2. Que vaut u₃ ?",o:["12","18","24","48"],r:2,e:"u₃ = 3 × 2³ = 3 × 8 = 24."},
  {d:"Moyen",q:"Vers quoi converge la suite (1/2)ⁿ ?",o:["+∞","1","0","1/2"],r:2,e:"Si |q| < 1, alors qⁿ tend vers 0."}],
-"Terminale|Mathématiques|Logarithme népérien":[
+"Terminale D|Mathématiques|Logarithme népérien":[
  {d:"Facile",q:"Que vaut ln 1 ?",o:["1","0","e","Non défini"],r:1,e:"ln 1 = 0 car e⁰ = 1."},
  {d:"Facile",q:"Que vaut ln(e²) ?",o:["e","1","2","2e"],r:2,e:"ln(eˣ) = x, donc ln(e²) = 2."},
  {d:"Moyen",q:"ln 6 est égal à :",o:["ln 2 × ln 3","ln 2 + ln 3","ln 2 − ln 3","ln 3 / ln 2"],r:1,e:"ln(a·b) = ln a + ln b, donc ln 6 = ln 2 + ln 3."},
  {d:"Moyen",q:"Pour quelles valeurs de x ln(x − 2) existe-t-il ?",o:["x > 0","x > 2","x ≥ 2","x < 2"],r:1,e:"Il faut x − 2 > 0, donc x > 2."}],
-"Terminale|Mathématiques|Fonction exponentielle":[
+"Terminale D|Mathématiques|Fonction exponentielle":[
  {d:"Facile",q:"Que vaut e⁰ ?",o:["0","1","e","Non défini"],r:1,e:"Par définition, e⁰ = 1."},
  {d:"Facile",q:"Quelle affirmation est vraie ?",o:["eˣ peut être négatif","eˣ est toujours strictement positif","eˣ s’annule en 0","eˣ est décroissante"],r:1,e:"Pour tout réel x, eˣ > 0."},
  {d:"Moyen",q:"e³ × e² est égal à :",o:["e⁶","e⁵","e¹","2e⁵"],r:1,e:"eᵃ·eᵇ = eᵃ⁺ᵇ, donc e³·e² = e⁵."},
@@ -90,7 +90,7 @@ var QUIZ={
 };
 
 /* ===== SVT Terminale (cours de Josué Moudiongui, collection « La main sainte ») ===== */
-COURS["Terminale|SVT"]=[
+COURS["Terminale D|SVT"]=[
 {titre:"Cartographie 1 : repères, coordonnées et reliefs",auteur:"Josué Moudiongui",ft:"À retenir",
  objectifs:["Situer un point avec la latitude et la longitude","Connaître les repères géographiques","Reconnaître les principales formes de relief"],
  resume:"La cartographie est l’art de dresser les cartes. La télédétection permet d’obtenir à distance des informations sur la surface de la Terre, à partir de la photographie aérienne.",
@@ -106,12 +106,12 @@ COURS["Terminale|SVT"]=[
  exemple:["Une carte montre 10 cm pour une distance réelle de 500 m.","500 m = 50 000 cm.","E = 10 / 50 000 = 1/5 000."],
  exos:[{q:"Deux courbes maîtresses de 200 m et 300 m sont séparées par 4 intervalles. Calculer l’équidistance.",c:"ΔH = 300 − 200 = 100 m. Équidistance = 100 / 4 = 25 m."},{q:"Entre deux points, le dénivelé est de 50 m pour 500 m de distance horizontale. Calculer la pente.",c:"P = (50 / 500) × 100 = 10 %."},{q:"Sur une carte au 1/50 000, 4 cm représentent quelle distance réelle ?",c:"4 × 50 000 = 200 000 cm, soit 2 km."}]}
 ];
-QUIZ["Terminale|SVT|Cartographie 1 : repères, coordonnées et reliefs"]=[
+QUIZ["Terminale D|SVT|Cartographie 1 : repères, coordonnées et reliefs"]=[
  {d:"Facile",q:"Quel méridien est le méridien d’origine ?",o:["L’équateur","Greenwich","Celui du pôle Nord","Aucun"],r:1,e:"Le méridien de Greenwich est la longitude 0°."},
  {d:"Facile",q:"La latitude se mesure par rapport à :",o:["Greenwich","L’équateur","L’altitude","L’échelle"],r:1,e:"La latitude est la mesure, en degrés, par rapport à l’équateur."},
  {d:"Moyen",q:"Un fuseau horaire couvre :",o:["10° de longitude","15° de longitude","24° de longitude","30° de longitude"],r:1,e:"1 h correspond à 15°, et il y a 24 fuseaux."},
  {d:"Moyen",q:"Une dépression large fermée de tous côtés est :",o:["Un plateau","Une cuvette","Une vallée","Une falaise"],r:1,e:"C’est la définition d’une cuvette."}];
-QUIZ["Terminale|SVT|Cartographie 2 : la carte topographique"]=[
+QUIZ["Terminale D|SVT|Cartographie 2 : la carte topographique"]=[
  {d:"Facile",q:"Les courbes de niveau relient des points :",o:["De même altitude","De même pente","De même distance","De même profondeur"],r:0,e:"Une courbe de niveau relie les points situés à la même altitude."},
  {d:"Facile",q:"Une vallée apparaît sur la carte par des courbes en :",o:["Cercles concentriques","V ou U","Lignes droites","Carrés"],r:1,e:"Les courbes d’une vallée ont la forme d’un V ou d’un U."},
  {d:"Moyen",q:"Courbes maîtresses de 200 m et 300 m, séparées par 4 intervalles. L’équidistance vaut :",o:["20 m","25 m","50 m","100 m"],r:1,e:"100 / 4 = 25 m."},
@@ -119,7 +119,7 @@ QUIZ["Terminale|SVT|Cartographie 2 : la carte topographique"]=[
  {d:"Moyen",q:"Des courbes de niveau très serrées indiquent :",o:["Une pente faible","Une pente forte","Une plaine","Une cuvette"],r:1,e:"Un écartement faible traduit une pente forte, comme une falaise."}];
 
 /* ===== SVT : Tectonique globale ===== */
-COURS["Terminale|SVT"].push(
+COURS["Terminale D|SVT"].push(
 {titre:"Tectonique 1 : structure interne du globe",auteur:"Josué Moudiongui",ft:"À retenir",
  objectifs:["Distinguer méthodes directe et indirecte","Connaître les ondes sismiques P, S et L","Décrire les enveloppes et les discontinuités du globe"],
  resume:"La tectonique globale est la théorie selon laquelle la lithosphère, couche superficielle rigide, flotte sur l’asthénosphère, moins rigide. La structure interne de la Terre est connue surtout grâce à la propagation des ondes sismiques.",
@@ -142,19 +142,19 @@ COURS["Terminale|SVT"].push(
  exemple:["Deux plaques s’éloignent l’une de l’autre sous l’océan.","Du magma basaltique monte par le rift de la dorsale.","Il s’agit d’une frontière divergente : de la croûte océanique se forme (accrétion)."],
  exos:[{q:"Quelle est la différence entre subduction et obduction ?",c:"Dans la subduction, une plaque océanique dense s’enfonce sous une autre. Dans l’obduction, une portion de croûte océanique chevauche une croûte continentale."},{q:"Citez trois conséquences de la convergence par subduction.",c:"Par exemple : les séismes, les fosses océaniques, l’orogenèse (chaînes de montagnes), le magmatisme, les failles inverses."}]}
 );
-QUIZ["Terminale|SVT|Tectonique 1 : structure interne du globe"]=[
+QUIZ["Terminale D|SVT|Tectonique 1 : structure interne du globe"]=[
  {d:"Facile",q:"Quelles ondes sont enregistrées en premier sur un sismogramme ?",o:["Les ondes S","Les ondes P","Les ondes L","Aucune"],r:1,e:"Les ondes P sont les plus rapides."},
  {d:"Facile",q:"Les ondes S se propagent :",o:["Dans les solides et les liquides","Uniquement dans les solides","Dans l’air","Uniquement dans les liquides"],r:1,e:"Les ondes S sont des ondes de cisaillement : elles ne traversent que les solides."},
  {d:"Moyen",q:"La disparition des ondes S vers 2 900 km indique :",o:["Un noyau externe liquide","Un manteau solide","Une croûte épaisse","Une graine solide"],r:0,e:"Les ondes S ne traversent pas les liquides."},
  {d:"Moyen",q:"Quelle discontinuité sépare la croûte du manteau ?",o:["Gutenberg","Moho","Lehmann","Wadati"],r:1,e:"C’est la discontinuité de Mohorovičić (Moho)."},
  {d:"Moyen",q:"La graine (noyau interne) est :",o:["Liquide, densité 11","Solide, densité 14","Gazeuse","Solide, densité 3,3"],r:1,e:"La graine est solide, de densité environ 14."}];
-QUIZ["Terminale|SVT|Tectonique 2 : dérive des continents et expansion océanique"]=[
+QUIZ["Terminale D|SVT|Tectonique 2 : dérive des continents et expansion océanique"]=[
  {d:"Facile",q:"Qui a proposé la dérive des continents en 1912 ?",o:["Wegener","Mohorovičić","Gutenberg","Lehmann"],r:0,e:"Alfred Wegener, météorologiste allemand."},
  {d:"Facile",q:"Le Mésosaurus trouvé en Afrique et au Brésil est un argument :",o:["Morphologique","Paléontologique","Stratigraphique","Paléomagnétique"],r:1,e:"Ce sont des fossiles : c’est un argument paléontologique."},
  {d:"Moyen",q:"Où se forme la croûte océanique ?",o:["Dans les fosses","À la dorsale","Sur le plateau continental","Dans la plaine abyssale"],r:1,e:"La dorsale est la zone d’accrétion."},
  {d:"Moyen",q:"Quand on s’éloigne de la dorsale, l’âge des sédiments :",o:["Diminue","Augmente","Reste constant","S’annule"],r:1,e:"Les nouveaux matériaux repoussent les anciens de part et d’autre du rift."},
  {d:"Moyen",q:"Un point est à 100 km de l’axe, sur des sédiments de 5 millions d’années. Vitesse d’expansion totale :",o:["2 cm/an","4 cm/an","20 cm/an","1 cm/an"],r:1,e:"100 km / 5 Ma = 2 cm/an d’un côté, soit 4 cm/an au total."}];
-QUIZ["Terminale|SVT|Tectonique 3 : tectonique des plaques et conséquences"]=[
+QUIZ["Terminale D|SVT|Tectonique 3 : tectonique des plaques et conséquences"]=[
  {d:"Facile",q:"Combien la lithosphère compte-t-elle de plaques ?",o:["7","9","12","24"],r:2,e:"La lithosphère est découpée en 12 plaques."},
  {d:"Facile",q:"La subduction est :",o:["L’enfoncement d’une plaque océanique sous une plaque plus légère","L’écartement de deux plaques","Un glissement latéral","Le rapprochement de deux plaques continentales"],r:0,e:"La plaque océanique, plus dense, s’enfonce."},
  {d:"Moyen",q:"Une frontière transformante se caractérise par :",o:["Un coulissage le long d’une faille","Une collision","Une accrétion","Une subduction"],r:0,e:"Les deux plaques glissent latéralement l’une contre l’autre."},
@@ -162,7 +162,7 @@ QUIZ["Terminale|SVT|Tectonique 3 : tectonique des plaques et conséquences"]=[
  {d:"Moyen",q:"L’Himalaya résulte :",o:["De la collision Inde – Eurasie","De l’ouverture de l’Atlantique","D’une faille transformante","D’une dorsale"],r:0,e:"Deux plaques continentales se sont affrontées."}];
 
 /* ===== SVT : Géologie appliquée, Écologie, Cytologie ===== */
-COURS["Terminale|SVT"].push(
+COURS["Terminale D|SVT"].push(
 {titre:"Géologie appliquée : ressources naturelles",auteur:"Josué Moudiongui",ft:"À retenir",
  objectifs:["Distinguer ressources minérales et énergétiques","Associer un minerai à son métal","Expliquer l’origine du pétrole"],
  resume:"La géologie appliquée regroupe les applications pratiques de la géologie : exploitation des ressources naturelles, génie civil et urbanisation.",
@@ -199,30 +199,30 @@ COURS["Terminale|SVT"].push(
  exemple:["Brin d’ADN transcrit : T A C G G A.","ARNm complémentaire : A U G C C U.","Codons : AUG (Met) puis CCU."],
  exos:[{q:"Donner l’ARNm correspondant au brin d’ADN transcrit : T A C C G T.",c:"T→A, A→U, C→G, C→G, G→C, T→A : ARNm = A U G G C A."},{q:"Quel rôle joue l’ARN de transfert ?",c:"Il apporte l’acide aminé au ribosome et reconnaît le codon grâce à son anticodon."}]}
 );
-QUIZ["Terminale|SVT|Géologie appliquée : ressources naturelles"]=[
+QUIZ["Terminale D|SVT|Géologie appliquée : ressources naturelles"]=[
  {d:"Facile",q:"La bauxite est le minerai de :",o:["Fer","Aluminium","Plomb","Zinc"],r:1,e:"La bauxite donne l’aluminium."},
  {d:"Facile",q:"Le pétrole est une ressource :",o:["Renouvelable","Non renouvelable","Inorganique","Solaire"],r:1,e:"C’est une énergie fossile épuisable."},
  {d:"Moyen",q:"Le calcaire sert surtout à fabriquer :",o:["Des bijoux","Du ciment","Des tuiles","Du verre"],r:1,e:"Le calcaire est la matière première du ciment."}];
-QUIZ["Terminale|SVT|Écologie : l’Homme et l’environnement"]=[
+QUIZ["Terminale D|SVT|Écologie : l’Homme et l’environnement"]=[
  {d:"Facile",q:"Un écosystème est formé de :",o:["La faune seule","Biocénose + biotope","La flore seule","L’air et l’eau"],r:1,e:"Biocénose et biotope forment l’écosystème."},
  {d:"Moyen",q:"Quelle solution contre le déboisement ?",o:["Le surpâturage","Le reboisement","Les pesticides","La monoculture"],r:1,e:"On reconstitue la forêt par le reboisement."},
  {d:"Moyen",q:"La lutte biologique consiste à :",o:["Utiliser un ennemi naturel du nuisible","Épandre des pesticides","Brûler la brousse","Chasser les animaux"],r:0,e:"Elle remplace la lutte chimique."}];
-QUIZ["Terminale|SVT|Divisions cellulaires 1 : la mitose"]=[
+QUIZ["Terminale D|SVT|Divisions cellulaires 1 : la mitose"]=[
  {d:"Facile",q:"La plaque équatoriale se forme en :",o:["Prophase","Métaphase","Anaphase","Télophase"],r:1,e:"Les chromosomes se placent sur le plan équatorial en métaphase."},
  {d:"Moyen",q:"À l’anaphase, la quantité d’ADN passe de :",o:["Q à 2Q","2Q à Q","2Q à 4Q","Q à Q/2"],r:1,e:"Les chromatides se séparent : la quantité d’ADN par cellule diminue de moitié."},
  {d:"Moyen",q:"La mitose d’une cellule 2n = 4 donne :",o:["2 cellules à n = 2","4 cellules à n = 2","2 cellules à 2n = 4","4 cellules à 2n = 4"],r:2,e:"Reproduction conforme : 2 cellules identiques."}];
-QUIZ["Terminale|SVT|Divisions cellulaires 2 : la méiose"]=[
+QUIZ["Terminale D|SVT|Divisions cellulaires 2 : la méiose"]=[
  {d:"Facile",q:"La méiose donne :",o:["2 cellules diploïdes","4 cellules haploïdes","2 cellules haploïdes","4 cellules diploïdes"],r:1,e:"Une cellule 2n donne 4 gamètes à n chromosomes."},
  {d:"Moyen",q:"Le crossing-over a lieu en :",o:["Prophase I","Anaphase I","Métaphase II","Télophase II"],r:0,e:"C’est le brassage intrachromosomique, en prophase I."},
  {d:"Moyen",q:"Combien de combinaisons pour 2n = 6 ?",o:["3","6","8","16"],r:2,e:"3 paires : 2³ = 8."}];
-QUIZ["Terminale|SVT|Synthèse des protéines"]=[
+QUIZ["Terminale D|SVT|Synthèse des protéines"]=[
  {d:"Facile",q:"Quel codon est le codon initiateur ?",o:["UAA","AUG","UGA","GCC"],r:1,e:"AUG code la méthionine et lance la traduction."},
  {d:"Facile",q:"Quelle base est propre à l’ARN ?",o:["Thymine","Uracile","Adénine","Guanine"],r:1,e:"L’uracile remplace la thymine dans l’ARN."},
  {d:"Moyen",q:"ADN transcrit T A C : l’ARNm est :",o:["A U G","U A C","A T G","T A C"],r:0,e:"T→A, A→U, C→G."},
  {d:"Moyen",q:"La traduction a lieu :",o:["Dans le noyau","Au niveau des ribosomes","Dans la mitochondrie seulement","Dans le nucléole"],r:1,e:"Les ribosomes sont l’atelier de fabrication des protéines."}];
 
 /* ===== SVT : Reproduction ===== */
-COURS["Terminale|SVT"].push(
+COURS["Terminale D|SVT"].push(
 {titre:"Reproduction 1 : appareils et gonades",auteur:"Josué Moudiongui",ft:"À retenir",
  objectifs:["Décrire les appareils reproducteurs mâle et femelle","Distinguer les rôles des organes","Expliquer pourquoi le testicule est une glande mixte"],
  resume:"Chez l’Homme, la reproduction est sexuée : un spermatozoïde et un ovocyte II s’unissent pour former un zygote. Les gonades produisent les gamètes et les hormones sexuelles.",
@@ -252,25 +252,25 @@ COURS["Terminale|SVT"].push(
  exemple:["Une cellule mère de pollen subit la méiose.","Elle donne 4 microspores haploïdes.","Chacune devient un grain de pollen avec une cellule végétative et une cellule reproductrice."],
  exos:[{q:"Pollinisation par des insectes : de quel type s’agit-il ?",c:"C’est une pollinisation croisée par un agent vivant : l’entomophilie."},{q:"Quelle différence entre gymnospermes et angiospermes ?",c:"Les gymnospermes (pin) ont des graines nues ; les angiospermes (hibiscus) ont leurs graines cachées dans un fruit."}]}
 );
-QUIZ["Terminale|SVT|Reproduction 1 : appareils et gonades"]=[
+QUIZ["Terminale D|SVT|Reproduction 1 : appareils et gonades"]=[
  {d:"Facile",q:"Quelle hormone produisent les cellules de Leydig ?",o:["Progestérone","Testostérone","Œstrogènes","Insuline"],r:1,e:"Les cellules de Leydig produisent la testostérone."},
  {d:"Moyen",q:"Le testicule est une glande :",o:["Exocrine","Endocrine","Mixte","Aucune"],r:2,e:"Il libère des gamètes et des hormones."},
  {d:"Moyen",q:"La maturation des spermatozoïdes s’achève dans :",o:["L’épididyme","La prostate","L’urètre","La vessie"],r:0,e:"Ils y acquièrent mobilité et pouvoir fécondant."}];
-QUIZ["Terminale|SVT|Reproduction 2 : gamétogenèse et puberté"]=[
+QUIZ["Terminale D|SVT|Reproduction 2 : gamétogenèse et puberté"]=[
  {d:"Facile",q:"Un spermatocyte I donne :",o:["1 spermatozoïde","2 spermatozoïdes","4 spermatozoïdes","8 spermatozoïdes"],r:2,e:"La méiose donne 4 spermatides, puis 4 spermatozoïdes."},
  {d:"Moyen",q:"La phase de différenciation existe :",o:["Dans les deux","Seulement dans la spermatogenèse","Seulement dans l’ovogenèse","Dans aucune"],r:1,e:"Elle manque dans l’ovogenèse."},
  {d:"Moyen",q:"La 2e division de méiose de l’ovocyte II n’a lieu qu’en cas de :",o:["Ovulation","Fécondation","Ménopause","Puberté"],r:1,e:"Elle s’achève après la pénétration du spermatozoïde."}];
-QUIZ["Terminale|SVT|Reproduction 3 : cycle ovarien"]=[
+QUIZ["Terminale D|SVT|Reproduction 3 : cycle ovarien"]=[
  {d:"Facile",q:"Quand a lieu l’ovulation dans un cycle de 28 jours ?",o:["Jour 1","Jour 7","Jour 14","Jour 28"],r:2,e:"L’ovulation survient au 14e jour."},
  {d:"Moyen",q:"La phase lutéale dure :",o:["7 jours","14 jours","21 jours","28 jours"],r:1,e:"Elle est relativement constante : 14 jours."},
  {d:"Moyen",q:"Le corps jaune provient :",o:["De l’utérus","Du follicule rompu","Du spermatozoïde","De l’ovocyte II"],r:1,e:"Le follicule rompu se lutéinise."}];
-QUIZ["Terminale|SVT|Reproduction des spermaphytes : fleur, pollen et ovule"]=[
+QUIZ["Terminale D|SVT|Reproduction des spermaphytes : fleur, pollen et ovule"]=[
  {d:"Facile",q:"Le pistil est :",o:["L’organe mâle","L’organe femelle","Le calice","La corolle"],r:1,e:"Le pistil (gynécée) est l’organe reproducteur femelle."},
  {d:"Moyen",q:"Une cellule mère de pollen donne par méiose :",o:["2 microspores","4 microspores","8 microspores","1 microspore"],r:1,e:"La méiose donne 4 cellules haploïdes."},
  {d:"Moyen",q:"La pollinisation par le vent s’appelle :",o:["Entomophilie","Anémophilie","Hydrophilie","Ornithophilie"],r:1,e:"Anémophilie : pollinisation par le vent."}];
 
 /* ===== SVT : suite reproduction ===== */
-COURS["Terminale|SVT"].push(
+COURS["Terminale D|SVT"].push(
 {titre:"Reproduction 4 : cycle utérin et hormones",auteur:"Josué Moudiongui",ft:"À retenir",
  objectifs:["Décrire les transformations de l’utérus","Expliquer le rôle de la glaire cervicale","Relier hormones et cycle sexuel"],
  resume:"Les cycles ovarien, utérin et hormonal sont synchronisés. L’utérus se prépare chaque mois à accueillir un embryon ; sans fécondation, la muqueuse est éliminée : ce sont les règles.",
@@ -293,21 +293,21 @@ COURS["Terminale|SVT"].push(
  exemple:["Le tube pollinique libère deux anthérozoïdes.","L’un féconde l’oosphère : œuf principal 2n.","L’autre fusionne avec les 2 noyaux centraux : œuf accessoire 3n."],
  exos:[{q:"Que devient l’ovaire après la fécondation ?",c:"L’ovaire grossit et devient le fruit ; l’ovule fécondé devient la graine."},{q:"Citez les conditions externes de la germination.",c:"La présence d’eau, une température favorable, l’oxygène et, selon les espèces, la lumière ou l’obscurité."}]}
 );
-QUIZ["Terminale|SVT|Reproduction 4 : cycle utérin et hormones"]=[
+QUIZ["Terminale D|SVT|Reproduction 4 : cycle utérin et hormones"]=[
  {d:"Facile",q:"Les règles correspondent à :",o:["La ponte ovulaire","L’élimination d’une partie de l’endomètre","La fécondation","La nidation"],r:1,e:"Sans fécondation, l’endomètre se détruit en partie."},
  {d:"Moyen",q:"Quelle hormone déclenche l’ovulation ?",o:["Le pic de LH","La FSH seule","La progestérone","La testostérone"],r:0,e:"Le pic de LH est la décharge ovulante."},
  {d:"Moyen",q:"La glaire cervicale est imperméable aux spermatozoïdes sous l’action de :",o:["La LH","L’œstradiol","La progestérone","La GnRH"],r:2,e:"La progestérone rend la glaire dense et épaisse."}];
-QUIZ["Terminale|SVT|Reproduction 5 : la fécondation"]=[
+QUIZ["Terminale D|SVT|Reproduction 5 : la fécondation"]=[
  {d:"Facile",q:"Où a lieu la fécondation ?",o:["Dans le vagin","Dans une trompe de Fallope","Dans l’ovaire","Dans l’utérus"],r:1,e:"Dans le tiers supérieur de la trompe."},
  {d:"Moyen",q:"Spermatozoïde Y + ovule X donne :",o:["XX","XY","YY","X0"],r:1,e:"L’œuf XY donne un garçon."},
  {d:"Moyen",q:"L’azoospermie est :",o:["Un excès de spermatozoïdes","L’absence de spermatozoïdes","Un défaut de mobilité","Un taux élevé de spermatozoïdes anormaux"],r:1,e:"Azoospermie = absence totale de spermatozoïdes."}];
-QUIZ["Terminale|SVT|Spermaphytes 2 : fécondation, graine et germination"]=[
+QUIZ["Terminale D|SVT|Spermaphytes 2 : fécondation, graine et germination"]=[
  {d:"Facile",q:"Après la fécondation, l’ovule devient :",o:["Le fruit","La graine","La fleur","Le pollen"],r:1,e:"L’ovule fécondé forme la graine ; l’ovaire forme le fruit."},
  {d:"Moyen",q:"L’œuf accessoire est :",o:["Diploïde","Triploïde","Haploïde","Tétraploïde"],r:1,e:"Un anthérozoïde (n) + 2 noyaux centraux (n + n) = 3n."},
  {d:"Moyen",q:"Quelle condition n’est pas externe pour la germination ?",o:["L’eau","L’oxygène","La graine saine","La température"],r:2,e:"Une graine saine est une condition interne."}];
 
 /* ===== SVT : Génétique ===== */
-COURS["Terminale|SVT"].push(
+COURS["Terminale D|SVT"].push(
 {titre:"Génétique 1 : vocabulaire et lois de Mendel",auteur:"Josué Moudiongui",ft:"À retenir",
  objectifs:["Maîtriser le vocabulaire de la génétique","Énoncer les lois de Mendel","Connaître les proportions des croisements"],
  resume:"La génétique est la science de l’hérédité et de la variation. Pour étudier la transmission des caractères, on croise des individus de race pure et on analyse leur descendance sur plusieurs générations.",
@@ -330,21 +330,21 @@ COURS["Terminale|SVT"].push(
  exemple:["Deux parents sains ont un garçon malade.","L’anomalie apparaît chez un enfant dont les parents sont sains.","Donc l’allèle responsable est récessif."],
  exos:[{q:"Quels sont les génotypes possibles du groupe sanguin A ?",c:"A//A ou A//O, car A domine O."},{q:"Pourquoi le groupe AB n’a-t-il aucun anticorps ?",c:"Il possède les antigènes A et B sur ses hématies : il ne peut donc pas fabriquer d’anticorps anti-A ni anti-B."}]}
 );
-QUIZ["Terminale|SVT|Génétique 1 : vocabulaire et lois de Mendel"]=[
+QUIZ["Terminale D|SVT|Génétique 1 : vocabulaire et lois de Mendel"]=[
  {d:"Facile",q:"Un individu hétérozygote possède :",o:["Deux allèles identiques","Deux allèles différents","Un seul allèle","Trois allèles"],r:1,e:"Hétérozygote : allèles différents au même locus."},
  {d:"Moyen",q:"La F2 d’un monohybridisme (dominance absolue) donne :",o:["1/2 et 1/2","3/4 et 1/4","9/16 et 7/16","100 %"],r:1,e:"3/4 de phénotype dominant, 1/4 de récessif."},
  {d:"Moyen",q:"Un test-cross en dihybridisme donne :",o:["9/16 ; 3/16 ; 3/16 ; 1/16","1/4 ; 1/4 ; 1/4 ; 1/4","3/4 ; 1/4","12/16 ; 3/16 ; 1/16"],r:1,e:"Quatre phénotypes en proportions égales."}];
-QUIZ["Terminale|SVT|Génétique 2 : exceptions aux lois de Mendel"]=[
+QUIZ["Terminale D|SVT|Génétique 2 : exceptions aux lois de Mendel"]=[
  {d:"Facile",q:"La codominance donne en F2 :",o:["3/4 et 1/4","1/4 ; 1/2 ; 1/4","2/3 et 1/3","9/16 et 7/16"],r:1,e:"Trois phénotypes : 1/4, 1/2 et 1/4."},
  {d:"Moyen",q:"Avec un gène létal, la F2 donne :",o:["3/4 et 1/4","1/2 et 1/2","2/3 et 1/3","9/16 et 7/16"],r:2,e:"Les homozygotes létaux meurent."},
  {d:"Moyen",q:"Les proportions 9/16 et 7/16 caractérisent :",o:["L’épistasie dominante","La complémentarité dominante","La codominance","Le gène létal"],r:1,e:"C’est la complémentarité dominante."}];
-QUIZ["Terminale|SVT|Génétique 3 : hérédité humaine et groupes sanguins"]=[
+QUIZ["Terminale D|SVT|Génétique 3 : hérédité humaine et groupes sanguins"]=[
  {d:"Facile",q:"Deux parents sains ont un enfant malade : l’allèle est :",o:["Dominant","Récessif","Lié à Y","Létal"],r:1,e:"Un caractère qui apparaît chez l’enfant sans être chez les parents est récessif."},
  {d:"Moyen",q:"Un gène lié à Y est transmis :",o:["À toutes les filles","À tous les fils du père malade","Aux deux sexes","Seulement par la mère"],r:1,e:"Le père malade transmet l’anomalie à tous ses fils."},
  {d:"Moyen",q:"Le groupe O possède :",o:["Antigène A","Antigène B","Aucun antigène","Les antigènes A et B"],r:2,e:"Le groupe O n’a ni antigène A ni antigène B."}];
 
 /* ===== SVT : Immunologie ===== */
-COURS["Terminale|SVT"].push(
+COURS["Terminale D|SVT"].push(
 {titre:"Immunologie 1 : cellules et organes de l’immunité",auteur:"Josué Moudiongui",ft:"À retenir",
  objectifs:["Distinguer les cellules immunitaires","Définir le soi et le non-soi","Situer les organes lymphoïdes"],
  resume:"L’immunité est la capacité de l’organisme à lutter contre les agents infectieux (antigènes). Elle repose sur des cellules, des organes lymphoïdes et des molécules.",
@@ -367,21 +367,21 @@ COURS["Terminale|SVT"].push(
  exemple:["Souris B : anatoxine tétanique, puis toxine tétanique 15 jours plus tard : elle survit.","Souris C : anatoxine tétanique, puis toxine diphtérique : elle meurt.","L’immunité acquise est donc spécifique (principe de la vaccination)."],
  exos:[{q:"Pourquoi la souris qui a reçu l’anatoxine tétanique survit-elle à la toxine tétanique ?",c:"L’anatoxine lui a fait acquérir une immunité spécifique : ses défenses neutralisent la toxine tétanique."},{q:"Que se passe-t-il pendant la phase d’amplification ?",c:"Les lymphocytes sélectionnés se multiplient (clones) et se différencient en cellules effectrices : plasmocytes, LT cytolytiques et LT auxiliaires."}]}
 );
-QUIZ["Terminale|SVT|Immunologie 1 : cellules et organes de l’immunité"]=[
+QUIZ["Terminale D|SVT|Immunologie 1 : cellules et organes de l’immunité"]=[
  {d:"Facile",q:"Où les lymphocytes T mûrissent-ils ?",o:["Dans le thymus","Dans la rate","Dans le foie adulte","Dans l’intestin"],r:0,e:"Les LT acquièrent leur maturité dans le thymus."},
  {d:"Moyen",q:"Les LB se transforment en :",o:["Macrophages","Plasmocytes","LT4","Granulocytes"],r:1,e:"Les plasmocytes sécrètent les anticorps."},
  {d:"Moyen",q:"Les marqueurs du soi portés par les cellules à noyau sont :",o:["Les agglutinogènes","Le CMH ou HLA","Les interférons","Les anticorps"],r:1,e:"Le CMH (HLA) définit l’identité immunologique."}];
-QUIZ["Terminale|SVT|Immunologie 2 : réponse immunitaire non spécifique"]=[
+QUIZ["Terminale D|SVT|Immunologie 2 : réponse immunitaire non spécifique"]=[
  {d:"Facile",q:"Quel est le premier signe visible d’une infection ?",o:["La fièvre seule","L’inflammation","Les anticorps","Le pus"],r:1,e:"L’inflammation est le premier signe visible."},
  {d:"Moyen",q:"Les interférons agissent contre :",o:["Les bactéries","Les virus","Les parasites","Les cancers uniquement"],r:1,e:"Ils protègent les cellules voisines contre les virus."},
  {d:"Moyen",q:"Quelle étape de la phagocytose vient juste après la capture ?",o:["Le rejet","L’ingestion","La digestion","L’adhésion"],r:1,e:"Ordre : adhésion, capture, ingestion, digestion, rejet."}];
-QUIZ["Terminale|SVT|Immunologie 3 : réponse immunitaire spécifique"]=[
+QUIZ["Terminale D|SVT|Immunologie 3 : réponse immunitaire spécifique"]=[
  {d:"Facile",q:"La phase d’induction a lieu dans :",o:["Les organes lymphoïdes périphériques","Le cœur","Le foie","La peau"],r:0,e:"C’est là que les lymphocytes rencontrent l’antigène."},
  {d:"Moyen",q:"Les LT4 sécrètent :",o:["Des anticorps","Des interleukines","Du complément","Du pus"],r:1,e:"Les interleukines contrôlent la multiplication des lymphocytes."},
  {d:"Moyen",q:"L’anatoxine tétanique protège contre :",o:["La toxine tétanique seulement","Toutes les toxines","La toxine diphtérique","Les virus"],r:0,e:"L’immunité acquise est spécifique."}];
 
 /* ===== PHYSIQUE-CHIMIE Terminale (BAC Plus 2017, Y. N. Bemba et Le-Sage Kif) ===== */
-COURS["Terminale|Physique-Chimie"]=[
+COURS["Terminale D|Physique-Chimie"]=[
 {titre:"Mécanique 1 : incertitudes sur les grandeurs physiques",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
  objectifs:["Distinguer valeur approchée et valeur exacte","Définir erreur et incertitude absolues","Présenter correctement un résultat de mesure"],
  resume:"Mesurer une grandeur, c’est la comparer à une unité. Plusieurs mesures donnent des valeurs légèrement différentes : le résultat n’est qu’une valeur approchée, jamais la valeur exacte.",
@@ -404,23 +404,23 @@ COURS["Terminale|Physique-Chimie"]=[
  exemple:["Un mobile part du repos avec a = 2 m/s² (x₀ = 0).","v(t) = 2t et x(t) = t².","À t = 5 s : v = 10 m/s et x = 25 m."],
  exos:[{q:"Une voiture démarre (v₀ = 0) avec a = 3 m/s². Quelle distance parcourt-elle pour atteindre 12 m/s ?",c:"v² = 2ad donne 144 = 2 × 3 × d, donc d = 24 m."},{q:"x(t) = 2t² − 4t + 1. Quelle est la nature du mouvement ? À quel instant v s’annule-t-elle ?",c:"v(t) = 4t − 4 et a = 4 m/s² (constante) : mouvement rectiligne uniformément varié. v = 0 à t = 1 s."},{q:"Un autobus atteint 108 km/h (30 m/s) après 300 m, puis garde cette vitesse. Calculer l’accélération, l’équation horaire de la 1re phase, la durée de cette phase et l’équation de la 2e phase.",c:"1re phase : v² = 2ad donne 900 = 600a, soit a = 1,5 m/s². Équation : x = 0,75t². Fin de phase : t = v/a = 20 s (x = 300 m). 2e phase : x = 30t + x₀ avec x(20) = 300, donc x = 30t − 300."}]}
 ];
-QUIZ["Terminale|Physique-Chimie|Mécanique 1 : incertitudes sur les grandeurs physiques"]=[
+QUIZ["Terminale D|Physique-Chimie|Mécanique 1 : incertitudes sur les grandeurs physiques"]=[
  {d:"Facile",q:"Si on répète une mesure, la valeur approchée est :",o:["La plus grande valeur","La moyenne des valeurs","La plus petite valeur","La dernière valeur"],r:1,e:"On prend la moyenne des mesures."},
  {d:"Moyen",q:"L’incertitude absolue est :",o:["Toujours négative","La limite supérieure de l’erreur absolue","Sans unité","Égale à la valeur exacte"],r:1,e:"C’est un nombre positif, avec l’unité."},
  {d:"Moyen",q:"U = 20,0 ± 0,5 V : l’incertitude relative vaut :",o:["0,5 V","2,5 %","25 %","10 %"],r:1,e:"0,5 / 20 = 0,025 = 2,5 %."}];
-QUIZ["Terminale|Physique-Chimie|Mécanique 2 : cinématique du point (notions et vecteurs)"]=[
+QUIZ["Terminale D|Physique-Chimie|Mécanique 2 : cinématique du point (notions et vecteurs)"]=[
  {d:"Facile",q:"Le vecteur vitesse est :",o:["Perpendiculaire à la trajectoire","Tangent à la trajectoire","Nul","Toujours vertical"],r:1,e:"Il est tangent à la trajectoire."},
  {d:"Facile",q:"72 km/h correspondent à :",o:["7,2 m/s","20 m/s","72 m/s","260 m/s"],r:1,e:"72 / 3,6 = 20 m/s."},
  {d:"Moyen",q:"Le vecteur accélération est :",o:["La dérivée du vecteur position","La dérivée du vecteur vitesse","L’intégrale de la vitesse","La trajectoire"],r:1,e:"a = dv/dt."},
  {d:"Moyen",q:"Dans la base de Frenet, la composante normale vaut :",o:["dv/dt","v²/R","v·R","R/v²"],r:1,e:"aN = v² / R."}];
-QUIZ["Terminale|Physique-Chimie|Mécanique 3 : mouvements rectilignes"]=[
+QUIZ["Terminale D|Physique-Chimie|Mécanique 3 : mouvements rectilignes"]=[
  {d:"Facile",q:"Dans un MRU, l’accélération est :",o:["Constante non nulle","Nulle","Variable","Négative"],r:1,e:"MRU : vitesse constante, donc a = 0."},
  {d:"Moyen",q:"Départ du repos avec a = 2 m/s² : la vitesse à t = 5 s vaut :",o:["5 m/s","10 m/s","25 m/s","2,5 m/s"],r:1,e:"v = a·t = 2 × 5 = 10 m/s."},
  {d:"Moyen",q:"Un mouvement est retardé quand :",o:["a et v ont le même signe","a et v ont des signes contraires","a = 0","v = 0 toujours"],r:1,e:"L’accélération s’oppose à la vitesse."},
  {d:"Moyen",q:"x(t) = 2t² − 4t + 1 : la vitesse s’annule à :",o:["t = 0","t = 1 s","t = 2 s","jamais"],r:1,e:"v = 4t − 4 = 0 donne t = 1 s."}];
 
 /* ===== PHYSIQUE-CHIMIE : fin de la cinématique ===== */
-COURS["Terminale|Physique-Chimie"].push(
+COURS["Terminale D|Physique-Chimie"].push(
 {titre:"Mécanique 4 : mouvement circulaire uniforme (MCU)",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
  objectifs:["Repérer un mobile sur un cercle","Relier grandeurs linéaires et angulaires","Exprimer l’accélération centripète"],
  resume:"Un mouvement est circulaire quand la trajectoire est un cercle (hélice, tourne-disque). On repère le mobile par son abscisse curviligne s(t) ou son abscisse angulaire θ(t).",
@@ -443,22 +443,22 @@ COURS["Terminale|Physique-Chimie"].push(
  exemple:["Un mobile a pour équation x(t) = 0,05·cos(10π·t) (en m).","Amplitude 0,05 m ; ω = 10π rad/s ; T = 2π / 10π = 0,2 s.","Vitesse maximale : 0,05 × 10π ≈ 1,57 m/s."],
  exos:[{q:"Pour x(t) = 0,05·cos(10π·t), calculer l’accélération maximale.",c:"a_max = Xm·ω² = 0,05 × (10π)² ≈ 49,3 m/s²."},{q:"Montrer que x(t) = Xm·cos(ωt + φ) vérifie ẍ + ω²·x = 0.",c:"On dérive deux fois : ẍ = −ω²·Xm·cos(ωt + φ) = −ω²·x, donc ẍ + ω²·x = 0."}]}
 );
-QUIZ["Terminale|Physique-Chimie|Mécanique 4 : mouvement circulaire uniforme (MCU)"]=[
+QUIZ["Terminale D|Physique-Chimie|Mécanique 4 : mouvement circulaire uniforme (MCU)"]=[
  {d:"Facile",q:"Dans un MCU, la vitesse angulaire est :",o:["Nulle","Constante","Croissante","Décroissante"],r:1,e:"MCU : accélération angulaire nulle, ω constante."},
  {d:"Moyen",q:"Quelle relation lie vitesse linéaire et vitesse angulaire ?",o:["v = ω / R","v = R·ω","v = R + ω","v = R / ω"],r:1,e:"v = R·ω, avec ω en rad/s."},
  {d:"Moyen",q:"L’accélération d’un MCU est :",o:["Tangente à la trajectoire","Centripète","Nulle","Opposée à la vitesse"],r:1,e:"Elle se réduit à la composante normale, dirigée vers le centre."},
  {d:"Moyen",q:"Une roue tourne à 2 tr/s. Sa vitesse angulaire vaut :",o:["2 rad/s","π rad/s","4π rad/s","8π rad/s"],r:2,e:"ω = 2π × 2 = 4π rad/s."}];
-QUIZ["Terminale|Physique-Chimie|Mécanique 5 : mouvement circulaire uniformément varié (MCUV)"]=[
+QUIZ["Terminale D|Physique-Chimie|Mécanique 5 : mouvement circulaire uniformément varié (MCUV)"]=[
  {d:"Facile",q:"Dans un MCUV, l’accélération angulaire est :",o:["Nulle","Constante non nulle","Variable","Infinie"],r:1,e:"C’est la définition du MCUV."},
  {d:"Moyen",q:"Départ du repos avec θ̈ = 2 rad/s² : ω à t = 3 s vaut :",o:["2 rad/s","3 rad/s","6 rad/s","9 rad/s"],r:2,e:"ω = θ̈·t = 2 × 3 = 6 rad/s."},
  {d:"Moyen",q:"Une relation indépendante du temps est :",o:["ω = θ̈·t + ω₀","ω² − ω₀² = 2θ̈(θ − θ₀)","θ = ω·t","aN = v²/R"],r:1,e:"Elle s’obtient en éliminant t entre les deux équations."}];
-QUIZ["Terminale|Physique-Chimie|Mécanique 6 : mouvement sinusoïdal"]=[
+QUIZ["Terminale D|Physique-Chimie|Mécanique 6 : mouvement sinusoïdal"]=[
  {d:"Facile",q:"La période d’un mouvement sinusoïdal de pulsation ω vaut :",o:["ω / 2π","2π / ω","2π·ω","ω²"],r:1,e:"T = 2π / ω."},
  {d:"Moyen",q:"L’équation différentielle d’un MRS est :",o:["ẍ − ω²x = 0","ẍ + ω²x = 0","ẋ + ωx = 0","ẍ = 0"],r:1,e:"ẍ + ω²·x = 0."},
  {d:"Moyen",q:"La vitesse maximale vaut :",o:["Xm / ω","Xm·ω","Xm·ω²","Xm"],r:1,e:"v(t) = −Xm·ω·sin(ωt + φ), de valeur maximale Xm·ω."}];
 
 /* ===== PHYSIQUE-CHIMIE : dynamique de translation ===== */
-COURS["Terminale|Physique-Chimie"].push(
+COURS["Terminale D|Physique-Chimie"].push(
 {titre:"Dynamique de translation 1 : système, centre d’inertie, chocs",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
  objectifs:["Définir système, forces intérieures et extérieures","Calculer la position du centre d’inertie","Appliquer la conservation de la quantité de mouvement"],
  resume:"La dynamique étudie les relations entre les mouvements des corps et leurs causes. Il faut d’abord choisir le système étudié, puis faire le bilan des forces extérieures.",
@@ -474,19 +474,19 @@ COURS["Terminale|Physique-Chimie"].push(
  exemple:["Solide de 2 kg sur plan horizontal sans frottement, force horizontale de 10 N.","TCI projeté sur l’axe du mouvement : F = m·a, donc a = 10 / 2 = 5 m/s².","Après 4 s partant du repos : v = a·t = 20 m/s."],
  exos:[{q:"Méthode : citer les étapes de résolution d’un problème de dynamique de translation.",c:"1) Faire un schéma. 2) Choisir le référentiel. 3) Définir le système. 4) Faire le bilan des forces extérieures. 5) Écrire le TCI. 6) Projeter sur un axe. 7) Utiliser les autres relations (cinématique)."},{q:"Une voiture de 1 000 kg passe de 0 à 72 km/h en 10 s. Calculer la force résultante moyenne.",c:"72 km/h = 20 m/s. a = 20 / 10 = 2 m/s². F = m·a = 1 000 × 2 = 2 000 N."},{q:"Un solide de 2 kg est posé sur une table horizontale. Calculer la réaction de la table.",c:"À l’équilibre, R = P = m·g = 2 × 9,8 = 19,6 N."}]}
 );
-QUIZ["Terminale|Physique-Chimie|Dynamique de translation 1 : système, centre d’inertie, chocs"]=[
+QUIZ["Terminale D|Physique-Chimie|Dynamique de translation 1 : système, centre d’inertie, chocs"]=[
  {d:"Facile",q:"Dans un système isolé, la quantité de mouvement :",o:["Augmente","Se conserve","Diminue","Est nulle"],r:1,e:"Elle se conserve au cours des chocs."},
  {d:"Moyen",q:"Masses 1 kg en x = 0 et 3 kg en x = 0,8 m : le centre d’inertie est à :",o:["0,2 m","0,4 m","0,6 m","0,8 m"],r:2,e:"xG = (3 × 0,8)/4 = 0,6 m."},
  {d:"Moyen",q:"Choc mou : 100 g à 20 m/s contre 50 g au repos. La vitesse finale vaut :",o:["10 m/s","13,3 m/s","20 m/s","40 m/s"],r:1,e:"v = 2 / 0,15 ≈ 13,3 m/s."},
  {d:"Moyen",q:"La quantité de mouvement s’exprime en :",o:["N","J","kg·m/s","m/s²"],r:2,e:"p = m·v : kg·m/s."}];
-QUIZ["Terminale|Physique-Chimie|Dynamique de translation 2 : les lois de Newton"]=[
+QUIZ["Terminale D|Physique-Chimie|Dynamique de translation 2 : les lois de Newton"]=[
  {d:"Facile",q:"Un solide isolé a un centre d’inertie :",o:["Accéléré","Au repos ou en MRU","En rotation uniquement","Toujours au repos"],r:1,e:"C’est la 1re loi de Newton."},
  {d:"Moyen",q:"Le théorème du centre d’inertie s’écrit :",o:["ΣF = m·v","ΣF = m·aG","ΣF = 0","ΣF = P·R"],r:1,e:"ΣF = m·aG."},
  {d:"Moyen",q:"Force de 10 N sur 2 kg sans frottement : l’accélération vaut :",o:["0,2 m/s²","5 m/s²","20 m/s²","12 m/s²"],r:1,e:"a = F/m = 10/2 = 5 m/s²."},
  {d:"Moyen",q:"Selon la 3e loi, les forces d’action et de réaction sont :",o:["De même sens","Opposées et de même droite d’action","Perpendiculaires","Toujours nulles"],r:1,e:"F(A/B) = − F(B/A)."}];
 
 /* ===== PHYSIQUE-CHIMIE : dynamique de rotation ===== */
-COURS["Terminale|Physique-Chimie"].push(
+COURS["Terminale D|Physique-Chimie"].push(
 {titre:"Dynamique de rotation : moments et théorème de l’accélération angulaire",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
  objectifs:["Calculer un moment de force et un moment d’inertie","Appliquer le théorème de l’accélération angulaire","Utiliser le théorème d’Huygens"],
  resume:"Le moment d’une force caractérise son effet de rotation. Le moment d’inertie J mesure la résistance d’un solide à la mise en rotation autour d’un axe.",
@@ -495,7 +495,7 @@ COURS["Terminale|Physique-Chimie"].push(
  exemple:["Un disque plein de masse 0,16 kg et de rayon 0,5 m tourne autour de son axe.","J = ½ × 0,16 × 0,5² = 0,02 kg·m².","Un couple moteur de 0,1 N·m donne θ̈ = M / J = 5 rad/s²."],
  exos:[{q:"Un couple moteur de 0,1 N·m fait tourner un disque plein (r = 50 cm) autour de son axe, depuis le repos, jusqu’à 10 rad/s en 2 s. Calculer θ̈ puis J.",c:"MCUV : θ̈ = ω / t = 10 / 2 = 5 rad/s². TAA : M = J·θ̈, donc J = 0,1 / 5 = 0,02 kg·m²."},{q:"Même disque : nombre de tours pendant ces 2 s ? Puis, le couple moteur supprimé, il s’arrête après 10 tours : moment du couple résistant ?",c:"θ = ½·θ̈·t² = ½ × 5 × 4 = 10 rad, soit environ 1,6 tour. Ensuite : ω² = 2·θ̈′·θ avec θ = 10 × 2π = 62,8 rad, donc θ̈′ = −100 / 125,7 ≈ −0,80 rad/s². Mr = J·θ̈′ ≈ −0,016 N·m (moment résistant d’environ 0,016 N·m)."}]}
 );
-QUIZ["Terminale|Physique-Chimie|Dynamique de rotation : moments et théorème de l’accélération angulaire"]=[
+QUIZ["Terminale D|Physique-Chimie|Dynamique de rotation : moments et théorème de l’accélération angulaire"]=[
  {d:"Facile",q:"L’unité du moment d’une force est :",o:["N","N·m","kg·m²","J/s"],r:1,e:"Le moment s’exprime en newton-mètre."},
  {d:"Moyen",q:"Le moment d’inertie d’un disque plein homogène est :",o:["m·R²","½·m·R²","(2/5)·m·R²","(1/12)·m·ℓ²"],r:1,e:"J = ½·m·R² pour un disque plein."},
  {d:"Moyen",q:"Le théorème de l’accélération angulaire s’écrit :",o:["ΣM = J·ω","ΣM = J·θ̈","ΣM = m·a","ΣM = J/θ̈"],r:1,e:"La somme des moments extérieurs est égale à J·θ̈."}];
@@ -503,14 +503,14 @@ QUIZ["Terminale|Physique-Chimie|Dynamique de rotation : moments et théorème de
 
 /* ===== QUIZ : questions supplémentaires (niveaux Moyen et Difficile) ===== */
 function ajouterQuiz(k,l){QUIZ[k]=(QUIZ[k]||[]).concat(l)}
-ajouterQuiz("Terminale|Mathématiques|1. Fonctions numériques : définition et limites",[
+ajouterQuiz("Terminale D|Mathématiques|1. Fonctions numériques : définition et limites",[
  {d:"Moyen",q:"Ensemble de définition de f(x) = √(x − 1) / (x − 3) :",o:["[1 ; 3[ ∪ ]3 ; +∞[","]1 ; +∞[","ℝ privé de 3","[1 ; +∞["],r:0,e:"Racine : x ≥ 1. Dénominateur : x ≠ 3."},
  {d:"Moyen",q:"lim(x→+∞) (2x² − x + 1) / (x² + 4) vaut :",o:["0","2","+∞","1/4"],r:1,e:"On garde les monômes de plus haut degré : 2x² / x² = 2."},
  {d:"Difficile",q:"lim(x→1) (x² − 1) / (x − 1) vaut :",o:["0","1","2","+∞"],r:2,e:"Forme 0/0 : (x − 1)(x + 1)/(x − 1) = x + 1, qui tend vers 2."},
  {d:"Difficile",q:"lim(x→+∞) (√(x² + 1) − x) vaut :",o:["0","1","+∞","1/2"],r:0,e:"Forme +∞ − ∞. Avec l’expression conjuguée : 1 / (√(x² + 1) + x), qui tend vers 0."},
  {d:"Difficile",q:"lim(x→0) (1 − cos x) / (x·sin x) vaut :",o:["0","1/2","1","2"],r:1,e:"(1 − cos x)/x² tend vers 1/2 et x/sin x tend vers 1 : le produit tend vers 1/2."},
  {d:"Difficile",q:"lim(x→+∞) (x + sin x) / x vaut :",o:["0","1","+∞","La limite n’existe pas"],r:1,e:"On encadre : (x − 1)/x ≤ f(x) ≤ (x + 1)/x. Gendarmes : la limite est 1."}]);
-ajouterQuiz("Terminale|Mathématiques|2. Branches infinies et continuité",[
+ajouterQuiz("Terminale D|Mathématiques|2. Branches infinies et continuité",[
  {d:"Moyen",q:"f(x) = (2x + 1)/(x − 3) admet une asymptote verticale :",o:["x = 3","y = 2","x = 2","y = 3"],r:0,e:"Le dénominateur s’annule en 3 et le numérateur vaut 7 ≠ 0."},
  {d:"Moyen",q:"f(x) = (2x + 1)/(x − 3) admet en +∞ l’asymptote horizontale :",o:["y = 3","x = 2","y = 2","Aucune"],r:2,e:"lim f(x) = 2x / x = 2."},
  {d:"Difficile",q:"f(x) = x + 1 + 1/x. En +∞, la droite asymptote oblique est :",o:["y = x","y = x + 1","y = x + 2","Aucune"],r:1,e:"f(x) − (x + 1) = 1/x tend vers 0."},
@@ -518,7 +518,7 @@ ajouterQuiz("Terminale|Mathématiques|2. Branches infinies et continuité",[
  {d:"Difficile",q:"f(x) = x² admet en +∞ :",o:["Une asymptote oblique","Une branche parabolique de direction (Ox)","Une branche parabolique de direction (Oy)","Une asymptote horizontale"],r:2,e:"f(x)/x = x tend vers +∞ : direction (Oy)."},
  {d:"Difficile",q:"On prolonge g(x) = (x² − 4)/(x − 2) par continuité en 2. Quelle valeur donner à g(2) ?",o:["0","2","4","Impossible"],r:2,e:"Pour x ≠ 2, g(x) = x + 2, qui tend vers 4."},
  {d:"Difficile",q:"f est continue sur [0 ; 2], f(0) = 1 et f(2) = 5. L’équation f(x) = 3 :",o:["A au moins une solution (TVI)","N’a pas de solution","N’a une solution que si f est croissante","A exactement deux solutions"],r:0,e:"3 est compris entre f(0) et f(2) : le TVI donne au moins une solution."}]);
-ajouterQuiz("Terminale|Mathématiques|3. Dérivabilité et dérivées",[
+ajouterQuiz("Terminale D|Mathématiques|3. Dérivabilité et dérivées",[
  {d:"Moyen",q:"Dérivée de f(x) = (x² + 1)³ :",o:["3(x² + 1)²","6x(x² + 1)²","6x²(x² + 1)","(x² + 1)²"],r:1,e:"(uⁿ)′ = n·u′·uⁿ⁻¹ avec u = x² + 1 : 3 × 2x × (x² + 1)²."},
  {d:"Moyen",q:"Dérivée de √x :",o:["1/√x","1/(2√x)","2√x","√x / 2"],r:1,e:"(√x)′ = 1/(2√x) pour x > 0."},
  {d:"Difficile",q:"Dérivée de f(x) = x² / (x + 1) :",o:["(x² + 2x) / (x + 1)²","2x / (x + 1)","(x² − 2x) / (x + 1)²","x / (x + 1)²"],r:0,e:"(u′v − uv′)/v² = (2x(x + 1) − x²)/(x + 1)² = (x² + 2x)/(x + 1)²."},
@@ -527,7 +527,7 @@ ajouterQuiz("Terminale|Mathématiques|3. Dérivabilité et dérivées",[
  {d:"Difficile",q:"Dérivée de f(x) = cos(2x) :",o:["−sin(2x)","−2 sin(2x)","2 cos(2x)","2 sin(2x)"],r:1,e:"(cos u)′ = −u′·sin u, avec u = 2x."}]);
 
 /* ===== MATHS Terminale : nombres complexes (cours d’Achille Yanga) ===== */
-COURS["Terminale|Mathématiques"].push(
+COURS["Terminale D|Mathématiques"].push(
 {titre:"Nombres complexes 1 : forme algébrique, conjugué et module",auteur:"Achille Yanga",
  objectifs:["Écrire un nombre complexe sous forme algébrique","Calculer somme, produit, quotient, conjugué","Calculer un module et utiliser le plan complexe"],
  resume:"Un nombre complexe s’écrit z = a + ib, avec a et b réels et i² = −1. À tout complexe on associe un point M(a ; b) du plan : z est l’affixe de M.",
@@ -550,7 +550,7 @@ COURS["Terminale|Mathématiques"].push(
  exemple:["Résoudre z² + z + 1 = 0.","Δ = 1 − 4 = −3 < 0.","z = (−1 ± i√3)/2, soit e^(2iπ/3) et e^(−2iπ/3)."],
  exos:[{q:"Déterminer les racines carrées de 3 + 4i.",c:"Avec z = x + iy : x² − y² = 3, x² + y² = 5, 2xy = 4. Donc x² = 4 et y² = 1, avec xy > 0. Les racines carrées sont 2 + i et −2 − i."},{q:"Résoudre z² − 5iz − 6 = 0.",c:"Δ = (−5i)² − 4 × (−6) = −25 + 24 = −1, donc δ = ±i. z = (5i ± i)/2 : z = 3i ou z = 2i."}]}
 );
-QUIZ["Terminale|Mathématiques|Nombres complexes 1 : forme algébrique, conjugué et module"]=[
+QUIZ["Terminale D|Mathématiques|Nombres complexes 1 : forme algébrique, conjugué et module"]=[
  {d:"Facile",q:"Que vaut i² ?",o:["−1","1","i","−i"],r:0,e:"Par définition, i² = −1."},
  {d:"Facile",q:"Partie imaginaire de 3 − 5i :",o:["3","−5","5","−5i"],r:1,e:"Im(z) = b = −5 (un réel)."},
  {d:"Facile",q:"Conjugué de 2 + 3i :",o:["2 − 3i","−2 + 3i","−2 − 3i","3 + 2i"],r:0,e:"On change le signe de la partie imaginaire."},
@@ -560,7 +560,7 @@ QUIZ["Terminale|Mathématiques|Nombres complexes 1 : forme algébrique, conjugu�
  {d:"Difficile",q:"(2 + i)/(1 − i) vaut :",o:["(1 + 3i)/2","(1 − 3i)/2","(3 + i)/2","1 + 3i"],r:0,e:"(2 + i)(1 + i)/2 = (1 + 3i)/2."},
  {d:"Difficile",q:"Le module de (1 + i)⁴ vaut :",o:["2","4","4i","√2"],r:1,e:"|1 + i| = √2, donc |(1 + i)⁴| = (√2)⁴ = 4."},
  {d:"Difficile",q:"i²⁰²⁶ vaut :",o:["1","−1","i","−i"],r:1,e:"i⁴ = 1 et 2026 = 4 × 506 + 2, donc i²⁰²⁶ = i² = −1."}];
-QUIZ["Terminale|Mathématiques|Nombres complexes 2 : argument, formes trigonométrique et exponentielle"]=[
+QUIZ["Terminale D|Mathématiques|Nombres complexes 2 : argument, formes trigonométrique et exponentielle"]=[
  {d:"Facile",q:"Argument d’un réel strictement positif :",o:["0","π/2","π","2π"],r:0,e:"Il est sur l’axe réel, dans le sens positif."},
  {d:"Facile",q:"Le module de e^(iθ) vaut :",o:["0","1","θ","2"],r:1,e:"|e^(iθ)| = √(cos²θ + sin²θ) = 1."},
  {d:"Facile",q:"Argument de i :",o:["0","π/2","π","−π/2"],r:1,e:"i est sur l’axe imaginaire, au-dessus de l’origine."},
@@ -570,7 +570,7 @@ QUIZ["Terminale|Mathématiques|Nombres complexes 2 : argument, formes trigonomé
  {d:"Difficile",q:"Forme exponentielle de −1 + i :",o:["√2·e^(iπ/4)","√2·e^(3iπ/4)","2·e^(3iπ/4)","√2·e^(−iπ/4)"],r:1,e:"|z| = √2 ; cos θ = −1/√2, sin θ = 1/√2 : θ = 3π/4."},
  {d:"Difficile",q:"(e^(iπ/3))⁶ vaut :",o:["−1","1","i","e^(iπ/3)"],r:1,e:"e^(i·6π/3) = e^(2iπ) = 1."},
  {d:"Difficile",q:"(1 + i)⁸ vaut :",o:["16","−16","16i","256"],r:0,e:"(1 + i)² = 2i, puis (2i)² = −4, puis (−4)² = 16."}];
-QUIZ["Terminale|Mathématiques|Nombres complexes 3 : racines et équations dans ℂ"]=[
+QUIZ["Terminale D|Mathématiques|Nombres complexes 3 : racines et équations dans ℂ"]=[
  {d:"Facile",q:"Le discriminant de z² + z + 1 = 0 vaut :",o:["3","−3","1","0"],r:1,e:"Δ = 1 − 4 = −3."},
  {d:"Facile",q:"Solution de z² − 6z + 9 = 0 :",o:["3 (double)","−3","6","9"],r:0,e:"Δ = 0 et z = 6/2 = 3."},
  {d:"Facile",q:"Combien de racines cubiques de l’unité ?",o:["1","2","3","4"],r:2,e:"Il y a n racines nièmes : ici 3."},
@@ -582,7 +582,7 @@ QUIZ["Terminale|Mathématiques|Nombres complexes 3 : racines et équations dans 
  {d:"Difficile",q:"La somme des racines nièmes de l’unité (n ≥ 2) vaut :",o:["1","0","n","−1"],r:1,e:"Ces points forment un polygone régulier centré en O."}];
 
 /* ===== FRANÇAIS Terminale : méthodes (contenu modèle, à vérifier par un enseignant) ===== */
-COURS["Terminale|Français"]=[
+COURS["Terminale D|Français"]=[
 {titre:"Dissertation 1 : comprendre le sujet et construire le plan",ft:"À retenir",
  objectifs:["Analyser un sujet de dissertation","Formuler une problématique","Choisir et construire un plan"],
  resume:"La dissertation est un exercice de réflexion argumentée : on répond à une question en défendant une thèse, avec des arguments et des exemples tirés des œuvres et de la culture générale.",
@@ -612,7 +612,7 @@ COURS["Terminale|Français"]=[
  exemple:["Idée : le narrateur peint un paysage hostile.","Citation : « Le vent hurlait comme une bête blessée ».","Analyse : la comparaison et la personnification donnent à la nature une violence animale, ce qui traduit l’angoisse du personnage."],
  exos:[{q:"Pourquoi faut-il éviter la paraphrase ?",c:"Elle répète le texte sans l’analyser : le commentaire doit expliquer comment le texte produit du sens."},{q:"Que contient une bonne conclusion de commentaire ?",c:"Un bilan qui répond au projet de lecture, puis une ouverture vers une autre œuvre, un mouvement ou un thème proche."}]}
 ];
-QUIZ["Terminale|Français|Dissertation 1 : comprendre le sujet et construire le plan"]=[
+QUIZ["Terminale D|Français|Dissertation 1 : comprendre le sujet et construire le plan"]=[
  {d:"Facile",q:"La dissertation est :",o:["Un exercice de réflexion argumentée","Un résumé de texte","Une explication linéaire","Un récit"],r:0,e:"On défend une thèse avec des arguments et des exemples."},
  {d:"Facile",q:"La problématique est :",o:["La question centrale issue du sujet","Le plan","La conclusion","Une citation"],r:0,e:"Elle découle de l’analyse du sujet."},
  {d:"Facile",q:"Un plan dialectique comprend :",o:["Thèse, antithèse, synthèse","Causes, conséquences","Exemples seulement","Introduction, conclusion"],r:0,e:"Il oppose puis dépasse deux positions."},
@@ -621,7 +621,7 @@ QUIZ["Terminale|Français|Dissertation 1 : comprendre le sujet et construire le 
  {d:"Difficile",q:"Pour « La littérature peut-elle changer le monde ? », le plan le plus adapté est :",o:["Dialectique : oui, mais, dépassement","Chronologique","Descriptif","Sans plan"],r:0,e:"La question appelle une discussion nuancée."},
  {d:"Difficile",q:"Pourquoi analyser chaque terme du sujet ?",o:["Pour éviter le hors-sujet","Pour allonger l’introduction","Pour trouver la conclusion","Pour choisir un titre"],r:0,e:"Le hors-sujet est l’erreur la plus pénalisante."},
  {d:"Difficile",q:"Quelle est une erreur grave en dissertation ?",o:["Raconter l’œuvre au lieu d’argumenter","Utiliser des exemples","Annoncer le plan","Définir les termes"],r:0,e:"La dissertation demande de l’argumentation, pas un résumé."}];
-QUIZ["Terminale|Français|Dissertation 2 : introduction, développement et conclusion"]=[
+QUIZ["Terminale D|Français|Dissertation 2 : introduction, développement et conclusion"]=[
  {d:"Facile",q:"L’introduction se termine par :",o:["L’annonce du plan","La conclusion","Un exemple","Une citation"],r:0,e:"Elle s’achève sur l’annonce des grandes parties."},
  {d:"Facile",q:"La conclusion comporte :",o:["Un bilan et une ouverture","Un argument nouveau","La copie de l’introduction","Un exemple long"],r:0,e:"Elle répond à la problématique, puis élargit."},
  {d:"Facile",q:"L’amorce sert à :",o:["Introduire le thème de façon générale","Annoncer le plan","Conclure","Citer toutes les œuvres"],r:0,e:"C’est la phrase d’entrée de l’introduction."},
@@ -630,7 +630,7 @@ QUIZ["Terminale|Français|Dissertation 2 : introduction, développement et concl
  {d:"Difficile",q:"Quelle phrase est une bonne transition ?",o:["Après avoir montré que le roman divertit, voyons qu’il peut aussi instruire.","Ensuite il y a autre chose.","Passons.","Fin de la partie."],r:0,e:"Une transition fait le bilan puis annonce la suite."},
  {d:"Difficile",q:"Pourquoi n’écrit-on pas « I », « II » dans la copie ?",o:["La copie est rédigée : les parties se repèrent par les alinéas et les transitions","C’est interdit","Pour gagner du temps","Pour cacher le plan"],r:0,e:"Le plan se voit à travers la rédaction."},
  {d:"Difficile",q:"Quelle est une bonne problématique ?",o:["Dans quelle mesure le roman peut-il divertir et instruire ?","Le roman divertit.","Je vais parler du roman.","Qu’est-ce qu’un roman ?"],r:0,e:"Elle pose une vraie question qui appelle une discussion."}];
-QUIZ["Terminale|Français|Commentaire de texte 1 : lire le texte et préparer le plan"]=[
+QUIZ["Terminale D|Français|Commentaire de texte 1 : lire le texte et préparer le plan"]=[
  {d:"Facile",q:"Une comparaison utilise :",o:["Un outil de comparaison (comme, tel…)","Aucun outil","Une répétition","Une question"],r:0,e:"Sans outil, ce serait une métaphore."},
  {d:"Facile",q:"Un champ lexical est :",o:["Un ensemble de mots liés au même thème","Une figure de style","Un plan","Une rime"],r:0,e:"Exemple : mer, vague, rivage, navire."},
  {d:"Facile",q:"Un axe de lecture est :",o:["Une idée directrice qui regroupe des observations","Un résumé","Une conclusion","Une phrase du texte"],r:0,e:"Il organise le commentaire."},
@@ -639,7 +639,7 @@ QUIZ["Terminale|Français|Commentaire de texte 1 : lire le texte et préparer le
  {d:"Difficile",q:"« Il pleurait des torrents » est :",o:["Une hyperbole","Un euphémisme","Une litote","Une anaphore"],r:0,e:"C’est une exagération."},
  {d:"Difficile",q:"La répétition d’un mot en début de phrases successives est :",o:["Une anaphore","Une gradation","Une antithèse","Une périphrase"],r:0,e:"L’anaphore renforce l’idée."},
  {d:"Difficile",q:"La litote consiste à :",o:["Dire moins pour suggérer plus","Exagérer","Opposer deux termes","Répéter"],r:0,e:"Exemple : « Ce n’est pas mal » pour « c’est très bien »."}];
-QUIZ["Terminale|Français|Commentaire de texte 2 : rédiger introduction, développement et conclusion"]=[
+QUIZ["Terminale D|Français|Commentaire de texte 2 : rédiger introduction, développement et conclusion"]=[
  {d:"Facile",q:"Le projet de lecture est :",o:["La problématique du commentaire","Le plan de la conclusion","Le titre du texte","Une citation"],r:0,e:"Il oriente toute l’analyse."},
  {d:"Facile",q:"Un paragraphe du développement contient :",o:["Idée, citation, analyse, interprétation","Le résumé du texte","Seulement des citations","Des opinions personnelles"],r:0,e:"Chaque observation est expliquée."},
  {d:"Facile",q:"Dans l’introduction, on présente :",o:["L’auteur, l’œuvre, le texte et son thème","Uniquement le plan","La conclusion","Toute la biographie"],r:0,e:"On situe le texte avant de l’analyser."},
@@ -655,7 +655,7 @@ var BONUS_DISSERT={titre:"Cadeau : l’introduction universelle de dissertation"
  etapes:[{nom:"1. Amorce",modele:"De tout temps, [thème général du sujet] a occupé les écrivains, les penseurs et les hommes en général."},{nom:"2. Présentation du sujet",modele:"C’est ce que souligne la formule suivante : « [recopier le sujet exactement] »."},{nom:"3. Analyse des termes",modele:"Cette affirmation invite à définir [terme clé 1], c’est-à-dire [définition], et à le confronter à [terme clé 2]."},{nom:"4. Problématique",modele:"Dès lors, on peut se demander dans quelle mesure [reformulation du sujet sous forme de question] ?"},{nom:"5. Annonce du plan",modele:"Nous verrons d’abord que [idée de la 1re partie], puis que [idée de la 2e partie], avant de montrer que [idée de la 3e partie]."}],
  exemple:"Sujet : « Le roman doit-il seulement divertir ? » — De tout temps, la littérature a occupé les hommes, qui y cherchent à la fois du plaisir et du sens. C’est ce que souligne la question suivante : « Le roman doit-il seulement divertir ? ». Elle invite à définir le divertissement, c’est-à-dire le plaisir de lire, et à le confronter aux autres fonctions possibles du roman. Dès lors, on peut se demander dans quelle mesure le roman peut aller au-delà du simple divertissement. Nous verrons d’abord que le roman divertit, puis qu’il instruit et fait réfléchir, avant de montrer qu’il unit les deux.",
  conseils:["Saute une ligne après l’introduction.","Reformule le sujet avec tes mots dans la problématique.","Garde 10 à 15 lignes au plus.","Adapte les verbes de l’annonce du plan à ton sujet."]};
-var BONUS={"Terminale|Français|Dissertation 1 : comprendre le sujet et construire le plan":BONUS_DISSERT,"Terminale|Français|Dissertation 2 : introduction, développement et conclusion":BONUS_DISSERT};
+var BONUS={"Terminale D|Français|Dissertation 1 : comprendre le sujet et construire le plan":BONUS_DISSERT,"Terminale D|Français|Dissertation 2 : introduction, développement et conclusion":BONUS_DISSERT};
 
 /* ===== ANNONCES ===== */
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
