@@ -306,6 +306,43 @@ QUIZ["Terminale|SVT|Spermaphytes 2 : fécondation, graine et germination"]=[
  {d:"Moyen",q:"L’œuf accessoire est :",o:["Diploïde","Triploïde","Haploïde","Tétraploïde"],r:1,e:"Un anthérozoïde (n) + 2 noyaux centraux (n + n) = 3n."},
  {d:"Moyen",q:"Quelle condition n’est pas externe pour la germination ?",o:["L’eau","L’oxygène","La graine saine","La température"],r:2,e:"Une graine saine est une condition interne."}];
 
+/* ===== SVT : Génétique ===== */
+COURS["Terminale|SVT"].push(
+{titre:"Génétique 1 : vocabulaire et lois de Mendel",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Maîtriser le vocabulaire de la génétique","Énoncer les lois de Mendel","Connaître les proportions des croisements"],
+ resume:"La génétique est la science de l’hérédité et de la variation. Pour étudier la transmission des caractères, on croise des individus de race pure et on analyse leur descendance sur plusieurs générations.",
+ defs:["Gène : portion d’ADN responsable d’un caractère héréditaire ; locus : sa position sur le chromosome.","Allèle : forme d’expression d’un gène.","Génotype : ensemble des allèles ; phénotype : aspect extérieur.","Homozygote : deux allèles identiques ; hétérozygote : deux allèles différents.","Allèle dominant : s’exprime chez l’hybride F1 ; récessif : ne s’exprime pas en F1.","F1 : première génération (parents de race pure) ; F2 : croisement des hybrides de F1.","Test-cross : croisement d’un hybride avec un parent récessif."],
+ formules:["1re loi : uniformité des hybrides de la F1 (parents homozygotes)","2e loi : ségrégation indépendante des allèles lors de la gamétogenèse","Monohybridisme, F2 : 3/4 et 1/4","Monohybridisme, test-cross : 1/2 et 1/2","Dihybridisme, F2 : 9/16 ; 3/16 ; 3/16 ; 1/16","Dihybridisme, test-cross : 1/4 ; 1/4 ; 1/4 ; 1/4","Tout test-cross est un back-cross, mais l’inverse est faux"],
+ exemple:["Croisement de deux hétérozygotes Aa × Aa (dominance absolue).","Gamètes : A ou a de chaque côté.","F2 : 3/4 de phénotype dominant et 1/4 de phénotype récessif."],
+ exos:[{q:"Quelle proportion donne un test-cross en monohybridisme ?",c:"On croise un hétérozygote Aa avec un récessif aa : 1/2 Aa et 1/2 aa, soit 1/2 de chaque phénotype."},{q:"Que signifie « race pure » ?",c:"Un individu de race pure est homozygote : il transmet son caractère sans modification de génération en génération."}]},
+{titre:"Génétique 2 : exceptions aux lois de Mendel",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Reconnaître codominance, gène létal, épistasie, complémentarité","Distinguer liaison au sexe et linkage","Utiliser les proportions caractéristiques"],
+ resume:"Certains résultats s’écartent des proportions de Mendel. Chaque cas se reconnaît à des proportions particulières en F2.",
+ defs:["Codominance : chez l’hétérozygote, les deux allèles s’expriment pleinement.","Gène létal : provoque la mort à l’état homozygote.","Épistasie : un gène conditionne l’expression d’un autre gène non allélique.","Complémentarité : deux gènes non alléliques sont nécessaires pour exprimer un caractère.","Linkage : deux gènes liés sur le même chromosome, séparés seulement par crossing-over.","Gonosomes : chromosomes sexuels (XX femelle, XY mâle)."],
+ formules:["Codominance : F2 = 1/4 ; 1/2 ; 1/4","Gène létal : F2 = 2/3 et 1/3","Épistasie dominante : 12/16 ; 3/16 ; 1/16","Épistasie récessive : 9/16 ; 4/16 ; 3/16","Complémentarité dominante : 9/16 et 7/16","Gène lié à X : chassé-croisé, ségrégation selon le sexe, croisements réciproques différents","Gène lié à Y : seuls les mâles portent le caractère","Linkage : gamètes parentaux (1 − P)/2 chacun ; recombinés P/2 chacun","%R = (gamètes recombinés / total) × 100"],
+ exemple:["Fleurs blanches × fleurs rouges : F1 toutes roses.","F2 : 32 blanches, 36 rouges, 68 roses, soit environ 1/4, 1/4 et 1/2.","Conclusion : codominance ; la F1 est hétérozygote (rose)."],
+ exos:[{q:"Quelles proportions attend-on en F2 avec un gène létal ?",c:"Les proportions 3/4 et 1/4 deviennent 2/3 et 1/3, car les homozygotes pour le gène létal meurent."},{q:"En F2, on obtient 9/16, 4/16 et 3/16 : de quel cas s’agit-il ?",c:"D’une épistasie récessive : trois phénotypes au lieu de quatre."}]},
+{titre:"Génétique 3 : hérédité humaine et groupes sanguins",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Lire un arbre généalogique","Déterminer dominance et localisation d’un gène","Connaître le système ABO"],
+ resume:"Chez l’Homme, on ne peut pas diriger les croisements : on étudie la transmission des caractères à l’aide de l’arbre généalogique (pedigree).",
+ defs:["Arbre généalogique : représentation conventionnelle des liens de parenté dans une famille.","Anomalie récessive : l’individu atteint a des parents sains.","Anomalie dominante : toutes les générations sont touchées, tout malade a un parent malade.","Système ABO : trois allèles A, B, O ; A et B sont codominants et dominent O."],
+ formules:["Gène sur Y : le père malade transmet l’anomalie à tous ses fils","Gène récessif sur X : touche surtout les garçons, ségrégation selon le sexe","Gène dominant sur X : chassé-croisé quand le père est atteint","Gène autosomal : pas de ségrégation selon le sexe","Groupe A : antigène A, anticorps anti-B","Groupe B : antigène B, anticorps anti-A","Groupe AB : antigènes A et B, aucun anticorps","Groupe O : aucun antigène, anticorps anti-A et anti-B"],
+ exemple:["Deux parents sains ont un garçon malade.","L’anomalie apparaît chez un enfant dont les parents sont sains.","Donc l’allèle responsable est récessif."],
+ exos:[{q:"Quels sont les génotypes possibles du groupe sanguin A ?",c:"A//A ou A//O, car A domine O."},{q:"Pourquoi le groupe AB n’a-t-il aucun anticorps ?",c:"Il possède les antigènes A et B sur ses hématies : il ne peut donc pas fabriquer d’anticorps anti-A ni anti-B."}]}
+);
+QUIZ["Terminale|SVT|Génétique 1 : vocabulaire et lois de Mendel"]=[
+ {d:"Facile",q:"Un individu hétérozygote possède :",o:["Deux allèles identiques","Deux allèles différents","Un seul allèle","Trois allèles"],r:1,e:"Hétérozygote : allèles différents au même locus."},
+ {d:"Moyen",q:"La F2 d’un monohybridisme (dominance absolue) donne :",o:["1/2 et 1/2","3/4 et 1/4","9/16 et 7/16","100 %"],r:1,e:"3/4 de phénotype dominant, 1/4 de récessif."},
+ {d:"Moyen",q:"Un test-cross en dihybridisme donne :",o:["9/16 ; 3/16 ; 3/16 ; 1/16","1/4 ; 1/4 ; 1/4 ; 1/4","3/4 ; 1/4","12/16 ; 3/16 ; 1/16"],r:1,e:"Quatre phénotypes en proportions égales."}];
+QUIZ["Terminale|SVT|Génétique 2 : exceptions aux lois de Mendel"]=[
+ {d:"Facile",q:"La codominance donne en F2 :",o:["3/4 et 1/4","1/4 ; 1/2 ; 1/4","2/3 et 1/3","9/16 et 7/16"],r:1,e:"Trois phénotypes : 1/4, 1/2 et 1/4."},
+ {d:"Moyen",q:"Avec un gène létal, la F2 donne :",o:["3/4 et 1/4","1/2 et 1/2","2/3 et 1/3","9/16 et 7/16"],r:2,e:"Les homozygotes létaux meurent."},
+ {d:"Moyen",q:"Les proportions 9/16 et 7/16 caractérisent :",o:["L’épistasie dominante","La complémentarité dominante","La codominance","Le gène létal"],r:1,e:"C’est la complémentarité dominante."}];
+QUIZ["Terminale|SVT|Génétique 3 : hérédité humaine et groupes sanguins"]=[
+ {d:"Facile",q:"Deux parents sains ont un enfant malade : l’allèle est :",o:["Dominant","Récessif","Lié à Y","Létal"],r:1,e:"Un caractère qui apparaît chez l’enfant sans être chez les parents est récessif."},
+ {d:"Moyen",q:"Un gène lié à Y est transmis :",o:["À toutes les filles","À tous les fils du père malade","Aux deux sexes","Seulement par la mère"],r:1,e:"Le père malade transmet l’anomalie à tous ses fils."},
+ {d:"Moyen",q:"Le groupe O possède :",o:["Antigène A","Antigène B","Aucun antigène","Les antigènes A et B"],r:2,e:"Le groupe O n’a ni antigène A ni antigène B."}];
+
 /* ===== ANNONCES ===== */
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
 
