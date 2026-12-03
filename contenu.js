@@ -526,6 +526,61 @@ ajouterQuiz("Terminale|Mathématiques|3. Dérivabilité et dérivées",[
  {d:"Difficile",q:"La fonction f(x) = |x| en 0 est :",o:["Dérivable, de dérivée 1","Dérivable, de dérivée 0","Continue mais non dérivable","Non continue"],r:2,e:"Dérivée à gauche = −1, à droite = 1 : différentes, donc non dérivable."},
  {d:"Difficile",q:"Dérivée de f(x) = cos(2x) :",o:["−sin(2x)","−2 sin(2x)","2 cos(2x)","2 sin(2x)"],r:1,e:"(cos u)′ = −u′·sin u, avec u = 2x."}]);
 
+/* ===== MATHS Terminale : nombres complexes (cours d’Achille Yanga) ===== */
+COURS["Terminale|Mathématiques"].push(
+{titre:"Nombres complexes 1 : forme algébrique, conjugué et module",auteur:"Achille Yanga",
+ objectifs:["Écrire un nombre complexe sous forme algébrique","Calculer somme, produit, quotient, conjugué","Calculer un module et utiliser le plan complexe"],
+ resume:"Un nombre complexe s’écrit z = a + ib, avec a et b réels et i² = −1. À tout complexe on associe un point M(a ; b) du plan : z est l’affixe de M.",
+ defs:["Partie réelle Re(z) = a ; partie imaginaire Im(z) = b.","Si a = 0, z est imaginaire pur ; si b = 0, z est réel.","Conjugué de z = a + ib : z̄ = a − ib.","Module : |z| = √(a² + b²) = OM.","Affixe du vecteur AB : zB − zA."],
+ formules:["z₁ = z₂ ⇔ mêmes parties réelles et mêmes parties imaginaires","(a₁ + ib₁)(a₂ + ib₂) = (a₁a₂ − b₁b₂) + i(a₁b₂ + a₂b₁)","Quotient : z₁ / z₂ = z₁·z̄₂ / |z₂|²","z·z̄ = a² + b² = |z|²","z + z̄ = 2Re(z) ; z − z̄ = 2i·Im(z)","z réel ⇔ z = z̄ ; z imaginaire pur ⇔ z = −z̄","|z₁·z₂| = |z₁|·|z₂| ; |zⁿ| = |z|ⁿ","|z₁ + z₂| ≤ |z₁| + |z₂|"],
+ exemple:["Calculer (2 + i)/(1 − i).","On multiplie par le conjugué du dénominateur : (2 + i)(1 + i) / 2.","= (2 + 2i + i + i²) / 2 = (1 + 3i)/2 = 1/2 + (3/2)i."],
+ exos:[{q:"Écrire −1/(3 − i) sous forme algébrique.",c:"−1/(3 − i) = −(3 + i)/10 = −3/10 − (1/10)i."},{q:"Calculer (3 − i)(1 + 2i).",c:"3 + 6i − i − 2i² = 3 + 5i + 2 = 5 + 5i."}]},
+{titre:"Nombres complexes 2 : argument, formes trigonométrique et exponentielle",auteur:"Achille Yanga",
+ objectifs:["Calculer un argument","Passer d’une forme à l’autre","Utiliser les formules de Moivre et d’Euler"],
+ resume:"Un complexe non nul z de module r et d’argument θ s’écrit z = r(cos θ + i sin θ) = r·e^(iθ). Cette écriture simplifie produits, quotients et puissances.",
+ defs:["Argument : mesure de l’angle orienté (OI ; OM), défini à 2π près.","Forme trigonométrique : z = r(cos θ + i sin θ).","Forme exponentielle : z = r·e^(iθ).","Forme polaire : z = [r ; θ]."],
+ formules:["cos θ = a / |z| et sin θ = b / |z|","arg(z₁·z₂) = arg z₁ + arg z₂ ; arg(z₁/z₂) = arg z₁ − arg z₂","arg(zⁿ) = n·arg z ; arg(z̄) = −arg z ; arg(−z) = π + arg z","Réel positif : arg = 0 ; réel négatif : arg = π ; imaginaire pur positif : arg = π/2","Conjugué : z̄ = r·e^(−iθ)","Moivre : (cos θ + i sin θ)ⁿ = cos(nθ) + i sin(nθ)","Euler : cos θ = (e^(iθ) + e^(−iθ)) / 2 ; sin θ = (e^(iθ) − e^(−iθ)) / (2i)","e^(ia) + e^(ib) = 2cos((a − b)/2)·e^(i(a + b)/2)","e^(ia) − e^(ib) = 2i·sin((a − b)/2)·e^(i(a + b)/2)"],
+ exemple:["Forme exponentielle de z = 1 + i.","|z| = √2 ; cos θ = 1/√2 et sin θ = 1/√2, donc θ = π/4.","z = √2·e^(iπ/4)."],
+ exos:[{q:"Exprimer cos 3x et sin 3x en fonction de cos x et sin x.",c:"Moivre : (cos x + i sin x)³ = cos 3x + i sin 3x. On développe : cos³x − 3cos x·sin²x + i(3cos²x·sin x − sin³x). Donc cos 3x = cos³x − 3cos x·sin²x et sin 3x = 3cos²x·sin x − sin³x."},{q:"Forme exponentielle de z = −1 + i.",c:"|z| = √2 ; cos θ = −1/√2 et sin θ = 1/√2, donc θ = 3π/4. z = √2·e^(3iπ/4)."}]},
+{titre:"Nombres complexes 3 : racines et équations dans ℂ",auteur:"Achille Yanga",
+ objectifs:["Calculer les racines nièmes et les racines carrées","Résoudre les équations du second degré dans ℂ","Résoudre une équation du 3e degré avec une racine évidente"],
+ resume:"Dans ℂ, toute équation du second degré a des solutions. Les racines nièmes d’un complexe sont les sommets d’un polygone régulier inscrit dans un cercle.",
+ defs:["Racine nième de Z : tout complexe z tel que zⁿ = Z.","Racine carrée de Z : complexe z tel que z² = Z.","Racine évidente : solution simple d’une équation, qui permet de factoriser."],
+ formules:["Z = r(cos θ + i sin θ) : z_k = ⁿ√r·[cos(θ/n + 2kπ/n) + i sin(θ/n + 2kπ/n)], k = 0, 1, …, n − 1","Racines nièmes de l’unité : z_k = e^(2ikπ/n)","La somme des racines nièmes d’un complexe est nulle","Racines carrées de a + ib : x² − y² = a ; x² + y² = |Z| ; 2xy = b","az² + bz + c = 0 : Δ = b² − 4ac","Δ > 0 : z = (−b ± √Δ) / 2a ; Δ = 0 : z = −b / 2a","Δ < 0 : z = (−b ± i√|Δ|) / 2a","Δ complexe : z = (−b ± δ) / 2a, avec δ² = Δ","3e degré : (z − z₀)(az² + αz + β) = 0 (Horner, division ou identification)"],
+ exemple:["Résoudre z² + z + 1 = 0.","Δ = 1 − 4 = −3 < 0.","z = (−1 ± i√3)/2, soit e^(2iπ/3) et e^(−2iπ/3)."],
+ exos:[{q:"Déterminer les racines carrées de 3 + 4i.",c:"Avec z = x + iy : x² − y² = 3, x² + y² = 5, 2xy = 4. Donc x² = 4 et y² = 1, avec xy > 0. Les racines carrées sont 2 + i et −2 − i."},{q:"Résoudre z² − 5iz − 6 = 0.",c:"Δ = (−5i)² − 4 × (−6) = −25 + 24 = −1, donc δ = ±i. z = (5i ± i)/2 : z = 3i ou z = 2i."}]}
+);
+QUIZ["Terminale|Mathématiques|Nombres complexes 1 : forme algébrique, conjugué et module"]=[
+ {d:"Facile",q:"Que vaut i² ?",o:["−1","1","i","−i"],r:0,e:"Par définition, i² = −1."},
+ {d:"Facile",q:"Partie imaginaire de 3 − 5i :",o:["3","−5","5","−5i"],r:1,e:"Im(z) = b = −5 (un réel)."},
+ {d:"Facile",q:"Conjugué de 2 + 3i :",o:["2 − 3i","−2 + 3i","−2 − 3i","3 + 2i"],r:0,e:"On change le signe de la partie imaginaire."},
+ {d:"Moyen",q:"Module de 3 + 4i :",o:["7","5","25","√7"],r:1,e:"√(9 + 16) = 5."},
+ {d:"Moyen",q:"(1 + i)(1 − i) vaut :",o:["0","2","1 + 2i","−2"],r:1,e:"1 − i² = 1 + 1 = 2."},
+ {d:"Moyen",q:"Pour z = 2 − i, z·z̄ vaut :",o:["3","5","√5","1"],r:1,e:"z·z̄ = a² + b² = 4 + 1 = 5."},
+ {d:"Difficile",q:"(2 + i)/(1 − i) vaut :",o:["(1 + 3i)/2","(1 − 3i)/2","(3 + i)/2","1 + 3i"],r:0,e:"(2 + i)(1 + i)/2 = (1 + 3i)/2."},
+ {d:"Difficile",q:"Le module de (1 + i)⁴ vaut :",o:["2","4","4i","√2"],r:1,e:"|1 + i| = √2, donc |(1 + i)⁴| = (√2)⁴ = 4."},
+ {d:"Difficile",q:"i²⁰²⁶ vaut :",o:["1","−1","i","−i"],r:1,e:"i⁴ = 1 et 2026 = 4 × 506 + 2, donc i²⁰²⁶ = i² = −1."}];
+QUIZ["Terminale|Mathématiques|Nombres complexes 2 : argument, formes trigonométrique et exponentielle"]=[
+ {d:"Facile",q:"Argument d’un réel strictement positif :",o:["0","π/2","π","2π"],r:0,e:"Il est sur l’axe réel, dans le sens positif."},
+ {d:"Facile",q:"Le module de e^(iθ) vaut :",o:["0","1","θ","2"],r:1,e:"|e^(iθ)| = √(cos²θ + sin²θ) = 1."},
+ {d:"Facile",q:"Argument de i :",o:["0","π/2","π","−π/2"],r:1,e:"i est sur l’axe imaginaire, au-dessus de l’origine."},
+ {d:"Moyen",q:"Argument de 1 + i :",o:["π/4","π/2","π/3","3π/4"],r:0,e:"cos θ = sin θ = 1/√2, donc θ = π/4."},
+ {d:"Moyen",q:"arg(z̄) vaut :",o:["arg z","−arg z","π + arg z","2·arg z"],r:1,e:"Le conjugué est le symétrique par rapport à l’axe réel."},
+ {d:"Moyen",q:"Formule de Moivre : (cos θ + i sin θ)ⁿ =",o:["cos θ + i sin(nθ)","cos(nθ) + i sin(nθ)","n·cos θ + i·n·sin θ","cosⁿθ"],r:1,e:"(e^(iθ))ⁿ = e^(inθ)."},
+ {d:"Difficile",q:"Forme exponentielle de −1 + i :",o:["√2·e^(iπ/4)","√2·e^(3iπ/4)","2·e^(3iπ/4)","√2·e^(−iπ/4)"],r:1,e:"|z| = √2 ; cos θ = −1/√2, sin θ = 1/√2 : θ = 3π/4."},
+ {d:"Difficile",q:"(e^(iπ/3))⁶ vaut :",o:["−1","1","i","e^(iπ/3)"],r:1,e:"e^(i·6π/3) = e^(2iπ) = 1."},
+ {d:"Difficile",q:"(1 + i)⁸ vaut :",o:["16","−16","16i","256"],r:0,e:"(1 + i)² = 2i, puis (2i)² = −4, puis (−4)² = 16."}];
+QUIZ["Terminale|Mathématiques|Nombres complexes 3 : racines et équations dans ℂ"]=[
+ {d:"Facile",q:"Le discriminant de z² + z + 1 = 0 vaut :",o:["3","−3","1","0"],r:1,e:"Δ = 1 − 4 = −3."},
+ {d:"Facile",q:"Solution de z² − 6z + 9 = 0 :",o:["3 (double)","−3","6","9"],r:0,e:"Δ = 0 et z = 6/2 = 3."},
+ {d:"Facile",q:"Combien de racines cubiques de l’unité ?",o:["1","2","3","4"],r:2,e:"Il y a n racines nièmes : ici 3."},
+ {d:"Moyen",q:"Solutions de z² + 4 = 0 :",o:["±2","±2i","±4i","2i seulement"],r:1,e:"z² = −4 donne z = ±2i."},
+ {d:"Moyen",q:"Les racines carrées de −1 sont :",o:["±1","±i","i seulement","Aucune"],r:1,e:"i² = (−i)² = −1."},
+ {d:"Moyen",q:"Les racines nièmes de l’unité sont :",o:["e^(2ikπ/n)","e^(ikπ)","e^(2iπ/n) seulement","kπ/n"],r:0,e:"z_k = e^(2ikπ/n), k = 0, …, n − 1."},
+ {d:"Difficile",q:"Racines carrées de 3 + 4i :",o:["±(2 + i)","±(2 − i)","±(1 + 2i)","±(3 + 4i)"],r:0,e:"(2 + i)² = 4 + 4i − 1 = 3 + 4i."},
+ {d:"Difficile",q:"Solutions de z² − 5iz − 6 = 0 :",o:["2i et 3i","−2i et −3i","2 et 3","i et 6i"],r:0,e:"Δ = −1, δ = ±i, z = (5i ± i)/2."},
+ {d:"Difficile",q:"La somme des racines nièmes de l’unité (n ≥ 2) vaut :",o:["1","0","n","−1"],r:1,e:"Ces points forment un polygone régulier centré en O."}];
+
 /* ===== ANNONCES ===== */
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
 
