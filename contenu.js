@@ -161,6 +161,66 @@ QUIZ["Terminale|SVT|Tectonique 3 : tectonique des plaques et conséquences"]=[
  {d:"Moyen",q:"Quelle conséquence est liée à la divergence ?",o:["L’océanisation","L’obduction","La collision","Les plis"],r:0,e:"L’écartement des plaques forme de nouveaux océans."},
  {d:"Moyen",q:"L’Himalaya résulte :",o:["De la collision Inde – Eurasie","De l’ouverture de l’Atlantique","D’une faille transformante","D’une dorsale"],r:0,e:"Deux plaques continentales se sont affrontées."}];
 
+/* ===== SVT : Géologie appliquée, Écologie, Cytologie ===== */
+COURS["Terminale|SVT"].push(
+{titre:"Géologie appliquée : ressources naturelles",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Distinguer ressources minérales et énergétiques","Associer un minerai à son métal","Expliquer l’origine du pétrole"],
+ resume:"La géologie appliquée regroupe les applications pratiques de la géologie : exploitation des ressources naturelles, génie civil et urbanisation.",
+ defs:["Ressources minérales : matières inorganiques exploitables du sous-sol (métaux et non-métaux).","Ressources énergétiques : matières qui produisent de l’énergie ; renouvelables (inépuisables) ou non renouvelables (épuisables).","Minerai : roche ou substance dont on peut extraire un métal de façon rentable.","Gisement : lieu d’accumulation naturelle d’un minerai.","Ressource exploitée : déjà en exploitation ; exploitable : disponible, mais pas encore exploitée."],
+ formules:["Bauxite → aluminium","Galène → plomb","Cassitérite → étain","Blende → zinc","Pyrite → fer","Calcaire : fabrication du ciment","Argile : tuiles, poterie, construction","Granite et grès : construction et ballast de chemin de fer","Or et diamant : bijouterie","Pétrole : énergie fossile non renouvelable"],
+ exemple:["Origine du pétrole :","1) Accumulation de sédiments organiques au fond de l’eau.","2) Transformation sous l’effet de la température et de la pression.","3) Piégeage dans une roche mère surmontée d’une couche imperméable."],
+ exos:[{q:"Citez deux intérêts de l’étude des ressources naturelles.",c:"Intérêt scientifique : connaître l’origine et le mode de formation des gisements. Intérêt économique : apporter des devises et améliorer les conditions de vie."},{q:"Le vent est-il une ressource renouvelable ?",c:"Oui, c’est une ressource énergétique renouvelable (inépuisable)."}]},
+{titre:"Écologie : l’Homme et l’environnement",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Définir les notions d’écologie","Citer les actions néfastes de l’Homme","Proposer des solutions de protection"],
+ resume:"L’écologie étudie les êtres vivants et leur milieu de vie. L’Homme agit sur l’environnement et peut le dégrader : il doit donc le protéger.",
+ defs:["Biocénose : ensemble des êtres vivants d’un milieu.","Biotope : milieu physico-chimique où vivent ces êtres.","Écosystème : biocénose + biotope.","Pollution : introduction de substances nocives dans un milieu.","Déforestation : destruction de la forêt ; savanisation : remplacement de la forêt par la savane.","Braconnage : chasse ou pêche abusive menant à l’extermination d’espèces.","Lutte biologique : destruction d’un être gênant par son ennemi naturel."],
+ formules:["Actions néfastes : chasse et pêche abusives, feux de brousse, pollutions, surpâturage, pesticides","Déboisement → désertification : solution = reboisement","Chasse abusive : réglementer, créer parcs et réserves","Pesticides : remplacer par la lutte biologique","Pollution de l’eau : épurer les eaux usées","Monoculture : varier les espèces, engrais organiques","Chaîne alimentaire : chaque être mange le précédent et devient la proie du suivant"],
+ exemple:["Problème : des feux de brousse répétés.","Conséquences : disparition de la flore et de la faune, dégradation du sol, maladies respiratoires.","Solutions : lois contre les incendies et création d’observatoires des feux."],
+ exos:[{q:"Différence entre biotope et biocénose ?",c:"Le biotope est le milieu physico-chimique ; la biocénose est l’ensemble des êtres vivants qui l’occupent. Les deux forment l’écosystème."},{q:"Pourquoi remplacer les pesticides par la lutte biologique ?",c:"Les pesticides polluent le milieu et détruisent des espèces utiles ; la lutte biologique utilise un ennemi naturel du nuisible, sans polluer."}]},
+{titre:"Divisions cellulaires 1 : la mitose",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les 4 phases de la mitose","Interpréter l’évolution de la quantité d’ADN","Comparer cellule animale et végétale"],
+ resume:"La mitose donne, à partir d’une cellule mère, deux cellules filles identiques entre elles et à la cellule mère : c’est une reproduction conforme. Elle assure la croissance et le renouvellement des cellules.",
+ defs:["Interphase : période de repos entre deux divisions (phase S : duplication de l’ADN).","Cycle cellulaire = interphase + mitose.","Caryotype : nombre et forme des chromosomes d’une cellule.","Caryocinèse : division du noyau ; cytodiérèse : division du cytoplasme."],
+ formules:["Prophase : chromosomes visibles, en désordre, nucléole et enveloppe nucléaire disparaissent","Métaphase : chromosomes sur le plan équatorial (plaque équatoriale), meilleur moment pour le caryotype","Anaphase : clivage des centromères, migration polaire des chromosomes fils","Télophase : reconstitution des noyaux et cytodiérèse","Quantité d’ADN : Q → 2Q (phase S) → 2Q → Q (anaphase)","Cellule végétale : pas d’asters, nouvelle paroi (phragmoplaste)","Cellule animale : cytodiérèse par étranglement"],
+ exemple:["Une cellule 2n = 4 entre en mitose.","Elle donne 2 cellules filles.","Chacune a 2n = 4 chromosomes : la mitose conserve le caryotype."],
+ exos:[{q:"Quelle est la caractéristique essentielle de l’anaphase ?",c:"La migration polaire des chromosomes fils après clivage des centromères."},{q:"Pourquoi la quantité d’ADN double-t-elle avant la mitose ?",c:"Pendant la phase S de l’interphase, l’ADN est dupliqué : chaque cellule fille recevra une copie complète."}]},
+{titre:"Divisions cellulaires 2 : la méiose",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les deux divisions de la méiose","Expliquer les deux brassages","Connaître les erreurs de la méiose"],
+ resume:"La méiose transforme une cellule diploïde (2n) en quatre cellules haploïdes (n) : les gamètes. Elle réduit le nombre de chromosomes et assure la diversité génétique.",
+ defs:["Division réductionnelle (méiose I) : passage de 2n à n chromosomes fissurés.","Division équationnelle (méiose II) : se déroule comme une mitose, donne des chromosomes fils.","Chiasma : zone de contact entre chromatides non sœurs, suivi du crossing-over (échange de segments).","Brassage intrachromosomique : en prophase I ; interchromosomique : en anaphase I."],
+ formules:["1 cellule 2n → 4 cellules haploïdes (n)","Prophase I : appariement des homologues (bivalents), chiasmas","Métaphase I : bivalents de part et d’autre du plan équatorial","Anaphase I : séparation des chromosomes homologues","Pour n paires de chromosomes : 2ⁿ combinaisons possibles","Non-disjonction → trisomie ou monosomie","La méiose produit spermatozoïdes et ovules"],
+ exemple:["Cellule 2n = 4, soit 2 paires de chromosomes.","Nombre de combinaisons en anaphase I : 2² = 4.","La méiose produit 4 types de gamètes possibles (sans crossing-over)."],
+ exos:[{q:"Combien de combinaisons chromosomiques pour 2n = 6 ?",c:"2n = 6 donne 3 paires : 2³ = 8 combinaisons."},{q:"Quelle différence essentielle entre mitose et méiose ?",c:"La mitose donne 2 cellules identiques à la cellule mère ; la méiose donne 4 cellules haploïdes génétiquement différentes."}]},
+{titre:"Synthèse des protéines",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Comparer ADN et ARN","Décrire transcription et traduction","Utiliser le code génétique"],
+ resume:"L’information génétique portée par l’ADN est transcrite en ARN messager dans le noyau, puis traduite en protéine au niveau des ribosomes.",
+ defs:["Nucléotide : sucre + base azotée + acide phosphorique.","Gène : séquence de nucléotides qui code une protéine.","Codon : triplet de nucléotides de l’ARNm ; anticodon : triplet de l’ARNt.","Mutation : modification de la séquence de nucléotides d’un gène."],
+ formules:["ADN : bicaténaire, désoxyribose, bases A T C G","ARN : monocaténaire, ribose, bases A U C G","Transcription (noyau) : ADN transcrit → ARNm grâce à l’ARN polymérase","Complémentarité : T→A, A→U, G→C, C→G","Code génétique : 64 codons, dont 61 codent 20 acides aminés","AUG : codon initiateur (méthionine)","UGA, UAG, UAA : codons stop","ARNm : plan ; ribosome : atelier ; ARNt : adaptateur","Traduction : initiation, élongation, terminaison"],
+ exemple:["Brin d’ADN transcrit : T A C G G A.","ARNm complémentaire : A U G C C U.","Codons : AUG (Met) puis CCU."],
+ exos:[{q:"Donner l’ARNm correspondant au brin d’ADN transcrit : T A C C G T.",c:"T→A, A→U, C→G, C→G, G→C, T→A : ARNm = A U G G C A."},{q:"Quel rôle joue l’ARN de transfert ?",c:"Il apporte l’acide aminé au ribosome et reconnaît le codon grâce à son anticodon."}]}
+);
+QUIZ["Terminale|SVT|Géologie appliquée : ressources naturelles"]=[
+ {d:"Facile",q:"La bauxite est le minerai de :",o:["Fer","Aluminium","Plomb","Zinc"],r:1,e:"La bauxite donne l’aluminium."},
+ {d:"Facile",q:"Le pétrole est une ressource :",o:["Renouvelable","Non renouvelable","Inorganique","Solaire"],r:1,e:"C’est une énergie fossile épuisable."},
+ {d:"Moyen",q:"Le calcaire sert surtout à fabriquer :",o:["Des bijoux","Du ciment","Des tuiles","Du verre"],r:1,e:"Le calcaire est la matière première du ciment."}];
+QUIZ["Terminale|SVT|Écologie : l’Homme et l’environnement"]=[
+ {d:"Facile",q:"Un écosystème est formé de :",o:["La faune seule","Biocénose + biotope","La flore seule","L’air et l’eau"],r:1,e:"Biocénose et biotope forment l’écosystème."},
+ {d:"Moyen",q:"Quelle solution contre le déboisement ?",o:["Le surpâturage","Le reboisement","Les pesticides","La monoculture"],r:1,e:"On reconstitue la forêt par le reboisement."},
+ {d:"Moyen",q:"La lutte biologique consiste à :",o:["Utiliser un ennemi naturel du nuisible","Épandre des pesticides","Brûler la brousse","Chasser les animaux"],r:0,e:"Elle remplace la lutte chimique."}];
+QUIZ["Terminale|SVT|Divisions cellulaires 1 : la mitose"]=[
+ {d:"Facile",q:"La plaque équatoriale se forme en :",o:["Prophase","Métaphase","Anaphase","Télophase"],r:1,e:"Les chromosomes se placent sur le plan équatorial en métaphase."},
+ {d:"Moyen",q:"À l’anaphase, la quantité d’ADN passe de :",o:["Q à 2Q","2Q à Q","2Q à 4Q","Q à Q/2"],r:1,e:"Les chromatides se séparent : la quantité d’ADN par cellule diminue de moitié."},
+ {d:"Moyen",q:"La mitose d’une cellule 2n = 4 donne :",o:["2 cellules à n = 2","4 cellules à n = 2","2 cellules à 2n = 4","4 cellules à 2n = 4"],r:2,e:"Reproduction conforme : 2 cellules identiques."}];
+QUIZ["Terminale|SVT|Divisions cellulaires 2 : la méiose"]=[
+ {d:"Facile",q:"La méiose donne :",o:["2 cellules diploïdes","4 cellules haploïdes","2 cellules haploïdes","4 cellules diploïdes"],r:1,e:"Une cellule 2n donne 4 gamètes à n chromosomes."},
+ {d:"Moyen",q:"Le crossing-over a lieu en :",o:["Prophase I","Anaphase I","Métaphase II","Télophase II"],r:0,e:"C’est le brassage intrachromosomique, en prophase I."},
+ {d:"Moyen",q:"Combien de combinaisons pour 2n = 6 ?",o:["3","6","8","16"],r:2,e:"3 paires : 2³ = 8."}];
+QUIZ["Terminale|SVT|Synthèse des protéines"]=[
+ {d:"Facile",q:"Quel codon est le codon initiateur ?",o:["UAA","AUG","UGA","GCC"],r:1,e:"AUG code la méthionine et lance la traduction."},
+ {d:"Facile",q:"Quelle base est propre à l’ARN ?",o:["Thymine","Uracile","Adénine","Guanine"],r:1,e:"L’uracile remplace la thymine dans l’ARN."},
+ {d:"Moyen",q:"ADN transcrit T A C : l’ARNm est :",o:["A U G","U A C","A T G","T A C"],r:0,e:"T→A, A→U, C→G."},
+ {d:"Moyen",q:"La traduction a lieu :",o:["Dans le noyau","Au niveau des ribosomes","Dans la mitochondrie seulement","Dans le nucléole"],r:1,e:"Les ribosomes sont l’atelier de fabrication des protéines."}];
+
 /* ===== ANNONCES ===== */
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
 
