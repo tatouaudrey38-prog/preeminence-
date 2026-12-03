@@ -1,5 +1,5 @@
 /* ===== INFORMATIONS DU CENTRE : laissez "" tant que ce n’est pas confirmé ===== */
-var CONFIG={tel:"",whatsapp:"",adresse:"",quartier:"",email:"",responsable:"",horaires:"",tarifs:"",inscription:"",audio:"",pochette:"",majCalendrier:"",credits:[["Mathématiques","Achille Yanga"],["SVT","Josué Moudiongui (collection « La main sainte »)"]]};
+var CONFIG={tel:"",whatsapp:"",adresse:"",quartier:"",email:"",responsable:"",horaires:"",tarifs:"",inscription:"",audio:"",pochette:"",majCalendrier:"",credits:[["Mathématiques","Achille Yanga"],["SVT","Josué Moudiongui (collection « La main sainte »)"],["Physique-Chimie","Yann Norfé Bemba et Le-Sage Kif (BAC Plus 2017)"]]};
 
 var NIVEAUX=["3e","Seconde","Première","Terminale"];
 var MATIERES=["Mathématiques","Physique-Chimie","SVT","Français","Géographie"];
@@ -379,6 +379,120 @@ QUIZ["Terminale|SVT|Immunologie 3 : réponse immunitaire spécifique"]=[
  {d:"Facile",q:"La phase d’induction a lieu dans :",o:["Les organes lymphoïdes périphériques","Le cœur","Le foie","La peau"],r:0,e:"C’est là que les lymphocytes rencontrent l’antigène."},
  {d:"Moyen",q:"Les LT4 sécrètent :",o:["Des anticorps","Des interleukines","Du complément","Du pus"],r:1,e:"Les interleukines contrôlent la multiplication des lymphocytes."},
  {d:"Moyen",q:"L’anatoxine tétanique protège contre :",o:["La toxine tétanique seulement","Toutes les toxines","La toxine diphtérique","Les virus"],r:0,e:"L’immunité acquise est spécifique."}];
+
+/* ===== PHYSIQUE-CHIMIE Terminale (BAC Plus 2017, Y. N. Bemba et Le-Sage Kif) ===== */
+COURS["Terminale|Physique-Chimie"]=[
+{titre:"Mécanique 1 : incertitudes sur les grandeurs physiques",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
+ objectifs:["Distinguer valeur approchée et valeur exacte","Définir erreur et incertitude absolues","Présenter correctement un résultat de mesure"],
+ resume:"Mesurer une grandeur, c’est la comparer à une unité. Plusieurs mesures donnent des valeurs légèrement différentes : le résultat n’est qu’une valeur approchée, jamais la valeur exacte.",
+ defs:["Grandeur physique : tout ce qui peut prendre une valeur déterminée dans des conditions bien définies.","Valeur approchée : résultat de la mesure ; on prend la moyenne si on fait plusieurs mesures.","Valeur exacte : valeur réelle, jamais connue avec certitude.","Erreur absolue : écart entre valeur approchée et valeur exacte ; elle peut être positive ou négative.","Incertitude absolue : limite supérieure de l’erreur absolue ; nombre positif, avec l’unité.","Erreurs systématiques : dues à des instruments ou méthodes imparfaits ; accidentelles : dues à l’opérateur."],
+ formules:["Valeur approchée : a = (a₁ + a₂ + … + aₙ) / n","Incertitude relative = ΔA / a (sans unité)","Résultat : A = a ± ΔA, avec l’unité","Encadrement : a − ΔA ≤ A ≤ a + ΔA","Plus ΔA / a est petit, plus la mesure est précise"],
+ exemple:["Trois mesures : 12,1 cm ; 12,3 cm ; 12,2 cm.","Moyenne : 12,2 cm. On estime ΔA = 0,1 cm.","Résultat : A = 12,2 ± 0,1 cm ; incertitude relative = 0,1 / 12,2 ≈ 0,8 %."],
+ exos:[{q:"Quatre mesures de masse : 50,2 g ; 50,4 g ; 50,3 g ; 50,1 g. Calculer la valeur approchée.",c:"a = (50,2 + 50,4 + 50,3 + 50,1) / 4 = 201,0 / 4 = 50,25 g."},{q:"On mesure U = 20,0 ± 0,5 V. Calculer l’incertitude relative.",c:"ΔU / U = 0,5 / 20,0 = 0,025, soit 2,5 %."}]},
+{titre:"Mécanique 2 : cinématique du point (notions et vecteurs)",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
+ objectifs:["Définir référentiel, repère et trajectoire","Exprimer vecteurs position, vitesse et accélération","Utiliser la base de Frenet"],
+ resume:"La cinématique étudie les mouvements en fonction du temps, indépendamment de leurs causes. Le vecteur vitesse est la dérivée du vecteur position ; le vecteur accélération est la dérivée du vecteur vitesse.",
+ defs:["Référentiel : objet à partir duquel on étudie le mouvement (terrestre, géocentrique, de Copernic).","Repère : référentiel mathématique (origine et axes orientés).","Trajectoire : ensemble des positions successives du mobile.","Équation horaire : équation qui dépend du temps (x(t), y(t), s(t)).","Équation de la trajectoire : relation entre x, y, z, indépendante du temps.","Abscisse curviligne : mesure de l’arc décrit sur la trajectoire."],
+ formules:["Position : OM = x·i + y·j + z·k","Vitesse : v = d(OM)/dt, de composantes (ẋ ; ẏ ; ż)","‖v‖ = √(ẋ² + ẏ² + ż²), en m/s","1 km/h = 1/3,6 m/s","Accélération : a = dv/dt = d²(OM)/dt², de composantes (ẍ ; ÿ ; z̈)","‖a‖ = √(ẍ² + ÿ² + z̈²), en m/s²","Le vecteur vitesse est toujours tangent à la trajectoire","Base de Frenet : a = aτ·τ + aN·n, avec aτ = dv/dt et aN = v² / R"],
+ exemple:["Un mobile a pour équations x(t) = 2t et y(t) = 4t².","On élimine t : t = x/2, donc y = x² (trajectoire parabolique).","Vitesse : (2 ; 8t). Accélération : (0 ; 8) m/s²."],
+ exos:[{q:"x(t) = 3t + 1 et y(t) = 2t. Calculer le module de la vitesse.",c:"v = (3 ; 2), donc ‖v‖ = √(9 + 4) = √13 ≈ 3,6 m/s."},{q:"Convertir 72 km/h en m/s.",c:"72 / 3,6 = 20 m/s."}]},
+{titre:"Mécanique 3 : mouvements rectilignes",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
+ objectifs:["Distinguer MRU et MRUV","Utiliser les équations horaires","Reconnaître mouvement accéléré et retardé"],
+ resume:"Un mouvement est rectiligne si sa trajectoire est une droite (voiture sur route droite, chute libre). On l’étudie sur un axe x’Ox porté par la trajectoire.",
+ defs:["MRU (uniforme) : accélération nulle, vitesse constante.","MRUV (uniformément varié) : accélération constante non nulle.","Mouvement accéléré : a et v de même signe ; retardé : a et v de signes contraires."],
+ formules:["MRU : x(t) = v·t + x₀","MRUV : v(t) = a·t + v₀","MRUV : x(t) = ½·a·t² + v₀·t + x₀","Relation indépendante du temps : v² − v₀² = 2a(x − x₀)","a = 0 : MRU ; a constante ≠ 0 : MRUV"],
+ exemple:["Un mobile part du repos avec a = 2 m/s² (x₀ = 0).","v(t) = 2t et x(t) = t².","À t = 5 s : v = 10 m/s et x = 25 m."],
+ exos:[{q:"Une voiture démarre (v₀ = 0) avec a = 3 m/s². Quelle distance parcourt-elle pour atteindre 12 m/s ?",c:"v² = 2ad donne 144 = 2 × 3 × d, donc d = 24 m."},{q:"x(t) = 2t² − 4t + 1. Quelle est la nature du mouvement ? À quel instant v s’annule-t-elle ?",c:"v(t) = 4t − 4 et a = 4 m/s² (constante) : mouvement rectiligne uniformément varié. v = 0 à t = 1 s."},{q:"Un autobus atteint 108 km/h (30 m/s) après 300 m, puis garde cette vitesse. Calculer l’accélération, l’équation horaire de la 1re phase, la durée de cette phase et l’équation de la 2e phase.",c:"1re phase : v² = 2ad donne 900 = 600a, soit a = 1,5 m/s². Équation : x = 0,75t². Fin de phase : t = v/a = 20 s (x = 300 m). 2e phase : x = 30t + x₀ avec x(20) = 300, donc x = 30t − 300."}]}
+];
+QUIZ["Terminale|Physique-Chimie|Mécanique 1 : incertitudes sur les grandeurs physiques"]=[
+ {d:"Facile",q:"Si on répète une mesure, la valeur approchée est :",o:["La plus grande valeur","La moyenne des valeurs","La plus petite valeur","La dernière valeur"],r:1,e:"On prend la moyenne des mesures."},
+ {d:"Moyen",q:"L’incertitude absolue est :",o:["Toujours négative","La limite supérieure de l’erreur absolue","Sans unité","Égale à la valeur exacte"],r:1,e:"C’est un nombre positif, avec l’unité."},
+ {d:"Moyen",q:"U = 20,0 ± 0,5 V : l’incertitude relative vaut :",o:["0,5 V","2,5 %","25 %","10 %"],r:1,e:"0,5 / 20 = 0,025 = 2,5 %."}];
+QUIZ["Terminale|Physique-Chimie|Mécanique 2 : cinématique du point (notions et vecteurs)"]=[
+ {d:"Facile",q:"Le vecteur vitesse est :",o:["Perpendiculaire à la trajectoire","Tangent à la trajectoire","Nul","Toujours vertical"],r:1,e:"Il est tangent à la trajectoire."},
+ {d:"Facile",q:"72 km/h correspondent à :",o:["7,2 m/s","20 m/s","72 m/s","260 m/s"],r:1,e:"72 / 3,6 = 20 m/s."},
+ {d:"Moyen",q:"Le vecteur accélération est :",o:["La dérivée du vecteur position","La dérivée du vecteur vitesse","L’intégrale de la vitesse","La trajectoire"],r:1,e:"a = dv/dt."},
+ {d:"Moyen",q:"Dans la base de Frenet, la composante normale vaut :",o:["dv/dt","v²/R","v·R","R/v²"],r:1,e:"aN = v² / R."}];
+QUIZ["Terminale|Physique-Chimie|Mécanique 3 : mouvements rectilignes"]=[
+ {d:"Facile",q:"Dans un MRU, l’accélération est :",o:["Constante non nulle","Nulle","Variable","Négative"],r:1,e:"MRU : vitesse constante, donc a = 0."},
+ {d:"Moyen",q:"Départ du repos avec a = 2 m/s² : la vitesse à t = 5 s vaut :",o:["5 m/s","10 m/s","25 m/s","2,5 m/s"],r:1,e:"v = a·t = 2 × 5 = 10 m/s."},
+ {d:"Moyen",q:"Un mouvement est retardé quand :",o:["a et v ont le même signe","a et v ont des signes contraires","a = 0","v = 0 toujours"],r:1,e:"L’accélération s’oppose à la vitesse."},
+ {d:"Moyen",q:"x(t) = 2t² − 4t + 1 : la vitesse s’annule à :",o:["t = 0","t = 1 s","t = 2 s","jamais"],r:1,e:"v = 4t − 4 = 0 donne t = 1 s."}];
+
+/* ===== PHYSIQUE-CHIMIE : fin de la cinématique ===== */
+COURS["Terminale|Physique-Chimie"].push(
+{titre:"Mécanique 4 : mouvement circulaire uniforme (MCU)",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
+ objectifs:["Repérer un mobile sur un cercle","Relier grandeurs linéaires et angulaires","Exprimer l’accélération centripète"],
+ resume:"Un mouvement est circulaire quand la trajectoire est un cercle (hélice, tourne-disque). On repère le mobile par son abscisse curviligne s(t) ou son abscisse angulaire θ(t).",
+ defs:["Abscisse angulaire θ : angle en radians entre la position origine et la position du mobile.","Vitesse angulaire ω = dθ/dt, en rad/s.","MCU : accélération angulaire nulle, ω constante.","Accélération centripète : dirigée vers le centre du cercle."],
+ formules:["s = R·θ (θ en radians)","Vitesse linéaire : v = R·ω","MCU : θ(t) = ω·t + θ₀","ω = 2π·N (N en tr/s) ; ω = 2π / T","Angle balayé pour n tours : θ = 2π·n","aτ = R·θ̈ = 0 en MCU","aN = v² / R = R·ω² (centripète)","Équation de la trajectoire : x² + y² = R²"],
+ exemple:["Une roue de rayon R = 0,5 m tourne à N = 2 tr/s.","ω = 2π × 2 = 4π ≈ 12,6 rad/s.","v = R·ω ≈ 6,28 m/s ; aN = R·ω² ≈ 79 m/s²."],
+ exos:[{q:"Un mobile tourne à ω = 10 rad/s sur un cercle de rayon 0,2 m. Calculer sa vitesse et son accélération.",c:"v = R·ω = 0,2 × 10 = 2 m/s. aN = R·ω² = 0,2 × 100 = 20 m/s², dirigée vers le centre."},{q:"Quelle est la période d’un MCU de vitesse angulaire 2π rad/s ?",c:"T = 2π / ω = 1 s."}]},
+{titre:"Mécanique 5 : mouvement circulaire uniformément varié (MCUV)",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
+ objectifs:["Utiliser les équations du MCUV","Distinguer mouvement accéléré et retardé","Calculer angle, durée et nombre de tours"],
+ resume:"Dans un MCUV, l’accélération angulaire θ̈ est constante et non nulle. La vitesse angulaire varie linéairement avec le temps.",
+ defs:["Accélération angulaire θ̈, en rad/s².","Mouvement accéléré : θ̈ et ω de même signe ; retardé : de signes contraires."],
+ formules:["ω(t) = θ̈·t + ω₀","θ(t) = ½·θ̈·t² + ω₀·t + θ₀","Relation indépendante du temps : ω² − ω₀² = 2·θ̈·(θ − θ₀)","Composante tangentielle : aτ = R·θ̈","Composante normale : aN = R·ω²","Nombre de tours : n = θ / 2π"],
+ exemple:["Un disque part du repos (ω₀ = 0) avec θ̈ = 2 rad/s².","ω(t) = 2t et θ(t) = t².","À t = 3 s : ω = 6 rad/s et θ = 9 rad."],
+ exos:[{q:"Un disque initialement au repos atteint 8 rad/s avec θ̈ = 2,5 rad/s². Calculer l’angle balayé, la durée et le nombre de tours.",c:"ω² = 2·θ̈·θ donne 64 = 5θ, soit θ = 12,8 rad. Durée : t = ω / θ̈ = 3,2 s. Nombre de tours : 12,8 / 2π ≈ 2,04 tours."},{q:"Dans quel cas un mouvement circulaire est-il retardé ?",c:"Quand θ̈ et ω ont des signes contraires : la vitesse angulaire diminue."}]},
+{titre:"Mécanique 6 : mouvement sinusoïdal",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
+ objectifs:["Écrire l’équation horaire sinusoïdale","Calculer période, vitesse et accélération","Reconnaître l’équation différentielle"],
+ resume:"Un mouvement est sinusoïdal quand son équation horaire est une fonction sinusoïdale du temps (masse au bout d’un ressort, balancier d’horloge). Il peut être rectiligne (MRS) ou de rotation (MSR).",
+ defs:["Élongation x(t) : position du mobile par rapport à l’origine.","Amplitude Xm : élongation maximale.","Phase (ωt + φ) ; pulsation ω en rad/s ; phase initiale φ.","Période T : durée au bout de laquelle le mouvement se reproduit."],
+ formules:["x(t) = Xm·cos(ωt + φ)","v(t) = −Xm·ω·sin(ωt + φ)","a(t) = −Xm·ω²·cos(ωt + φ) = −ω²·x","Équation différentielle : ẍ + ω²·x = 0","T = 2π / ω ; fréquence f = 1 / T","Vitesse maximale : Xm·ω ; accélération maximale : Xm·ω²","MSR : mêmes expressions avec θ(t) = θm·cos(ωt + φ)","Xm et φ se déterminent avec les conditions initiales"],
+ exemple:["Un mobile a pour équation x(t) = 0,05·cos(10π·t) (en m).","Amplitude 0,05 m ; ω = 10π rad/s ; T = 2π / 10π = 0,2 s.","Vitesse maximale : 0,05 × 10π ≈ 1,57 m/s."],
+ exos:[{q:"Pour x(t) = 0,05·cos(10π·t), calculer l’accélération maximale.",c:"a_max = Xm·ω² = 0,05 × (10π)² ≈ 49,3 m/s²."},{q:"Montrer que x(t) = Xm·cos(ωt + φ) vérifie ẍ + ω²·x = 0.",c:"On dérive deux fois : ẍ = −ω²·Xm·cos(ωt + φ) = −ω²·x, donc ẍ + ω²·x = 0."}]}
+);
+QUIZ["Terminale|Physique-Chimie|Mécanique 4 : mouvement circulaire uniforme (MCU)"]=[
+ {d:"Facile",q:"Dans un MCU, la vitesse angulaire est :",o:["Nulle","Constante","Croissante","Décroissante"],r:1,e:"MCU : accélération angulaire nulle, ω constante."},
+ {d:"Moyen",q:"Quelle relation lie vitesse linéaire et vitesse angulaire ?",o:["v = ω / R","v = R·ω","v = R + ω","v = R / ω"],r:1,e:"v = R·ω, avec ω en rad/s."},
+ {d:"Moyen",q:"L’accélération d’un MCU est :",o:["Tangente à la trajectoire","Centripète","Nulle","Opposée à la vitesse"],r:1,e:"Elle se réduit à la composante normale, dirigée vers le centre."},
+ {d:"Moyen",q:"Une roue tourne à 2 tr/s. Sa vitesse angulaire vaut :",o:["2 rad/s","π rad/s","4π rad/s","8π rad/s"],r:2,e:"ω = 2π × 2 = 4π rad/s."}];
+QUIZ["Terminale|Physique-Chimie|Mécanique 5 : mouvement circulaire uniformément varié (MCUV)"]=[
+ {d:"Facile",q:"Dans un MCUV, l’accélération angulaire est :",o:["Nulle","Constante non nulle","Variable","Infinie"],r:1,e:"C’est la définition du MCUV."},
+ {d:"Moyen",q:"Départ du repos avec θ̈ = 2 rad/s² : ω à t = 3 s vaut :",o:["2 rad/s","3 rad/s","6 rad/s","9 rad/s"],r:2,e:"ω = θ̈·t = 2 × 3 = 6 rad/s."},
+ {d:"Moyen",q:"Une relation indépendante du temps est :",o:["ω = θ̈·t + ω₀","ω² − ω₀² = 2θ̈(θ − θ₀)","θ = ω·t","aN = v²/R"],r:1,e:"Elle s’obtient en éliminant t entre les deux équations."}];
+QUIZ["Terminale|Physique-Chimie|Mécanique 6 : mouvement sinusoïdal"]=[
+ {d:"Facile",q:"La période d’un mouvement sinusoïdal de pulsation ω vaut :",o:["ω / 2π","2π / ω","2π·ω","ω²"],r:1,e:"T = 2π / ω."},
+ {d:"Moyen",q:"L’équation différentielle d’un MRS est :",o:["ẍ − ω²x = 0","ẍ + ω²x = 0","ẋ + ωx = 0","ẍ = 0"],r:1,e:"ẍ + ω²·x = 0."},
+ {d:"Moyen",q:"La vitesse maximale vaut :",o:["Xm / ω","Xm·ω","Xm·ω²","Xm"],r:1,e:"v(t) = −Xm·ω·sin(ωt + φ), de valeur maximale Xm·ω."}];
+
+/* ===== PHYSIQUE-CHIMIE : dynamique ===== */
+COURS["Terminale|Physique-Chimie"].push(
+{titre:"Dynamique de translation 1 : centre d’inertie et quantité de mouvement",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
+ objectifs:["Distinguer forces intérieures et extérieures","Déterminer la position du centre d’inertie","Appliquer la conservation de la quantité de mouvement"],
+ resume:"La dynamique étudie les relations entre les mouvements des corps et leurs causes. Pour un système de points matériels, la masse peut être considérée comme concentrée en son centre d’inertie G.",
+ defs:["Système matériel : ensemble de points matériels.","Force intérieure : interaction entre parties du système ; force extérieure : interaction avec le milieu extérieur.","Système isolé : aucune action extérieure ; pseudo-isolé : somme des forces extérieures nulle.","Centre d’inertie G : barycentre des points matériels affectés de leurs masses.","Quantité de mouvement : produit de la masse par le vecteur vitesse."],
+ formules:["Masse du système : m = m₁ + m₂ + … + mₙ","Centre d’inertie : Σ mᵢ·GAᵢ = 0, soit OG = Σ mᵢ·OAᵢ / Σ mᵢ","Quantité de mouvement : p = m·v, en kg·m/s","p d’un système = somme des p de ses points","Conservation (système isolé ou pseudo-isolé) : Σp avant = Σp après","Choc mou (les solides restent accrochés) : v′ = m₁v₁ / (m₁ + m₂) si S₂ est au repos"],
+ exemple:["Un solide S₁ (100 g) roule à 20 m/s et heurte S₂ (50 g) au repos ; ils restent accrochés.","Conservation de p : 0,1 × 20 = (0,1 + 0,05)·v′.","v′ = 2 / 0,15 ≈ 13,3 m/s."],
+ exos:[{q:"Deux billes : B₁ (30 g) à 8 m/s heurte B₂ (80 g) roulant à 6 m/s dans le même sens. Après un choc parfaitement élastique, B₂ roule à 8 m/s. Quelle est la vitesse de B₁ ?",c:"Conservation de p : 0,03 × 8 + 0,08 × 6 = 0,03·v₁′ + 0,08 × 8, soit 0,72 = 0,03·v₁′ + 0,64. Donc v₁′ = 0,08 / 0,03 ≈ 2,67 m/s, dans le même sens que B₂."},{q:"Qu’est-ce qu’un système pseudo-isolé ? Donner un exemple.",c:"C’est un système dont la somme des forces extérieures est nulle. Exemple : un palet sur une table soufflante, dont le poids est équilibré par la réaction de la table."}]},
+{titre:"Dynamique de translation 2 : les lois de Newton",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
+ objectifs:["Énoncer les trois lois de Newton","Appliquer le théorème du centre d’inertie","Suivre le plan de résolution d’un problème de dynamique"],
+ resume:"Dans un référentiel galiléen, les lois de Newton relient les forces appliquées à un système et son mouvement. Un solide est en translation si le segment joignant deux de ses points garde la même direction.",
+ defs:["1re loi (inertie) : un solide isolé ou pseudo-isolé reste au repos ou en MRU.","2e loi (PFD) : la somme des forces appliquées à un point matériel est égale à la dérivée de sa quantité de mouvement.","Théorème du centre d’inertie (TCI) : pour un solide, la somme des forces extérieures est égale à m·aG.","3e loi (actions mutuelles) : les forces échangées entre deux corps sont opposées et de même support."],
+ formules:["1re loi : ΣF = 0 ⇔ repos ou MRU","2e loi : ΣF = dp/dt = m·a (masse constante)","TCI : ΣF_ext = m·aG","3e loi : F(A/B) = − F(B/A)","Solide posé à l’équilibre sur un plan horizontal : P = R","Plan de résolution : schéma, référentiel, système, bilan des forces, TCI, projection sur un axe, autres relations"],
+ exemple:["Un solide de masse 2 kg est soumis à une force résultante de 6 N.","TCI : ΣF = m·a, donc a = 6 / 2.","a = 3 m/s²."],
+ exos:[{q:"Un solide posé sur une table horizontale est immobile. Quelle relation lie le poids P et la réaction R ?",c:"Le solide est à l’équilibre : ΣF = 0, donc P + R = 0 vectoriellement, soit P = R en module."},{q:"Un solide de 500 g a une accélération de 4 m/s². Quelle est la somme des forces ?",c:"ΣF = m·a = 0,5 × 4 = 2 N."}]},
+{titre:"Dynamique de rotation : moments et théorème de l’accélération angulaire",auteur:"Yann Norfé Bemba et Le-Sage Kif",ft:"À retenir",
+ objectifs:["Calculer un moment de force et un moment d’inertie","Appliquer le théorème de l’accélération angulaire","Utiliser le théorème d’Huygens"],
+ resume:"Le moment d’une force caractérise son effet de rotation. Le moment d’inertie J mesure la résistance d’un solide à la mise en rotation autour d’un axe.",
+ defs:["Moment d’une force par rapport à un axe : produit de la composante orthogonale de la force par la distance à l’axe, en N·m.","Bras de levier : distance orthogonale entre la droite d’action de la force et l’axe.","Moment cinétique : moment de la quantité de mouvement par rapport à l’axe.","Moment d’inertie J : grandeur qui dépend de la masse et de sa répartition autour de l’axe, en kg·m²."],
+ formules:["M(F) = ± F·d (d : bras de levier)","Moment nul si F est parallèle à l’axe ou le rencontre","Point matériel : J = m·R²","Système : J = Σ mᵢ·rᵢ²","Moment cinétique : L = J·ω","Théorème de l’accélération angulaire : Σ M(F_ext) = J·θ̈","Cerceau : J = m·R² ; disque plein : J = ½·m·R²","Sphère pleine : J = (2/5)·m·R² ; tige (axe au centre) : J = (1/12)·m·ℓ²","Huygens : J(Δ) = J(Δ_G) + m·d²"],
+ exemple:["Un disque plein de masse 0,16 kg et de rayon 0,5 m tourne autour de son axe.","J = ½ × 0,16 × 0,5² = 0,02 kg·m².","Un couple moteur de 0,1 N·m donne θ̈ = M / J = 5 rad/s²."],
+ exos:[{q:"Un couple moteur de 0,1 N·m fait tourner un disque plein (r = 50 cm) autour de son axe, depuis le repos, jusqu’à 10 rad/s en 2 s. Calculer θ̈ puis J.",c:"MCUV : θ̈ = ω / t = 10 / 2 = 5 rad/s². TAA : M = J·θ̈, donc J = 0,1 / 5 = 0,02 kg·m²."},{q:"Même disque : nombre de tours pendant ces 2 s ? Puis, le couple moteur supprimé, il s’arrête après 10 tours : moment du couple résistant ?",c:"θ = ½·θ̈·t² = ½ × 5 × 4 = 10 rad, soit environ 1,6 tour. Ensuite : ω² = 2·θ̈′·θ avec θ = 10 × 2π = 62,8 rad, donc θ̈′ = −100 / 125,7 ≈ −0,80 rad/s². Mr = J·θ̈′ ≈ −0,016 N·m (moment résistant d’environ 0,016 N·m)."}]}
+);
+QUIZ["Terminale|Physique-Chimie|Dynamique de translation 1 : centre d’inertie et quantité de mouvement"]=[
+ {d:"Facile",q:"L’unité de la quantité de mouvement est :",o:["kg·m/s","N","kg·m/s²","J"],r:0,e:"p = m·v, en kg·m/s."},
+ {d:"Moyen",q:"Un système pseudo-isolé est un système dont :",o:["Les forces sont toutes nulles","La somme des forces extérieures est nulle","La vitesse est nulle","La masse est nulle"],r:1,e:"Les forces peuvent exister, mais leur somme est nulle."},
+ {d:"Moyen",q:"S₁ (100 g, 20 m/s) heurte S₂ (50 g) au repos, ils restent accrochés. Vitesse finale :",o:["10 m/s","13,3 m/s","20 m/s","30 m/s"],r:1,e:"0,1 × 20 = 0,15 × v′, donc v′ ≈ 13,3 m/s."}];
+QUIZ["Terminale|Physique-Chimie|Dynamique de translation 2 : les lois de Newton"]=[
+ {d:"Facile",q:"Un solide pseudo-isolé est :",o:["Toujours accéléré","Au repos ou en MRU","En rotation","Soumis à une force"],r:1,e:"C’est la 1re loi de Newton."},
+ {d:"Moyen",q:"Le théorème du centre d’inertie s’écrit :",o:["ΣF = m/a","ΣF = m·a","ΣF = a/m","ΣF = m + a"],r:1,e:"ΣF_ext = m·aG."},
+ {d:"Moyen",q:"Quelle est la 3e loi de Newton ?",o:["F = m·a","Les forces d’action et de réaction sont opposées","Un corps isolé reste au repos","P = m·g"],r:1,e:"F(A/B) = − F(B/A)."}];
+QUIZ["Terminale|Physique-Chimie|Dynamique de rotation : moments et théorème de l’accélération angulaire"]=[
+ {d:"Facile",q:"L’unité du moment d’une force est :",o:["N","N·m","kg·m²","J/s"],r:1,e:"Le moment s’exprime en newton-mètre."},
+ {d:"Moyen",q:"Le moment d’inertie d’un disque plein homogène est :",o:["m·R²","½·m·R²","(2/5)·m·R²","(1/12)·m·ℓ²"],r:1,e:"J = ½·m·R² pour un disque plein."},
+ {d:"Moyen",q:"Le théorème de l’accélération angulaire s’écrit :",o:["ΣM = J·ω","ΣM = J·θ̈","ΣM = m·a","ΣM = J/θ̈"],r:1,e:"La somme des moments extérieurs est égale à J·θ̈."}];
 
 /* ===== ANNONCES ===== */
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
