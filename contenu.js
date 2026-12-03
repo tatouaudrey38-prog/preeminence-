@@ -501,6 +501,31 @@ QUIZ["Terminale|Physique-Chimie|Dynamique de rotation : moments et théorème de
  {d:"Moyen",q:"Le théorème de l’accélération angulaire s’écrit :",o:["ΣM = J·ω","ΣM = J·θ̈","ΣM = m·a","ΣM = J/θ̈"],r:1,e:"La somme des moments extérieurs est égale à J·θ̈."}];
 
 
+/* ===== QUIZ : questions supplémentaires (niveaux Moyen et Difficile) ===== */
+function ajouterQuiz(k,l){QUIZ[k]=(QUIZ[k]||[]).concat(l)}
+ajouterQuiz("Terminale|Mathématiques|1. Fonctions numériques : définition et limites",[
+ {d:"Moyen",q:"Ensemble de définition de f(x) = √(x − 1) / (x − 3) :",o:["[1 ; 3[ ∪ ]3 ; +∞[","]1 ; +∞[","ℝ privé de 3","[1 ; +∞["],r:0,e:"Racine : x ≥ 1. Dénominateur : x ≠ 3."},
+ {d:"Moyen",q:"lim(x→+∞) (2x² − x + 1) / (x² + 4) vaut :",o:["0","2","+∞","1/4"],r:1,e:"On garde les monômes de plus haut degré : 2x² / x² = 2."},
+ {d:"Difficile",q:"lim(x→1) (x² − 1) / (x − 1) vaut :",o:["0","1","2","+∞"],r:2,e:"Forme 0/0 : (x − 1)(x + 1)/(x − 1) = x + 1, qui tend vers 2."},
+ {d:"Difficile",q:"lim(x→+∞) (√(x² + 1) − x) vaut :",o:["0","1","+∞","1/2"],r:0,e:"Forme +∞ − ∞. Avec l’expression conjuguée : 1 / (√(x² + 1) + x), qui tend vers 0."},
+ {d:"Difficile",q:"lim(x→0) (1 − cos x) / (x·sin x) vaut :",o:["0","1/2","1","2"],r:1,e:"(1 − cos x)/x² tend vers 1/2 et x/sin x tend vers 1 : le produit tend vers 1/2."},
+ {d:"Difficile",q:"lim(x→+∞) (x + sin x) / x vaut :",o:["0","1","+∞","La limite n’existe pas"],r:1,e:"On encadre : (x − 1)/x ≤ f(x) ≤ (x + 1)/x. Gendarmes : la limite est 1."}]);
+ajouterQuiz("Terminale|Mathématiques|2. Branches infinies et continuité",[
+ {d:"Moyen",q:"f(x) = (2x + 1)/(x − 3) admet une asymptote verticale :",o:["x = 3","y = 2","x = 2","y = 3"],r:0,e:"Le dénominateur s’annule en 3 et le numérateur vaut 7 ≠ 0."},
+ {d:"Moyen",q:"f(x) = (2x + 1)/(x − 3) admet en +∞ l’asymptote horizontale :",o:["y = 3","x = 2","y = 2","Aucune"],r:2,e:"lim f(x) = 2x / x = 2."},
+ {d:"Difficile",q:"f(x) = x + 1 + 1/x. En +∞, la droite asymptote oblique est :",o:["y = x","y = x + 1","y = x + 2","Aucune"],r:1,e:"f(x) − (x + 1) = 1/x tend vers 0."},
+ {d:"Difficile",q:"f(x) = √x admet en +∞ :",o:["Une asymptote horizontale","Une asymptote oblique","Une branche parabolique de direction (Ox)","Une branche parabolique de direction (Oy)"],r:2,e:"f(x) tend vers +∞ et f(x)/x = 1/√x tend vers 0."},
+ {d:"Difficile",q:"f(x) = x² admet en +∞ :",o:["Une asymptote oblique","Une branche parabolique de direction (Ox)","Une branche parabolique de direction (Oy)","Une asymptote horizontale"],r:2,e:"f(x)/x = x tend vers +∞ : direction (Oy)."},
+ {d:"Difficile",q:"On prolonge g(x) = (x² − 4)/(x − 2) par continuité en 2. Quelle valeur donner à g(2) ?",o:["0","2","4","Impossible"],r:2,e:"Pour x ≠ 2, g(x) = x + 2, qui tend vers 4."},
+ {d:"Difficile",q:"f est continue sur [0 ; 2], f(0) = 1 et f(2) = 5. L’équation f(x) = 3 :",o:["A au moins une solution (TVI)","N’a pas de solution","N’a une solution que si f est croissante","A exactement deux solutions"],r:0,e:"3 est compris entre f(0) et f(2) : le TVI donne au moins une solution."}]);
+ajouterQuiz("Terminale|Mathématiques|3. Dérivabilité et dérivées",[
+ {d:"Moyen",q:"Dérivée de f(x) = (x² + 1)³ :",o:["3(x² + 1)²","6x(x² + 1)²","6x²(x² + 1)","(x² + 1)²"],r:1,e:"(uⁿ)′ = n·u′·uⁿ⁻¹ avec u = x² + 1 : 3 × 2x × (x² + 1)²."},
+ {d:"Moyen",q:"Dérivée de √x :",o:["1/√x","1/(2√x)","2√x","√x / 2"],r:1,e:"(√x)′ = 1/(2√x) pour x > 0."},
+ {d:"Difficile",q:"Dérivée de f(x) = x² / (x + 1) :",o:["(x² + 2x) / (x + 1)²","2x / (x + 1)","(x² − 2x) / (x + 1)²","x / (x + 1)²"],r:0,e:"(u′v − uv′)/v² = (2x(x + 1) − x²)/(x + 1)² = (x² + 2x)/(x + 1)²."},
+ {d:"Difficile",q:"Équation de la tangente à f(x) = x³ en x = 1 :",o:["y = 3x − 2","y = 3x + 2","y = x − 2","y = 3x − 1"],r:0,e:"f′(1) = 3 et f(1) = 1, donc y = 3(x − 1) + 1 = 3x − 2."},
+ {d:"Difficile",q:"La fonction f(x) = |x| en 0 est :",o:["Dérivable, de dérivée 1","Dérivable, de dérivée 0","Continue mais non dérivable","Non continue"],r:2,e:"Dérivée à gauche = −1, à droite = 1 : différentes, donc non dérivable."},
+ {d:"Difficile",q:"Dérivée de f(x) = cos(2x) :",o:["−sin(2x)","−2 sin(2x)","2 cos(2x)","2 sin(2x)"],r:1,e:"(cos u)′ = −u′·sin u, avec u = 2x."}]);
+
 /* ===== ANNONCES ===== */
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
 

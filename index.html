@@ -91,25 +91,51 @@ function pCours(){
   return back("S.mat=null;render()")+'<h2>'+S.mat+' · '+S.niv+'</h2>'+(L.length?L.map(function(c,i){return '<div class="card tap" onclick="S.chap='+i+';render()" role="button" tabindex="0"><span class="ic">📘</span><div>'+c.titre+'</div></div>'}).join(""):'<div class="empty">Aucun chapitre pour l’instant.<br>Ajoutez-en dans la section COURS du fichier.</div>')}
  if(S.niv){return back("S.niv=null;render()")+'<h2>'+S.niv+'</h2><p class="mut">Choisissez une matière.</p>'+MATIERES.map(function(m){return '<div class="card tap" onclick="S.mat=\''+m+'\';render()" role="button" tabindex="0"><span class="ic">📖</span><div>'+m+'</div></div>'}).join("")}
  return '<h2>Cours</h2><p class="mut">Choisissez votre niveau.</p>'+NIVEAUX.map(function(n){return '<div class="card tap" onclick="S.niv=\''+n+'\';render()" role="button" tabindex="0"><span class="ic">🎓</span><div><strong>'+n+'</strong>'+(n==="Terminale"?'<div class="mut">Priorité Bac · Terminale D</div>':'')+'</div></div>'}).join("")}
+var LV=["Facile","Moyen","Difficile"],SEUIL=70;
+function prog(){return store("prog")||{}}
+function banque(k,l){return (QUIZ[k]||[]).filter(function(x){return x.d===l})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function prepQ(x){var ix=shuffle(x.o.map(function(_,i){return i}));return {d:x.d,q:x.q,e:x.e,o:ix.map(function(i){return x.o[i]}),r:ix.indexOf(x.r)}}
+function best(k,l){return (prog()[k]||{})[l]||0}
+function ouvert(k,i){if(i===0)return true;return best(k,LV[i-1])>=SEUIL}
+function libreOuvert(k){return best(k,"Difficile")>=SEUIL||(!banque(k,"Difficile").length&&best(k,"Moyen")>=SEUIL)}
 function pQuiz(){
  var keys=Object.keys(QUIZ);
  if(!S.quiz||!S.quiz.key){
   var h=store("scores")||[];
-  return '<h2>Quiz</h2><p class="mut">Entraînement personnel, sans valeur d’examen.</p>'+keys.map(function(k){var p=k.split("|");return '<div class="card tap" onclick="startQuiz(\''+k+'\')" role="button" tabindex="0"><span class="ic">✏️</span><div>'+p[2]+'<div class="mut">'+p[0]+' · '+p[1]+'</div></div></div>'}).join("")+
+  return '<h2>Quiz</h2><p class="mut">Entraînement personnel, sans valeur d’examen. Chaque chapitre a 3 niveaux : Facile, Moyen, Difficile.</p>'+keys.map(function(k){var p=k.split("|"),n=LV.filter(function(l){return best(k,l)>=SEUIL}).length;return '<div class="card tap" onclick="startQuiz(\''+k+'\')" role="button" tabindex="0"><span class="ic">✏️</span><div>'+p[2]+'<div class="mut">'+p[0]+' · '+p[1]+' · niveaux réussis : '+n+'/3</div></div></div>'}).join("")+
   '<h3 style="margin-top:20px">Mon historique</h3>'+(h.length?h.slice(-6).reverse().map(function(x){return '<div class="card">'+x.t+' : <strong>'+x.s+'/'+x.n+'</strong> <span class="mut">'+x.d+'</span></div>'}).join(""):'<div class="empty">Aucun résultat enregistré. Faites un quiz !</div>')}
- var q=S.quiz;
- if(!q.list){return back("S.quiz=null;render()")+'<h2>Difficulté</h2><div class="chips">'+["Toutes","Facile","Moyen"].map(function(d){return '<button class="chip '+(S.diff===d?'on':'')+'" onclick="S.diff=\''+d+'\';render()">'+d+'</button>'}).join("")+'</div><button class="btn" onclick="startQuiz(\''+q.key+'\',1)">Commencer</button>'}
+ var q=S.quiz,k=q.key;
+ if(!q.list){
+  var cards=LV.map(function(l,i){var nb=banque(k,l).length,op=ouvert(k,i),b=best(k,l);
+   var sub=!nb?'Bientôt disponible':!op?'🔒 Réussis '+LV[i-1]+' à '+SEUIL+' %':(nb+' questions · meilleur score : '+b+' %'+(b>=SEUIL?' ✔':''));
+   return '<div class="card tap" '+(op&&nb?'onclick="runQuiz(\''+k+'\',\''+l+'\')" role="button" tabindex="0"':'style="opacity:.55"')+'><span class="ic">'+(i===0?'🟢':i===1?'🟠':'🔴')+'</span><div><strong>'+l+'</strong><div class="mut">'+sub+'</div></div></div>'}).join("");
+  var lo=libreOuvert(k),tot=(QUIZ[k]||[]).length;
+  cards+='<div class="card tap" '+(lo?'onclick="runQuiz(\''+k+'\',\'Libre\')" role="button" tabindex="0"':'style="opacity:.55"')+'><span class="ic">🏆</span><div><strong>Mode libre</strong><div class="mut">'+(lo?'10 questions au hasard parmi les '+tot+' du chapitre':'🔒 Réussis le niveau Difficile pour le débloquer')+'</div></div></div>';
+  return back("S.quiz=null;render()")+'<h2>'+k.split("|")[2]+'</h2><p class="mut">Il faut '+SEUIL+' % de bonnes réponses pour débloquer le niveau suivant.</p>'+cards}
  if(q.i>=q.list.length){
-  var pct=Math.round(100*q.s/q.list.length);
-  return '<div class="hero"><h2>Résultat</h2><h1>'+q.s+' / '+q.list.length+'</h1><div class="bar"><i style="width:'+pct+'%"></i></div><p class="mut" style="margin-top:12px">'+(pct>=75?"Très bien !":pct>=50?"Bon début, continuez.":"Relisez le cours puis recommencez.")+'</p></div><button class="btn" onclick="startQuiz(\''+q.key+'\',1)">Recommencer</button><button class="btn alt" onclick="S.quiz=null;render()">Retour aux quiz</button>'}
+  var pct=Math.round(100*q.s/q.list.length),ok=pct>=SEUIL,li=LV.indexOf(q.lvl),nxt=li>=0&&li<2?LV[li+1]:null,msg;
+  if(q.lvl==="Libre")msg="Continue à t’entraîner !";
+  else if(ok&&nxt&&banque(k,nxt).length)msg="Niveau réussi ! Le niveau "+nxt+" est débloqué.";
+  else if(ok&&li===2)msg="Bravo, niveau Difficile réussi ! Le mode libre est débloqué.";
+  else if(ok)msg="Niveau réussi ! Les questions du niveau suivant arrivent bientôt.";
+  else msg="Il faut "+SEUIL+" % pour passer. Relis le cours puis recommence.";
+  return '<div class="hero"><h2>Résultat</h2><h1>'+q.s+' / '+q.list.length+'</h1><div class="bar"><i style="width:'+pct+'%"></i></div><p style="margin-top:12px">'+msg+'</p></div>'+
+   (ok&&nxt&&banque(k,nxt).length?'<button class="btn" onclick="runQuiz(\''+k+'\',\''+nxt+'\')">Passer au niveau '+nxt+'</button>':'')+
+   '<button class="btn alt" onclick="runQuiz(\''+k+'\',\''+q.lvl+'\')">Recommencer (nouvelles questions)</button><button class="btn alt" onclick="S.quiz={key:\''+k+'\'};render()">Retour aux niveaux</button>'}
  var Q=q.list[q.i];
- return '<p class="mut">Question '+(q.i+1)+' sur '+q.list.length+' · '+Q.d+'</p><div class="bar"><i style="width:'+(100*q.i/q.list.length)+'%"></i></div><h3 style="margin-top:14px">'+Q.q+'</h3>'+
+ return back("S.quiz={key:'"+k+"'};render()")+'<p class="mut">'+q.lvl+' · Question '+(q.i+1)+' sur '+q.list.length+'</p><div class="bar"><i style="width:'+(100*q.i/q.list.length)+'%"></i></div><h3 style="margin-top:14px">'+Q.q+'</h3>'+
   Q.o.map(function(o,i){var c="opt";if(q.pick!==null){if(i===Q.r)c+=" good";else if(i===q.pick)c+=" bad"}return '<button class="'+c+'" '+(q.pick!==null?'disabled':'')+' onclick="answer('+i+')">'+o+'</button>'}).join("")+
   (q.pick!==null?'<div class="warn"><strong>'+(q.pick===Q.r?"Bonne réponse.":"Mauvaise réponse.")+'</strong> '+Q.e+'</div><button class="btn" onclick="nextQ()">'+(q.i+1<q.list.length?"Question suivante":"Voir le score")+'</button>':'')}
-function startQuiz(k,go2){var all=QUIZ[k]||[];var l=S.diff==="Toutes"?all:all.filter(function(x){return x.d===S.diff});if(!l.length)l=all;
- S.tab="quiz";S.quiz=go2?{key:k,list:l.slice(),i:0,s:0,pick:null}:{key:k};render()}
-function answer(i){var q=S.quiz;q.pick=i;if(i===q.list[q.i].r)q.s++;render()}
-function nextQ(){var q=S.quiz;q.i++;q.pick=null;if(q.i>=q.list.length){var h=store("scores")||[];h.push({t:q.key.split("|")[2],s:q.s,n:q.list.length,d:new Date().toLocaleDateString("fr-FR")});store("scores",h.slice(-30))}render()}
+function startQuiz(k){S.tab="quiz";S.quiz={key:k};render();window.scrollTo(0,0)}
+function runQuiz(k,l){var pool=l==="Libre"?(QUIZ[k]||[]):banque(k,l);if(!pool.length)return;
+ S.tab="quiz";S.quiz={key:k,lvl:l,list:shuffle(pool).slice(0,l==="Libre"?10:8).map(prepQ),i:0,s:0,pick:null};render();window.scrollTo(0,0)}
+function answer(i){var q=S.quiz;if(q.pick!==null)return;q.pick=i;if(i===q.list[q.i].r)q.s++;render()}
+function nextQ(){var q=S.quiz;q.i++;q.pick=null;
+ if(q.i>=q.list.length){var pct=Math.round(100*q.s/q.list.length),h=store("scores")||[];
+  h.push({t:q.key.split("|")[2]+" · "+q.lvl,s:q.s,n:q.list.length,d:new Date().toLocaleDateString("fr-FR")});store("scores",h.slice(-30));
+  if(q.lvl!=="Libre"){var p=prog();p[q.key]=p[q.key]||{};if(pct>(p[q.key][q.lvl]||0))p[q.key][q.lvl]=pct;store("prog",p)}}
+ render();window.scrollTo(0,0)}
 function pCal(){
  return '<h2>Calendrier</h2><div class="warn">Emploi du temps à confirmer. Dernière mise à jour : '+(CONFIG.majCalendrier||"non renseignée")+'</div>'+
  (AGENDA.length?AGENDA.map(function(x){return '<div class="card"><strong>'+x.jour+'</strong> · '+x.debut+'–'+x.fin+'<br>'+x.matiere+' <span class="tag">'+x.type+'</span></div>'}).join(""):'<div class="empty">Aucune séance publiée pour l’instant.<br>Les jours, heures, révisions et évaluations s’afficheront ici.</div>')}
