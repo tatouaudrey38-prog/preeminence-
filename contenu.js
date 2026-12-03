@@ -221,6 +221,54 @@ QUIZ["Terminale|SVT|Synthèse des protéines"]=[
  {d:"Moyen",q:"ADN transcrit T A C : l’ARNm est :",o:["A U G","U A C","A T G","T A C"],r:0,e:"T→A, A→U, C→G."},
  {d:"Moyen",q:"La traduction a lieu :",o:["Dans le noyau","Au niveau des ribosomes","Dans la mitochondrie seulement","Dans le nucléole"],r:1,e:"Les ribosomes sont l’atelier de fabrication des protéines."}];
 
+/* ===== SVT : Reproduction ===== */
+COURS["Terminale|SVT"].push(
+{titre:"Reproduction 1 : appareils et gonades",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les appareils reproducteurs mâle et femelle","Distinguer les rôles des organes","Expliquer pourquoi le testicule est une glande mixte"],
+ resume:"Chez l’Homme, la reproduction est sexuée : un spermatozoïde et un ovocyte II s’unissent pour former un zygote. Les gonades produisent les gamètes et les hormones sexuelles.",
+ defs:["Gonades : structures qui produisent les gamètes et maintiennent les caractères sexuels (testicules, ovaires).","Organes copulateurs : assurent le coït (pénis chez l’homme).","Voies génitales : transport des gamètes.","Glandes annexes : enrichissent le sperme (vésicules séminales, prostate, glandes de Cowper).","Glande mixte : à la fois exocrine et endocrine."],
+ formules:["Testicule : tubes séminifères → spermatozoïdes (fonction exocrine)","Cellules de Leydig → testostérone (fonction endocrine)","Cellule de Sertoli : cellule nourricière","Maturation des spermatozoïdes : épididyme","Sperme = spermatozoïdes + liquides séminal et prostatique ; le fructose fournit l’énergie","Ovaire : cortex (follicules) et médulla (zone stérile)","Cryptorchidie : testicules non descendus, sperme sans spermatozoïdes"],
+ exemple:["Le testicule libère des spermatozoïdes à l’extérieur : fonction exocrine.","Il libère aussi la testostérone dans le sang : fonction endocrine.","Il est donc une glande mixte."],
+ exos:[{q:"Quel est le rôle des cellules de Leydig ?",c:"Elles produisent la testostérone, responsable de l’apparition et du maintien des caractères sexuels secondaires."},{q:"Où les spermatozoïdes achèvent-ils leur maturation ?",c:"Dans l’épididyme, où ils acquièrent leur mobilité et leur aptitude à féconder."}]},
+{titre:"Reproduction 2 : gamétogenèse et puberté",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire la spermatogenèse et l’ovogenèse","Comparer les deux processus","Connaître les signes de la puberté"],
+ resume:"La gamétogenèse regroupe les divisions et transformations cellulaires qui produisent les gamètes : spermatogenèse dans les testicules, ovogenèse dans les ovaires.",
+ defs:["Spermatogenèse : formation des spermatozoïdes dans les tubes séminifères, en 4 phases.","Ovogenèse : formation de l’ovule, en 3 phases.","Spermiogenèse : transformation de la spermatide en spermatozoïde.","Atrésie : dégénérescence d’ovocytes, cause de la ménopause (vers 48 à 50 ans)."],
+ formules:["Spermatogenèse : multiplication → accroissement → maturation (méiose) → différenciation","1 spermatocyte I (2n) → 4 spermatides (n) → 4 spermatozoïdes","Ovogenèse : multiplication → accroissement → maturation (pas de différenciation)","1 ovocyte I → 1 ovocyte II + 1er globule polaire ; la 2e division n’a lieu qu’en cas de fécondation","Spermatogenèse : continue, de la puberté à la mort ; ovogenèse : discontinue, blocages successifs","Divisions cytoplasmiques égales (mâle), inégales (femelle)","Puberté : fille 8 à 13 ans (règles, seins) ; garçon 10 à 14 ans (voix, poils, éjaculations)"],
+ exemple:["Un spermatocyte I (2n) subit la méiose.","Première division : 2 spermatocytes II (n).","Deuxième division : 4 spermatides (n), puis 4 spermatozoïdes."],
+ exos:[{q:"Pourquoi n’y a-t-il pas de phase de différenciation dans l’ovogenèse ?",c:"Parce que l’ovotide ne diffère de l’ovule ni par la forme ni par les chromosomes ; c’est l’ovocyte II qui est fécondé."},{q:"Combien de gamètes fonctionnels donne un ovocyte I ? Et un spermatocyte I ?",c:"Un ovocyte I donne un seul ovule. Un spermatocyte I donne 4 spermatozoïdes."}]},
+{titre:"Reproduction 3 : cycle ovarien",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les stades du follicule","Situer les phases du cycle ovarien","Définir l’ovulation"],
+ resume:"Chez la femme, les cycles sexuels (menstruels) se répètent en moyenne tous les 28 jours. Le cycle ovarien comporte la phase folliculaire, l’ovulation et la phase lutéale.",
+ defs:["Follicule : ovocyte I entouré de cellules folliculaires ; il évolue du stade primordial au follicule mûr (De Graaf).","Ovulation : rupture du follicule mûr et libération de l’ovocyte II, bloqué en métaphase II.","Corps jaune : follicule rompu transformé par lutéinisation.","Folliculogenèse : passage d’un follicule primordial à un follicule mûr."],
+ formules:["Stades : primordial → primaire → secondaire → tertiaire (cavité ou antrum) → mûr → rompu","Phase folliculaire : jours 1 à 13","Ovulation : jour 14 (cycle de 28 jours)","Phase lutéale : 14 jours, formation du corps jaune","Cycle ovarien : 1 ou 2 follicules évoluent par cycle","Seuls 400 à 450 ovocytes évoluent jusqu’à l’ovulation dans la vie d’une femme"],
+ exemple:["Cycle de 28 jours.","Phase folliculaire : du jour 1 au jour 13.","Ovulation au jour 14, puis phase lutéale de 14 jours."],
+ exos:[{q:"Que devient le follicule après l’ovulation ?",c:"Il se transforme en corps jaune par lutéinisation et évolue pendant toute la phase lutéale."},{q:"Pourquoi la réserve d’ovocytes diminue-t-elle avant la ménopause ?",c:"Beaucoup d’ovocytes dégénèrent (atrésie) dès avant la naissance, ce qui épuise progressivement le stock."}]},
+{titre:"Reproduction des spermaphytes : fleur, pollen et ovule",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire une fleur bisexuée","Expliquer la formation du pollen et du sac embryonnaire","Distinguer les types de pollinisation"],
+ resume:"Les spermaphytes sont les plantes à fleurs et à graines. On distingue les gymnospermes (graines nues, pin) et les angiospermes (graines dans un fruit), eux-mêmes monocotylédones ou dicotylédones.",
+ defs:["Périanthe : calice (sépales) + corolle (pétales), organes protecteurs.","Androcée : ensemble des étamines (filet + anthère) ; gynécée : pistil (ovaire, style, stigmate).","Grain de pollen : gamétophyte mâle ; sac embryonnaire : gamétophyte femelle.","Pollinisation : transport du pollen de l’étamine au stigmate."],
+ formules:["Anthère : 4 sacs polliniques","Cellule mère du pollen (2n) → méiose → 4 microspores (n) → grain de pollen à 2 cellules","Ovule : une macrospore sur 4 survit, 3 mitoses → 8 noyaux → sac embryonnaire","Autopollinisation (autogamie) : même fleur","Pollinisation croisée (hétérogamie) : autre fleur de la même espèce","Vent : anémophilie ; eau : hydrophilie ; insectes : entomophilie ; oiseaux : ornithophilie","Fécondation : germination du pollen, tube pollinique, double fécondation"],
+ exemple:["Une cellule mère de pollen subit la méiose.","Elle donne 4 microspores haploïdes.","Chacune devient un grain de pollen avec une cellule végétative et une cellule reproductrice."],
+ exos:[{q:"Pollinisation par des insectes : de quel type s’agit-il ?",c:"C’est une pollinisation croisée par un agent vivant : l’entomophilie."},{q:"Quelle différence entre gymnospermes et angiospermes ?",c:"Les gymnospermes (pin) ont des graines nues ; les angiospermes (hibiscus) ont leurs graines cachées dans un fruit."}]}
+);
+QUIZ["Terminale|SVT|Reproduction 1 : appareils et gonades"]=[
+ {d:"Facile",q:"Quelle hormone produisent les cellules de Leydig ?",o:["Progestérone","Testostérone","Œstrogènes","Insuline"],r:1,e:"Les cellules de Leydig produisent la testostérone."},
+ {d:"Moyen",q:"Le testicule est une glande :",o:["Exocrine","Endocrine","Mixte","Aucune"],r:2,e:"Il libère des gamètes et des hormones."},
+ {d:"Moyen",q:"La maturation des spermatozoïdes s’achève dans :",o:["L’épididyme","La prostate","L’urètre","La vessie"],r:0,e:"Ils y acquièrent mobilité et pouvoir fécondant."}];
+QUIZ["Terminale|SVT|Reproduction 2 : gamétogenèse et puberté"]=[
+ {d:"Facile",q:"Un spermatocyte I donne :",o:["1 spermatozoïde","2 spermatozoïdes","4 spermatozoïdes","8 spermatozoïdes"],r:2,e:"La méiose donne 4 spermatides, puis 4 spermatozoïdes."},
+ {d:"Moyen",q:"La phase de différenciation existe :",o:["Dans les deux","Seulement dans la spermatogenèse","Seulement dans l’ovogenèse","Dans aucune"],r:1,e:"Elle manque dans l’ovogenèse."},
+ {d:"Moyen",q:"La 2e division de méiose de l’ovocyte II n’a lieu qu’en cas de :",o:["Ovulation","Fécondation","Ménopause","Puberté"],r:1,e:"Elle s’achève après la pénétration du spermatozoïde."}];
+QUIZ["Terminale|SVT|Reproduction 3 : cycle ovarien"]=[
+ {d:"Facile",q:"Quand a lieu l’ovulation dans un cycle de 28 jours ?",o:["Jour 1","Jour 7","Jour 14","Jour 28"],r:2,e:"L’ovulation survient au 14e jour."},
+ {d:"Moyen",q:"La phase lutéale dure :",o:["7 jours","14 jours","21 jours","28 jours"],r:1,e:"Elle est relativement constante : 14 jours."},
+ {d:"Moyen",q:"Le corps jaune provient :",o:["De l’utérus","Du follicule rompu","Du spermatozoïde","De l’ovocyte II"],r:1,e:"Le follicule rompu se lutéinise."}];
+QUIZ["Terminale|SVT|Reproduction des spermaphytes : fleur, pollen et ovule"]=[
+ {d:"Facile",q:"Le pistil est :",o:["L’organe mâle","L’organe femelle","Le calice","La corolle"],r:1,e:"Le pistil (gynécée) est l’organe reproducteur femelle."},
+ {d:"Moyen",q:"Une cellule mère de pollen donne par méiose :",o:["2 microspores","4 microspores","8 microspores","1 microspore"],r:1,e:"La méiose donne 4 cellules haploïdes."},
+ {d:"Moyen",q:"La pollinisation par le vent s’appelle :",o:["Entomophilie","Anémophilie","Hydrophilie","Ornithophilie"],r:1,e:"Anémophilie : pollinisation par le vent."}];
+
 /* ===== ANNONCES ===== */
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
 
