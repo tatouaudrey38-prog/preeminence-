@@ -269,6 +269,43 @@ QUIZ["Terminale|SVT|Reproduction des spermaphytes : fleur, pollen et ovule"]=[
  {d:"Moyen",q:"Une cellule mère de pollen donne par méiose :",o:["2 microspores","4 microspores","8 microspores","1 microspore"],r:1,e:"La méiose donne 4 cellules haploïdes."},
  {d:"Moyen",q:"La pollinisation par le vent s’appelle :",o:["Entomophilie","Anémophilie","Hydrophilie","Ornithophilie"],r:1,e:"Anémophilie : pollinisation par le vent."}];
 
+/* ===== SVT : suite reproduction ===== */
+COURS["Terminale|SVT"].push(
+{titre:"Reproduction 4 : cycle utérin et hormones",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les transformations de l’utérus","Expliquer le rôle de la glaire cervicale","Relier hormones et cycle sexuel"],
+ resume:"Les cycles ovarien, utérin et hormonal sont synchronisés. L’utérus se prépare chaque mois à accueillir un embryon ; sans fécondation, la muqueuse est éliminée : ce sont les règles.",
+ defs:["Endomètre : muqueuse interne de l’utérus ; myomètre : muscle utérin externe.","Menstruation (règles) : élimination d’une partie de l’endomètre, en moyenne 4 jours ; le 1er jour des règles est le 1er jour du cycle.","Glaire cervicale : sécrétion du col de l’utérus, filtre pour les spermatozoïdes.","GnRH : hormone de l’hypothalamus qui stimule l’hypophyse."],
+ formules:["Phase folliculaire : l’endomètre se reconstitue et s’épaissit","Phase lutéale : endomètre maximal (dentelle utérine), prêt pour la nidation","Sans fécondation : chute des hormones, puis règles","Glaire : dense en phase folliculaire, perméable à l’ovulation, imperméable en phase lutéale (progestérone)","Œstrogènes : sécrétés par les follicules, pic vers les jours 11 à 13","Progestérone : sécrétée par le corps jaune, maximum vers les jours 20 à 22","FSH : croissance des follicules ; LH : pic avant l’ovulation (décharge ovulante), formation du corps jaune","Cycle court < 28 jours ; moyen = 28 jours ; long > 28 jours"],
+ exemple:["Cycle de 28 jours sans fécondation.","Jours 20 à 22 : progestérone maximale, endomètre prêt.","Vers le jour 28 : le corps jaune dégénère, les hormones chutent, les règles commencent."],
+ exos:[{q:"Quel événement hormonal déclenche l’ovulation ?",c:"Le pic de LH, appelé décharge ovulante, juste avant l’ovulation."},{q:"Pourquoi la glaire est-elle imperméable en phase lutéale ?",c:"Sous l’action de la progestérone, elle devient dense et épaisse, ce qui bloque les spermatozoïdes."}]},
+{titre:"Reproduction 5 : la fécondation",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire les 6 étapes de la fécondation","Expliquer la détermination du sexe","Citer les obstacles à la fécondation et la PMA"],
+ resume:"La fécondation est l’union d’un spermatozoïde et d’un ovocyte II. Elle a lieu dans le tiers supérieur d’une trompe de Fallope et donne un zygote diploïde (2n).",
+ defs:["Capacitation : le spermatozoïde acquiert son pouvoir fécondant pendant son transit.","Réaction corticale : libération des granules corticaux, la zone pellucide devient imperméable aux autres spermatozoïdes (évite la polyspermie).","Pronucléi : noyaux mâle et femelle (n chromosomes chacun).","Caryogamie : fusion des pronucléi, formant l’œuf à 2n chromosomes.","PMA : procréation médicalement assistée (insémination artificielle, FIVETE)."],
+ formules:["Étapes : rapprochement → pénétration → réaction corticale → pronucléi → caryogamie → 1re segmentation","L’acrosome libère des enzymes qui traversent la zone pellucide","Le spermatozoïde active l’ovocyte II : 2e globule polaire expulsé","Spermatozoïde X + ovule X → XX (fille) ; spermatozoïde Y + ovule X → XY (garçon)","Obstacles féminins (≈ 2/3) : troubles hormonaux, trompes obstruées, endométriose, glaire anormale","Obstacles masculins (≈ 1/3) : oligospermie, azoospermie, asthénospermie, tératospermie","Insémination artificielle : dépôt de spermatozoïdes dans l’utérus","FIVETE : fécondation en laboratoire puis transfert de l’embryon"],
+ exemple:["Un spermatozoïde Y fusionne avec un ovule X.","L’œuf obtenu est XY.","Il donnera un enfant de sexe masculin."],
+ exos:[{q:"Pourquoi un seul spermatozoïde féconde-t-il l’ovocyte ?",c:"La réaction corticale rend la zone pellucide imperméable aux autres spermatozoïdes : cela évite la polyspermie."},{q:"Définir l’azoospermie.",c:"C’est l’absence totale de spermatozoïdes dans le sperme."}]},
+{titre:"Spermaphytes 2 : fécondation, graine et germination",auteur:"Josué Moudiongui",ft:"À retenir",
+ objectifs:["Décrire la double fécondation","Expliquer la formation de la graine et du fruit","Citer les conditions de la germination"],
+ resume:"Chez les angiospermes, le grain de pollen germe sur le stigmate. Le tube pollinique entre dans l’ovule par le micropyle et libère deux gamètes mâles : c’est la double fécondation.",
+ defs:["Tube pollinique : émis par le grain de pollen, il atteint le sac embryonnaire.","Double fécondation : formation d’un œuf principal (2n) et d’un œuf accessoire (3n).","Plantule : embryon formé de radicule, tigelle, gemmule et cotylédon(s).","Germination : passage de la vie ralentie à la vie active."],
+ formules:["1er anthérozoïde + oosphère → œuf principal (2n) → embryon","2e anthérozoïde + 2 noyaux centraux → œuf accessoire (3n) → albumen","Ovule fécondé → graine ; ovaire → fruit","Graine à albumen : blé, ricin ; sans albumen : haricot","Conditions externes : eau, température, oxygène (lumière selon l’espèce)","Conditions internes : graine saine, mûre, pas trop vieille","Germination : hydratation, enzymes (amylase), respiration intense, mitoses"],
+ exemple:["Le tube pollinique libère deux anthérozoïdes.","L’un féconde l’oosphère : œuf principal 2n.","L’autre fusionne avec les 2 noyaux centraux : œuf accessoire 3n."],
+ exos:[{q:"Que devient l’ovaire après la fécondation ?",c:"L’ovaire grossit et devient le fruit ; l’ovule fécondé devient la graine."},{q:"Citez les conditions externes de la germination.",c:"La présence d’eau, une température favorable, l’oxygène et, selon les espèces, la lumière ou l’obscurité."}]}
+);
+QUIZ["Terminale|SVT|Reproduction 4 : cycle utérin et hormones"]=[
+ {d:"Facile",q:"Les règles correspondent à :",o:["La ponte ovulaire","L’élimination d’une partie de l’endomètre","La fécondation","La nidation"],r:1,e:"Sans fécondation, l’endomètre se détruit en partie."},
+ {d:"Moyen",q:"Quelle hormone déclenche l’ovulation ?",o:["Le pic de LH","La FSH seule","La progestérone","La testostérone"],r:0,e:"Le pic de LH est la décharge ovulante."},
+ {d:"Moyen",q:"La glaire cervicale est imperméable aux spermatozoïdes sous l’action de :",o:["La LH","L’œstradiol","La progestérone","La GnRH"],r:2,e:"La progestérone rend la glaire dense et épaisse."}];
+QUIZ["Terminale|SVT|Reproduction 5 : la fécondation"]=[
+ {d:"Facile",q:"Où a lieu la fécondation ?",o:["Dans le vagin","Dans une trompe de Fallope","Dans l’ovaire","Dans l’utérus"],r:1,e:"Dans le tiers supérieur de la trompe."},
+ {d:"Moyen",q:"Spermatozoïde Y + ovule X donne :",o:["XX","XY","YY","X0"],r:1,e:"L’œuf XY donne un garçon."},
+ {d:"Moyen",q:"L’azoospermie est :",o:["Un excès de spermatozoïdes","L’absence de spermatozoïdes","Un défaut de mobilité","Un taux élevé de spermatozoïdes anormaux"],r:1,e:"Azoospermie = absence totale de spermatozoïdes."}];
+QUIZ["Terminale|SVT|Spermaphytes 2 : fécondation, graine et germination"]=[
+ {d:"Facile",q:"Après la fécondation, l’ovule devient :",o:["Le fruit","La graine","La fleur","Le pollen"],r:1,e:"L’ovule fécondé forme la graine ; l’ovaire forme le fruit."},
+ {d:"Moyen",q:"L’œuf accessoire est :",o:["Diploïde","Triploïde","Haploïde","Tétraploïde"],r:1,e:"Un anthérozoïde (n) + 2 noyaux centraux (n + n) = 3n."},
+ {d:"Moyen",q:"Quelle condition n’est pas externe pour la germination ?",o:["L’eau","L’oxygène","La graine saine","La température"],r:2,e:"Une graine saine est une condition interne."}];
+
 /* ===== ANNONCES ===== */
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
 
