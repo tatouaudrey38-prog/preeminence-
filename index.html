@@ -84,8 +84,9 @@ function pCours(){
  if(S.chap!==null){var c=COURS[S.niv+"|"+S.mat][S.chap];
   var li=function(t){return '<ul>'+t.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'};
   return back("S.chap=null;render()")+'<h2>'+c.titre+'</h2><span class="tag">'+S.niv+'</span><span class="tag">'+S.mat+'</span>'+(c.auteur?'<p class="mut">Cours rédigé par '+c.auteur+'.</p>':'<div class="warn">Contenu modèle à vérifier par un enseignant avant diffusion.</div>')+
-  '<div class="card"><h3>Objectifs</h3>'+li(c.objectifs)+'</div><div class="card"><h3>Résumé</h3><p>'+c.resume+'</p></div><div class="card"><h3>Définitions</h3>'+li(c.defs)+'</div>'+
-  '<div class="card"><h3>'+(c.ft||"Formules")+'</h3>'+c.formules.map(function(f){return '<div class="f">'+f+'</div><br>'}).join("")+'</div><div class="card"><h3>Exemple pas à pas</h3>'+li(c.exemple)+'</div>'+
+  (c.objectifs?'<div class="card"><h3>Objectifs</h3>'+li(c.objectifs)+'</div>':'')+(c.resume?'<div class="card"><h3>Résumé</h3><p>'+c.resume+'</p></div>':'')+(c.defs?'<div class="card"><h3>Définitions</h3>'+li(c.defs)+'</div>':'')+
+  (c.formules?'<div class="card"><h3>'+(c.ft||"Formules")+'</h3>'+c.formules.map(function(f){return '<div class="f">'+f+'</div><br>'}).join("")+'</div>':'')+(c.exemple?'<div class="card"><h3>Exemple pas à pas</h3>'+li(c.exemple)+'</div>':'')+
+  (c.sections||[]).map(function(s){return '<div class="card"><h3>'+s.t+'</h3>'+li(s.items)+'</div>'}).join("")+
   '<h3>Exercices</h3>'+c.exos.map(function(e){return '<details><summary>'+e.q+'</summary><p>'+e.c+'</p></details>'}).join("")+
   '<button class="btn vio" onclick="S.quiz={key:\''+S.niv+'|'+S.mat+'|'+c.titre+'\'};go(\'quiz\');S.quiz={key:\''+S.niv+'|'+S.mat+'|'+c.titre+'\'};render()">Faire le quiz de ce chapitre</button>'}
  if(S.mat){var L=COURS[S.niv+"|"+S.mat]||[];
@@ -107,14 +108,19 @@ function pQuiz(){
   return '<h2>Quiz</h2><p class="mut">Entraînement personnel, sans valeur d’examen. Chaque chapitre a 3 niveaux : Facile, Moyen, Difficile.</p>'+keys.map(function(k){var p=k.split("|"),n=LV.filter(function(l){return best(k,l)>=SEUIL}).length;return '<div class="card tap" onclick="startQuiz(\''+k+'\')" role="button" tabindex="0"><span class="ic">✏️</span><div>'+p[2]+'<div class="mut">'+p[0]+' · '+p[1]+' · niveaux réussis : '+n+'/3</div></div></div>'}).join("")+
   '<h3 style="margin-top:20px">Mon historique</h3>'+(h.length?h.slice(-6).reverse().map(function(x){return '<div class="card">'+x.t+' : <strong>'+x.s+'/'+x.n+'</strong> <span class="mut">'+x.d+'</span></div>'}).join(""):'<div class="empty">Aucun résultat enregistré. Faites un quiz !</div>')}
  var q=S.quiz,k=q.key;
- if(q.bonus){var B2=BONUS[k];return back("S.quiz={key:'"+k+"'};render()")+'<h2>🎁 '+B2.titre+'</h2><p>'+B2.intro+'</p>'+B2.etapes.map(function(e){return '<div class="card"><h3>'+e.nom+'</h3><p>'+e.modele+'</p></div>'}).join("")+'<h3>Exemple complet</h3><div class="card"><p>'+B2.exemple+'</p></div><h3>Conseils</h3><ul>'+B2.conseils.map(function(x){return '<li>'+x+'</li>'}).join("")+'</ul>'}
+ if(q.bonus){var B2=BONUS[k];return back("S.quiz={key:'"+k+"'};render()")+'<h2>🎁 '+B2.titre+'</h2><p>'+B2.intro+'</p>'+
+  (B2.fichier?'<a class="btn" href="'+B2.fichier+'" target="_blank" rel="noopener">📄 Ouvrir le document (PDF)</a>':'')+
+  (B2.etapes||[]).map(function(e){return '<div class="card"><h3>'+e.nom+'</h3><p>'+e.modele+'</p></div>'}).join("")+
+  (B2.exemple?'<h3>Exemple complet</h3><div class="card"><p>'+B2.exemple+'</p></div>':'')+
+  (B2.groupes?'<h3>Sujets traités</h3>'+B2.groupes.map(function(g){return '<details><summary>'+g.nom+'</summary><ol style="padding-left:20px;margin:8px 0">'+g.sujets.map(function(s){return '<li style="margin:6px 0;list-style:none">'+s+'</li>'}).join("")+'</ol></details>'}).join(""):'')+
+  '<h3>Conseils</h3><ul>'+(B2.conseils||[]).map(function(c){return '<li>'+c+'</li>'}).join("")+'</ul>'}
  if(!q.list){
   var cards=LV.map(function(l,i){var nb=banque(k,l).length,op=ouvert(k,i),b=best(k,l);
    var sub=!nb?'Bientôt disponible':!op?'🔒 Réussis '+LV[i-1]+' à '+SEUIL+' %':(nb+' questions · meilleur score : '+b+' %'+(b>=SEUIL?' ✔':''));
    return '<div class="card tap" '+(op&&nb?'onclick="runQuiz(\''+k+'\',\''+l+'\')" role="button" tabindex="0"':'style="opacity:.55"')+'><span class="ic">'+(i===0?'🟢':i===1?'🟠':'🔴')+'</span><div><strong>'+l+'</strong><div class="mut">'+sub+'</div></div></div>'}).join("");
   var lo=libreOuvert(k),tot=(QUIZ[k]||[]).length;
   cards+='<div class="card tap" '+(lo?'onclick="runQuiz(\''+k+'\',\'Libre\')" role="button" tabindex="0"':'style="opacity:.55"')+'><span class="ic">🏆</span><div><strong>Mode libre</strong><div class="mut">'+(lo?'10 questions au hasard parmi les '+tot+' du chapitre':'🔒 Réussis le niveau Difficile pour le débloquer')+'</div></div></div>';
-  var B=typeof BONUS!=="undefined"&&BONUS[k];if(B){var bo=best(k,"Difficile")>=SEUIL;cards+='<div class="card tap" '+(bo?'onclick="S.quiz={key:\''+k+'\',bonus:true};render();window.scrollTo(0,0)" role="button" tabindex="0"':'style="opacity:.55"')+'><span class="ic">🎁</span><div><strong>Cadeau</strong><div class="mut">'+(bo?B.titre:'🔒 Réussis le niveau Difficile pour le débloquer')+'</div></div></div>'}
+  var B=typeof BONUS!=="undefined"&&BONUS[k];if(B){var bo=best(k,B.niveau||"Difficile")>=SEUIL;cards+='<div class="card tap" '+(bo?'onclick="S.quiz={key:\''+k+'\',bonus:true};render();window.scrollTo(0,0)" role="button" tabindex="0"':'style="opacity:.55"')+'><span class="ic">🎁</span><div><strong>Cadeau</strong><div class="mut">'+(bo?B.titre:'🔒 Réussis le niveau '+(B.niveau||"Difficile")+' pour le débloquer')+'</div></div></div>'}
   return back("S.quiz=null;render()")+'<h2>'+k.split("|")[2]+'</h2><p class="mut">Il faut '+SEUIL+' % de bonnes réponses pour débloquer le niveau suivant.</p>'+cards}
  if(q.i>=q.list.length){
   var pct=Math.round(100*q.s/q.list.length),ok=pct>=SEUIL,li=LV.indexOf(q.lvl),nxt=li>=0&&li<2?LV[li+1]:null,msg;
@@ -123,6 +129,7 @@ function pQuiz(){
   else if(ok&&li===2)msg="Bravo, niveau Difficile réussi ! Le mode libre est débloqué."+((typeof BONUS!=="undefined"&&BONUS[k])?" Un cadeau t’attend sur l’écran des niveaux !":"");
   else if(ok)msg="Niveau réussi ! Les questions du niveau suivant arrivent bientôt.";
   else msg="Il faut "+SEUIL+" % pour passer. Relis le cours puis recommence.";
+  if(ok&&typeof BONUS!=="undefined"&&BONUS[k]&&BONUS[k].niveau==="Facile"&&q.lvl==="Facile")msg+=" Une surprise t’attend sur l’écran des niveaux !";
   return '<div class="hero"><h2>Résultat</h2><h1>'+q.s+' / '+q.list.length+'</h1><div class="bar"><i style="width:'+pct+'%"></i></div><p style="margin-top:12px">'+msg+'</p></div>'+
    (ok&&nxt&&banque(k,nxt).length?'<button class="btn" onclick="runQuiz(\''+k+'\',\''+nxt+'\')">Passer au niveau '+nxt+'</button>':'')+
    '<button class="btn alt" onclick="runQuiz(\''+k+'\',\''+q.lvl+'\')">Recommencer (nouvelles questions)</button><button class="btn alt" onclick="S.quiz={key:\''+k+'\'};render()">Retour aux niveaux</button>'}
