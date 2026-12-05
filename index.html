@@ -129,7 +129,7 @@ function pQuiz(){
   else if(ok&&li===2)msg="Bravo, niveau Difficile réussi ! Le mode libre est débloqué."+((typeof BONUS!=="undefined"&&BONUS[k])?" Un cadeau t’attend sur l’écran des niveaux !":"");
   else if(ok)msg="Niveau réussi ! Les questions du niveau suivant arrivent bientôt.";
   else msg="Il faut "+SEUIL+" % pour passer. Relis le cours puis recommence.";
-  if(ok&&typeof BONUS!=="undefined"&&BONUS[k]&&BONUS[k].niveau==="Facile"&&q.lvl==="Facile")msg+=" Une surprise t’attend sur l’écran des niveaux !";
+  if(ok&&typeof BONUS!=="undefined"&&BONUS[k]&&BONUS[k].niveau===q.lvl&&q.lvl!=="Difficile")msg+=" Une surprise t’attend sur l’écran des niveaux !";
   return '<div class="hero"><h2>Résultat</h2><h1>'+q.s+' / '+q.list.length+'</h1><div class="bar"><i style="width:'+pct+'%"></i></div><p style="margin-top:12px">'+msg+'</p></div>'+
    (ok&&nxt&&banque(k,nxt).length?'<button class="btn" onclick="runQuiz(\''+k+'\',\''+nxt+'\')">Passer au niveau '+nxt+'</button>':'')+
    '<button class="btn alt" onclick="runQuiz(\''+k+'\',\''+q.lvl+'\')">Recommencer (nouvelles questions)</button><button class="btn alt" onclick="S.quiz={key:\''+k+'\'};render()">Retour aux niveaux</button>'}

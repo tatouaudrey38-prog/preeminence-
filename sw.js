@@ -1,5 +1,5 @@
 /* Changez le numéro de version à chaque mise à jour de l'application */
-var VERSION = "preeminence-v20";
+var VERSION = "preeminence-v21";
 var FICHIERS = ["./", "./index.html", "./contenu.js", "./manifest.webmanifest", "./logo.webp", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", function (e) {
