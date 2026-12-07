@@ -842,6 +842,13 @@ var BACS={titre:"Bacs blancs de mathématiques (2015-2024)",auteur:"NKODIA-LOEMB
  {nom:"Zones 6, 7 et 8 (3 sujets)",sujets:["p.77 · Zone 6 · Session de mai 2022","p.80 · Zone 7 · Session de mai 2024","p.83 · Zone 8 · Année 2023-2024"]}],
  conseils:["Commence par un sujet de ta zone, puis essaie les autres zones.","Fais le sujet comme à l’examen : environ 4 heures, sans le cours.","Les corrigés ne sont pas dans ce recueil : compare avec tes cours, ton enseignant ou tes camarades.","Revois d’abord le chapitre correspondant (fonctions, suites, complexes, probabilités…) avant de t’exercer."]};
 
+/* ===== CHANSONS (fichiers mp3 à la racine du dépôt). Ajoutez ici les paroles entre guillemets ===== */
+var CHANSONS=[
+ {titre:"La Prééminence : On va réussir (version modifiée)",artiste:"La Prééminence",duree:"3 min 12",fichier:"chanson-1-on-va-reussir.mp3",paroles:""},
+ {titre:"La Prééminence 2026-2027",artiste:"Jordrey",duree:"4 min 31",fichier:"chanson-2-la-preeminence-2026-2027.mp3",paroles:""},
+ {titre:"La Prééminence : Notre heure a sonné",artiste:"Jordrey",duree:"5 min 04",fichier:"chanson-3-notre-heure-a-sonne.mp3",paroles:""}
+];
+
 /* ===== ANNONCES ===== */
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
 
