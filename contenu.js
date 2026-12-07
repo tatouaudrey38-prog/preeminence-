@@ -1,5 +1,5 @@
 /* ===== INFORMATIONS DU CENTRE : laissez "" tant que ce n’est pas confirmé ===== */
-var CONFIG={tel:"",whatsapp:"",adresse:"",quartier:"",email:"",responsable:"",horaires:"",tarifs:"",inscription:"",audio:"",pochette:"",majCalendrier:"",credits:[["Mathématiques","Achille Yanga"],["SVT","Josué Moudiongui (collection « La main sainte »)"],["Physique-Chimie","Yann Norfé Bemba et Le-Sage Kif (BAC Plus 2017)"],["Histoire-Géographie","Fascicule de sujets traités : MR NICO"]]};
+var CONFIG={tel:"+242 06 901 5775",whatsapp:"+242 06 901 5775",adresse:"Mbota Carlos",quartier:"Pointe-Noire",email:"tatouaudrey38@gmail.com",responsable:"MOUAYA Clesh Chakhyna",horaires:"10h à 18h",tarifs:"Inscription : 2 500 francs CFA. Mensualité : 5 000 francs CFA.",inscription:"",audio:"",pochette:"",majCalendrier:"7 décembre 2026",credits:[["Mathématiques","Achille Yanga"],["SVT","Josué Moudiongui (collection « La main sainte »)"],["Physique-Chimie","Yann Norfé Bemba et Le-Sage Kif (BAC Plus 2017)"],["Histoire-Géographie","Fascicule de sujets traités : MR NICO"]]};
 
 var NIVEAUX=["Terminale D"];
 var MATIERES=["Mathématiques","Physique-Chimie","SVT","Français","Histoire-Géographie","Philosophie"];
@@ -846,7 +846,7 @@ var BACS={titre:"Bacs blancs de mathématiques (2015-2024)",auteur:"NKODIA-LOEMB
 var ANNONCES=[{titre:"Exemple d’annonce",date:"À définir",texte:"Les annonces officielles du centre apparaîtront ici. Ceci est un modèle, pas une information officielle."}];
 
 /* ===== CALENDRIER : ex. {jour:"Lundi",debut:"16:00",fin:"18:00",matiere:"Mathématiques",type:"Cours"} ===== */
-var AGENDA=[];
+var AGENDA=[{jour:"Lundi",debut:"14:00",fin:"18:00",matiere:"Mathématiques",type:"Cours"},{jour:"Mardi",debut:"14:00",fin:"18:00",matiere:"Mathématiques",type:"Cours"},{jour:"Mercredi",debut:"14:00",fin:"18:00",matiere:"Physique",type:"Cours"},{jour:"Jeudi",debut:"14:00",fin:"18:00",matiere:"SVT",type:"Cours"},{jour:"Vendredi",debut:"14:00",fin:"18:00",matiere:"Chimie",type:"Cours"},{jour:"Samedi",debut:"14:00",fin:"18:00",matiere:"SVT",type:"Cours"}];
 
 /* ===== ÉQUIPE ===== */
-var ENCADREURS=[];
+var ENCADREURS=[{nom:"MOUAYA Clesh Chakhyna",role:"Responsable du centre et encadreur"}];
